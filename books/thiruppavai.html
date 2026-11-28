@@ -1413,7 +1413,7 @@ function ytLoad(cb){
 function ytLink(){var s=src(),t=SG.cur?Math.floor(times()[SG.cur]||0):0;return "https://www.youtube.com/watch?v="+(s&&s.vid||"")+(t?"&t="+t+"s":"")}
 function ytPlay(s){
   document.body.classList.add("yt"); msg("Starting YouTube…");
-  if(SG.yt&&SG.ytReady&&SG.ytVid==s.vid){SG.yt.seekTo(takeStart(),true);SG.yt.playVideo();return}
+  if(SG.yt&&SG.ytReady&&SG.ytVid==s.vid){SG.yt.loadVideoById({videoId:s.vid,startSeconds:takeStart()});return}
   ytLoad(function(){
     if(SG.yt){try{SG.yt.destroy()}catch(e){} $("#ytBox").insertAdjacentHTML("beforeend",'<div id="ytP"></div>')}
     SG.ytReady=false;SG.ytVid=s.vid;

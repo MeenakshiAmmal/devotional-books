@@ -260,6 +260,7 @@ body.yt #ytBox{display:block}
 /* the verse being sung */
 .b.sing{background:rgba(217,169,63,.2);border-radius:8px;box-shadow:0 0 0 2px rgba(217,169,63,.4);transition:background .4s}
 .b.v .num[data-k]{cursor:pointer}
+.b.v{position:relative}.vplay{position:absolute;left:.12em;top:2.1em;width:1.45em;height:1.45em;border-radius:50%;border:1px solid var(--gold);background:var(--gold);color:#fff;font-size:.78em;line-height:1;padding:0 0 0 .12em;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 1px 3px rgba(0,0,0,.25)}.vplay:active{transform:scale(.92)}.b.v.sing .vplay{background:var(--red);border-color:var(--red)}
 /* recording / marking overlay */
 #recBar{position:fixed;left:50%;bottom:calc(var(--barh,110px) + 10px);transform:translate(-50%,0);z-index:23;display:none;width:min(94vw,420px);background:#2a0b0b;border:1px solid var(--gold);border-radius:14px;padding:10px 12px;color:#f6e3b0;font-family:var(--en);box-shadow:0 10px 26px rgba(0,0,0,.55);transition:transform .25s}
 body.rec #recBar{display:block}
@@ -316,6 +317,7 @@ body.rec #recBar{display:block}
     <li><b>Text size:</b> A− A A+ below.</li>
     <li><b>Go to a section or stanza</b> from the Contents and the stanza numbers below.</li>
     <li><b>Play the song:</b> tap <b>♫</b>, choose <b>Chinmayi Sripada</b> (official video, needs internet) or <b>your own recording</b>, then Play. Pause and Stop stay at the top of the screen, and the pages turn with the song. If you turn a page yourself, tap <b>Follow</b> to catch up. Tap a stanza number to jump the song there.</li>
+    <li><b>Play from any verse:</b> tap the small gold <b>▶</b> under a verse number and the song starts from that verse, so you can replay a verse and learn it. The pages then follow the song.</li>
     <li><b>Record yourself:</b> in <b>♫</b>, tap Record and tap <b>Next verse</b> as you begin each stanza. Your recording stays on this phone; you can save it as a file.</li>
     <li><b>Sing along:</b> in <b>♫</b>, the tanpura or shruti box plays at your sruti (kattai), Pa or Ma. On an iPhone, turn off silent mode.</li>
     <li>The book <b>remembers</b> your page and settings, and works without internet once opened.</li>
@@ -693,12 +695,14 @@ window.LIBRARY={
   base:"https://meenakshiammal.github.io/devotional-books/",
   collections:{
     devi:{name:"Devi",ta:"தேவி",books:["lalitha","aigiri","abhirami"]},
-    "vishnu-rama":{name:"Vishnu · Rama · Hanuman",ta:"விஷ்ணு · ராமர் · ஹனுமான்",books:["vishnu","hanuman"]},
+    "vishnu-rama":{name:"Vishnu · Rama · Hanuman",ta:"விஷ்ணு · ராமர் · ஹனுமான்",books:["vishnu","venkatesha","thiruppavai","hanuman"]},
     murugan:{name:"Murugan",ta:"முருகன்",books:["velmaaral"]}
   },
   books:{
     hanuman:{file:"hanuman-chalisa",col:"vishnu-rama"},
     vishnu:{file:"vishnu-sahasranamam",col:"vishnu-rama"},
+    venkatesha:{file:"venkatesha-suprabhatam",col:"vishnu-rama"},
+    thiruppavai:{file:"thiruppavai",col:"vishnu-rama"},
     lalitha:{file:"lalitha-sahasranamam",col:"devi"},
     aigiri:{file:"aigiri-nandini",col:"devi"},
     abhirami:{file:"abhirami-anthathi",col:"devi"},
@@ -810,7 +814,7 @@ function blockHtml(b){
       return h;
     case "v":
       var V=VERSES[b.n-1], ls=(L=="en")?V[1]:V[0], rf=(b.n==2||b.n==32||b.n==35||b.n==61);
-      var h2='<div class="b v'+(rf?' rf':'')+'" data-k="v.'+b.n+'"><div class="num" data-k="v.'+b.n+'">'+b.n+'</div><div>';
+      var pb=canPlayFrom("v."+b.n)?'<button class="vplay" data-play="v.'+b.n+'" aria-label="Play the song from this verse">▶</button>':"";var h2='<div class="b v'+(rf?' rf':'')+'" data-k="v.'+b.n+'"><div class="num" data-k="v.'+b.n+'">'+b.n+'</div>'+pb+'<div>';
       ls.forEach(function(s,i){h2+='<span class="l'+(i?' i':'')+'">'+esc(s)+(i==ls.length-1?'<span class="thiru">'+th+'</span>':'')+'</span>';if(L=="bi"&&V[1][i])h2+='<span class="tr'+(i?' i':'')+'">'+esc(V[1][i])+'</span>'});
       if(L=="bi")h2+=mnHtml(V[0][0]);
       return h2+'</div></div>';
@@ -1349,13 +1353,22 @@ function sgStop(){
   SG.playing=false;SG.paused=false;SG.cur=null;stopTick();document.body.classList.remove("yt");markSing();sgUI();
 }
 function sgEnded(){SG.playing=false;SG.paused=false;stopTick();document.body.classList.remove("yt");SG.cur=null;markSing();sgUI()}
+/* ▶ on a verse: play the chosen recording from that verse (starts it, or jumps to it if already playing) */
+function canPlayFrom(k){var a=(window.SONGS||[]).concat(SG&&SG.own?[{t:SG.own.times||{}}]:[]);for(var i=0;i<a.length;i++)if(a[i].t&&a[i].t[k]!=null)return true;return false}
+function takeStart(){var s=SG.startAt||0;SG.startAt=null;return s}
+function playFrom(k){
+  var s=src();if(!s||times()[k]==null){var o=(window.SONGS||[]).filter(function(x){return x.t&&x.t[k]!=null})[0];if(!o){toast("This verse is not in the recording");return}ST.sg=o.id;save();if(active())sgStop()}
+  ST.sgFollow=true;FOLLOW=true;
+  if(active()){seekKey(k);if(SG.paused)resume();return}
+  SG.startAt=times()[k];SG.cur=null;sgPlay();
+}
 function seekKey(k){var t=times()[k];if(t==null)return false;var s=src();
   if(s.kind=="youtube"&&SG.yt&&SG.yt.seekTo)SG.yt.seekTo(t,true);else if(SG.audio)SG.audio.currentTime=t;
   FOLLOW=true;SG.cur=null;onTick();sgUI();return true}
 /* YouTube: the official video, through YouTube's own player (needs internet) */
 function ytLoad(cb){
   if(window.YT&&YT.Player){cb();return}
-  if(navigator.onLine===false){msg("The Shekhar Ravjiani recording needs an internet connection.");return}
+  if(navigator.onLine===false){msg("The online recording needs an internet connection.");return}
   window.onYouTubeIframeAPIReady=cb;
   var s=document.createElement("script");s.src="https://www.youtube.com/iframe_api";
   s.onerror=function(){msg("Could not reach YouTube. Check the internet connection.")};document.head.appendChild(s);
@@ -1363,14 +1376,14 @@ function ytLoad(cb){
 function ytLink(){var s=src(),t=SG.cur?Math.floor(times()[SG.cur]||0):0;return "https://www.youtube.com/watch?v="+(s&&s.vid||"")+(t?"&t="+t+"s":"")}
 function ytPlay(s){
   document.body.classList.add("yt"); msg("Starting YouTube…");
-  if(SG.yt&&SG.ytReady&&SG.ytVid==s.vid){SG.yt.seekTo(0,true);SG.yt.playVideo();return}
+  if(SG.yt&&SG.ytReady&&SG.ytVid==s.vid){SG.yt.loadVideoById({videoId:s.vid,startSeconds:takeStart()});return}
   ytLoad(function(){
     if(SG.yt){try{SG.yt.destroy()}catch(e){} $("#ytBox").insertAdjacentHTML("beforeend",'<div id="ytP"></div>')}
     SG.ytReady=false;SG.ytVid=s.vid;
     SG.yt=new YT.Player("ytP",{width:200,height:200,videoId:s.vid,
       playerVars:{playsinline:1,rel:0,controls:1,origin:/^https?:/.test(location.protocol)?location.origin:undefined},
       events:{
-        onReady:function(e){SG.ytReady=true;e.target.playVideo()},
+        onReady:function(e){SG.ytReady=true;var st=takeStart();if(st)e.target.seekTo(st,true);e.target.playVideo()},
         onStateChange:function(e){
           if(e.data==1){SG.playing=true;SG.paused=false;msg("");startTick()}
           else if(e.data==2){SG.playing=false;SG.paused=true;stopTick();onTick()}
@@ -1395,7 +1408,7 @@ function ownAudio(){if(!SG.own)return null;if(SG.audio&&SG.audio._own===SG.own)r
   a.onended=function(){if(MARK)markDone();else sgEnded()};
   a.onloadedmetadata=function(){if(isFinite(a.duration)&&SG.own&&!SG.own.dur){SG.own.dur=a.duration;ownSave();sgUI()}};
   SG.audio=a;return a}
-function ownPlay(){var a=ownAudio();if(!a){msg("No recording yet.");return}a.currentTime=0;a.play().catch(function(e){msg("Could not play the recording: "+esc(e.message))})}
+function ownPlay(){var a=ownAudio();if(!a){msg("No recording yet.");return}a.currentTime=takeStart();a.play().catch(function(e){msg("Could not play the recording: "+esc(e.message))})}
 function ownMarked(){if(!SG.own)return 0;if(!KEYS.length)buildKeys();var n=0;KEYS.forEach(function(k){if(SG.own.times&&SG.own.times[k]!=null)n++});return n}
 function ownUI(){
   var o=SG.own,h;
@@ -1455,6 +1468,7 @@ $("#sgClose").onclick=function(){document.body.classList.remove("sg")};
 $("#sgTp").onclick=function(){document.body.classList.remove("sg");document.body.classList.add("tp")};
 $("#scrim").addEventListener("click",function(){document.body.classList.remove("sg")});
 $("#tpb").onclick=function(){sgUI();document.body.classList.add("sg")};
+stage.addEventListener("click",function(e){var p=e.target.closest(".vplay[data-play]");if(p){e.stopPropagation();e.preventDefault();playFrom(p.dataset.play)}},true);
 /* tapping a verse number while a recording is on jumps the song there */
 stage.addEventListener("click",function(e){var n=e.target.closest(".num[data-k]");if(n&&active()&&seekKey(n.dataset.k)){e.stopPropagation();e.preventDefault()}},true);
 ownLoad(); sgUI();
