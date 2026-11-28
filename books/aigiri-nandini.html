@@ -311,6 +311,21 @@ body.rec #recBar{display:block}
 #recBar .rb button{font:inherit;font-family:var(--en);border-radius:12px;border:1px solid var(--gold);cursor:pointer;padding:.7em .6em}
 #rbNext{flex:1;background:var(--gold);color:#0d4a40;font-weight:700;font-size:15px}
 #rbDone{background:rgba(255,220,150,.1);color:var(--gold2);font-size:14px}
+/* ---- support the Trust page (shown only once SHARED/donate.js has a UPI id) ---- */
+.dnbody{overflow-y:auto;-webkit-overflow-scrolling:touch;text-align:left;font-family:var(--en)}
+.dnt{font-family:var(--disp);font-size:1.45em;font-weight:700;color:var(--red);text-align:center;margin-top:.2em}
+.dnn{text-align:center;font-weight:700;color:var(--ink);margin:.35em 0;font-size:.95em}.dnn span{display:block;font-weight:400;font-size:.88em;color:var(--ink2)}
+.dntag{text-align:center;font-style:italic;color:var(--gold3);font-size:.82em;margin:.2em 0 .7em}
+.dnbody p,.dnbody li{font-size:.84em;line-height:1.5;color:var(--ink)}
+.dnbody ul{padding-left:1.1em;margin:.2em 0}
+.dnbody h5{color:var(--red);margin:.8em 0 .3em;font-size:.9em}
+.dnqr{display:block;width:150px;height:150px;margin:.4em auto;border:1px solid var(--rule);border-radius:8px;background:#fff;object-fit:contain}
+.dnupi{text-align:center;font-size:.9em}
+.dnpay{display:block;margin:.5em auto;max-width:240px;text-align:center;padding:.55em;border-radius:10px;background:var(--gold);color:#1c1206;text-decoration:none;font-weight:700}
+.dnx{text-align:center;font-size:.78em;color:var(--ink2)}
+.dnq{text-align:center;font-style:italic;color:var(--ink2)}
+.dnlink{display:block;width:100%;margin:0 0 12px;padding:.6em;border-radius:10px;border:1px solid var(--gold);background:rgba(217,169,63,.15);color:var(--gold2);font:inherit;font-family:var(--en);font-weight:700;cursor:pointer}
+.morebk{display:inline-block;margin-top:14px;padding:.45em .9em;border:1px solid var(--gold);border-radius:20px;color:var(--gold2);text-decoration:none;font-family:var(--en);font-size:13px;background:rgba(217,169,63,.12)}
 </style>
 </head>
 <body>
@@ -333,6 +348,8 @@ body.rec #recBar{display:block}
 <div id="scrim"></div>
 <div id="panel" role="dialog" aria-label="Contents and settings">
   <div class="grab"></div>
+  <a id="moreLink" class="dnlink" href="https://meenakshiammal.github.io/devotional-books/" style="text-align:center;text-decoration:none">📚 More devotional books</a>
+  <button id="dnLink" class="dnlink" hidden>♥ Support the Trust</button>
   <details class="howto" id="howto"><summary>HOW TO USE THIS BOOK</summary><ul>
     <li><b>Turn pages</b> by swiping, by tapping the right or left side of the page, or with ◀ ▶. On a tablet held sideways or a laptop you see two pages at once.</li>
     <li><b>Reading mode</b>, the three buttons above the bar: <b>अर्थसहितम्</b> shows the Sanskrit, the English letters and the meaning; <b>मूलम्</b> the Sanskrit only; <b>English</b> the English letters only.</li>
@@ -389,6 +406,80 @@ window.COVER_IMG="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQEAYABgAAD/2wBDAAcFBQY
 window.COVER_CREDIT='பக்தியுடன் சமர்ப்பணம்<b>ஸ்ரீமதி மீனாட்சி அம்மாள் நினைவு அறக்கட்டளை</b><span class="e">Offered with devotion by Smt. Meenakshi Ammal Memorial Charitable Trust</span>';
 window.COVER_ALT="Goddess Durga as Mahishasura Mardini, Ravi Varma Press print";
 window.COVER_SRC="<i>Mahiṣāsuramardinī</i>, Ravi Varma Press print, about 1910 (public domain), detail";
+/* Donation appeal shared by all the devotional flip-books (inlined by each book's build script).
+   The appeal stays HIDDEN until DONATE.upi is filled in. When the Trust's UPI details are ready:
+   fill upi (and qr, a data:image/png;base64,... or a file path relative to the book), then rebuild every book. */
+window.DONATE={
+  upi:"",            /* e.g. "meenakshitrust@okhdfcbank" */
+  payee:"Smt. Meenakshi Ammal Memorial Charitable Trust",
+  qr:"",             /* QR code image: data URI */
+  extra:""           /* optional HTML line, e.g. bank details or registration number, once confirmed */
+};
+window.DONATE_TEXT={
+en:"<div class='dnt'>Support the Trust</div>"+
+"<div class='dnn'>Smt. Meenakshi Ammal Memorial Charitable Trust<span>ஸ்ரீமதி மீனாட்சி அம்மாள் நினைவு அறக்கட்டளை</span></div>"+
+"<div class='dntag'>Care for the elderly · Dignity for the differently abled · Education for every child</div>"+
+"<p>This book is offered free. The Trust works for people who, through no fault of their own, need support: elders left without the care of their families, people living with physical challenges, and children from poor homes whose education is at risk. It serves everyone, whatever their caste, creed or religion.</p>"+
+"<h5>Your gift helps the Trust to</h5>"+
+"<ul><li><b>Elders:</b> food, shelter and medical care for needy senior citizens, and dignity at the end of life</li>"+
+"<li><b>The physically challenged:</b> direct help, and support for the institutions that serve them</li>"+
+"<li><b>Children:</b> school fees, books and learning materials, libraries and reading rooms</li>"+
+"<li><b>All:</b> food for the hungry, and enrolment in health insurance schemes</li></ul>"+
+"<h5>How to give</h5>@PAY@"+
+"<p class='dnq'>Every offering, small or large, is received with gratitude.</p>",
+ta:"<div class='dnt'>அறக்கட்டளைக்கு உதவுங்கள்</div>"+
+"<div class='dnn'>ஸ்ரீமதி மீனாட்சி அம்மாள் நினைவு அறக்கட்டளை<span>Smt. Meenakshi Ammal Memorial Charitable Trust</span></div>"+
+"<div class='dntag'>முதியோருக்குப் பராமரிப்பு · மாற்றுத்திறனாளிகளுக்கு மரியாதை · ஒவ்வொரு குழந்தைக்கும் கல்வி</div>"+
+"<p>இந்த நூல் இலவசமாக வழங்கப்படுகிறது. குடும்பத்தின் அரவணைப்பின்றி வாழும் முதியோர், மாற்றுத்திறனாளிகள், கல்வி தடைபடும் ஏழைக் குடும்பக் குழந்தைகள் ஆகியோருக்கு அறக்கட்டளை உதவுகிறது; சாதி, மதம், இனம் பாராமல் அனைவருக்கும் சேவை செய்கிறது.</p>"+
+"<h5>உங்கள் நன்கொடை உதவுவது</h5>"+
+"<ul><li><b>முதியோருக்கு:</b> தேவையுள்ள முதியோருக்கு உணவு, இருப்பிடம், மருத்துவ உதவி; வாழ்வின் நிறைவில் மரியாதை</li>"+
+"<li><b>மாற்றுத்திறனாளிகளுக்கு:</b> நேரடி உதவி, அவர்களுக்குச் சேவை செய்யும் நிறுவனங்களுக்குத் துணை</li>"+
+"<li><b>குழந்தைகளுக்கு:</b> கல்விக் கட்டணம், புத்தகங்கள், கல்விப் பொருட்கள், நூலகங்களும் படிப்பகங்களும்</li>"+
+"<li><b>அனைவருக்கும்:</b> பசித்தோருக்கு அன்னதானம், மருத்துவக் காப்பீட்டுத் திட்டங்களில் சேர்க்க உதவி</li></ul>"+
+"<h5>நன்கொடை அளிக்க</h5>@PAY@"+
+"<p class='dnq'>சிறியதோ பெரியதோ, ஒவ்வொரு காணிக்கையும் நன்றியுடன் ஏற்கப்படுகிறது.</p>",
+hi:"<div class='dnt'>ट्रस्ट की सहायता करें</div>"+
+"<div class='dnn'>श्रीमती मीनाक्षी अम्माल मेमोरियल चैरिटेबल ट्रस्ट<span>Smt. Meenakshi Ammal Memorial Charitable Trust</span></div>"+
+"<div class='dntag'>बुज़ुर्गों की देखभाल · दिव्यांगों का सम्मान · हर बच्चे के लिए शिक्षा</div>"+
+"<p>यह पुस्तक निःशुल्क दी जाती है। ट्रस्ट उन लोगों के लिए काम करता है जिन्हें, बिना किसी दोष के, सहारे की ज़रूरत है: परिवार की देखभाल से वंचित बुज़ुर्ग, शारीरिक चुनौतियों के साथ जीने वाले लोग, और गरीब घरों के बच्चे जिनकी पढ़ाई ख़तरे में है। यह जाति, पंथ या धर्म का भेद किए बिना सबकी सेवा करता है।</p>"+
+"<h5>आपका दान ट्रस्ट को सहायता देता है</h5>"+
+"<ul><li><b>बुज़ुर्गों के लिए:</b> ज़रूरतमंद वरिष्ठ नागरिकों के लिए भोजन, आश्रय और चिकित्सा, और जीवन के अंत में सम्मान</li>"+
+"<li><b>दिव्यांगों के लिए:</b> सीधी सहायता, और उनकी सेवा करने वाली संस्थाओं को सहयोग</li>"+
+"<li><b>बच्चों के लिए:</b> स्कूल फ़ीस, किताबें और पढ़ाई की सामग्री, पुस्तकालय और वाचनालय</li>"+
+"<li><b>सबके लिए:</b> भूखों को भोजन, और स्वास्थ्य बीमा योजनाओं में नामांकन</li></ul>"+
+"<h5>दान कैसे दें</h5>@PAY@"+
+"<p class='dnq'>हर भेंट, छोटी हो या बड़ी, कृतज्ञता से स्वीकार की जाती है।</p>",
+kn:"<div class='dnt'>ಟ್ರಸ್ಟ್‌ಗೆ ನೆರವಾಗಿ</div>"+
+"<div class='dnn'>ಶ್ರೀಮತಿ ಮೀನಾಕ್ಷಿ ಅಮ್ಮಾಳ್ ಮೆಮೋರಿಯಲ್ ಚಾರಿಟಬಲ್ ಟ್ರಸ್ಟ್<span>Smt. Meenakshi Ammal Memorial Charitable Trust</span></div>"+
+"<div class='dntag'>ಹಿರಿಯರ ಆರೈಕೆ · ವಿಶೇಷ ಚೇತನರಿಗೆ ಗೌರವ · ಪ್ರತಿ ಮಗುವಿಗೂ ಶಿಕ್ಷಣ</div>"+
+"<p>ಈ ಪುಸ್ತಕವನ್ನು ಉಚಿತವಾಗಿ ನೀಡಲಾಗಿದೆ. ಯಾವ ತಪ್ಪೂ ಇಲ್ಲದೆ ನೆರವಿನ ಅಗತ್ಯವಿರುವವರಿಗಾಗಿ ಟ್ರಸ್ಟ್ ಕೆಲಸ ಮಾಡುತ್ತದೆ: ಕುಟುಂಬದ ಆರೈಕೆಯಿಲ್ಲದ ಹಿರಿಯರು, ದೈಹಿಕ ಸವಾಲುಗಳೊಂದಿಗೆ ಬದುಕುವವರು, ಮತ್ತು ಶಿಕ್ಷಣ ಅಪಾಯದಲ್ಲಿರುವ ಬಡ ಮನೆಗಳ ಮಕ್ಕಳು. ಜಾತಿ, ಮತ, ಧರ್ಮ ನೋಡದೆ ಎಲ್ಲರಿಗೂ ಸೇವೆ ಸಲ್ಲಿಸುತ್ತದೆ.</p>"+
+"<h5>ನಿಮ್ಮ ದೇಣಿಗೆ ಟ್ರಸ್ಟ್‌ಗೆ ನೆರವಾಗುವುದು</h5>"+
+"<ul><li><b>ಹಿರಿಯರಿಗೆ:</b> ಅಗತ್ಯವಿರುವ ಹಿರಿಯ ನಾಗರಿಕರಿಗೆ ಆಹಾರ, ಆಶ್ರಯ, ವೈದ್ಯಕೀಯ ನೆರವು, ಮತ್ತು ಜೀವನದ ಕೊನೆಯಲ್ಲಿ ಗೌರವ</li>"+
+"<li><b>ವಿಶೇಷ ಚೇತನರಿಗೆ:</b> ನೇರ ನೆರವು, ಮತ್ತು ಅವರ ಸೇವೆ ಮಾಡುವ ಸಂಸ್ಥೆಗಳಿಗೆ ಬೆಂಬಲ</li>"+
+"<li><b>ಮಕ್ಕಳಿಗೆ:</b> ಶಾಲಾ ಶುಲ್ಕ, ಪುಸ್ತಕಗಳು, ಕಲಿಕಾ ಸಾಮಗ್ರಿ, ಗ್ರಂಥಾಲಯಗಳು ಮತ್ತು ವಾಚನಾಲಯಗಳು</li>"+
+"<li><b>ಎಲ್ಲರಿಗೂ:</b> ಹಸಿದವರಿಗೆ ಅನ್ನ, ಮತ್ತು ಆರೋಗ್ಯ ವಿಮಾ ಯೋಜನೆಗಳಿಗೆ ಸೇರ್ಪಡೆ</li></ul>"+
+"<h5>ದೇಣಿಗೆ ನೀಡುವ ವಿಧಾನ</h5>@PAY@"+
+"<p class='dnq'>ಸಣ್ಣದಿರಲಿ ದೊಡ್ಡದಿರಲಿ, ಪ್ರತಿಯೊಂದು ಕಾಣಿಕೆಯನ್ನೂ ಕೃತಜ್ಞತೆಯಿಂದ ಸ್ವೀಕರಿಸಲಾಗುತ್ತದೆ.</p>"
+};
+/* The devotional library: which collection each book belongs to, and the website addresses.
+   Inlined by every book's build script; each book sets window.BOOK_ID in its own SOURCE/book_id.js. */
+window.LIBRARY={
+  base:"https://meenakshiammal.github.io/devotional-books/",
+  collections:{
+    devi:{name:"Devi",ta:"தேவி",books:["lalitha","aigiri","abhirami"]},
+    "vishnu-rama":{name:"Vishnu · Rama · Hanuman",ta:"விஷ்ணு · ராமர் · ஹனுமான்",books:["vishnu","hanuman"]},
+    murugan:{name:"Murugan",ta:"முருகன்",books:["velmaaral"]}
+  },
+  books:{
+    hanuman:{file:"hanuman-chalisa",col:"vishnu-rama"},
+    vishnu:{file:"vishnu-sahasranamam",col:"vishnu-rama"},
+    lalitha:{file:"lalitha-sahasranamam",col:"devi"},
+    aigiri:{file:"aigiri-nandini",col:"devi"},
+    abhirami:{file:"abhirami-anthathi",col:"devi"},
+    velmaaral:{file:"vel-maaral",col:"murugan"}
+  }
+};
+window.BOOK_ID="aigiri";
 /* LIPI: Devanagari Sanskrit -> other Indian scripts and IAST (English letters).
    Runs in the book at display time, so the text is stored once (Devanagari). */
 var LIPI=(function(){
@@ -898,7 +989,11 @@ function paginate(){
 }
 /* views: 0 cover, 1 title, 2 contents, 3.. content, last back cover */
 var FIRST=3;
-function views(){return FIRST+pages.length+1}
+function moreUrl(){var L=window.LIBRARY,b=L&&window.BOOK_ID&&L.books[BOOK_ID];return L?L.base+(b?b.col+"/":""):"https://meenakshiammal.github.io/devotional-books/"}
+function moreBack(){var bk=stage.querySelector(".page.cover.back .inner");if(bk&&!bk.querySelector(".morebk"))bk.insertAdjacentHTML("beforeend",'<a class="morebk" href="'+moreUrl()+'">📚 More devotional books ›</a>')}
+function DNON(){return !!(window.DONATE&&DONATE.upi&&window.DONATE_TEXT)}
+function views(){return FIRST+pages.length+(DNON()?2:1)}
+function donateHtml(){var l=DONATE_TEXT[ST.ml]?ST.ml:"en",D=DONATE;var pay=(D.qr?'<img class="dnqr" src="'+D.qr+'" alt="UPI QR code">':'')+'<div class="dnupi">UPI: <b>'+esc(D.upi)+'</b></div><a class="dnpay" href="upi://pay?pa='+encodeURIComponent(D.upi)+'&pn='+encodeURIComponent(D.payee||"")+'&cu=INR">Pay with a UPI app</a>'+(D.extra?'<div class="dnx">'+D.extra+'</div>':'');return '<div class="page paper dnp"><div class="phead">♥</div><div class="body dnbody ml-'+l+'">'+DONATE_TEXT[l].replace("@PAY@",pay)+'</div></div>'}
 function pageOfBlock(bi){for(var p=0;p<pages.length;p++)if(pages[p].indexOf(bi)>=0)return FIRST+p;return FIRST}
 function fsPx(){var base=Math.max(13,Math.min(18,W/24.5));return Math.round(base*(1+ST.fs*0.12))}
 
@@ -907,6 +1002,7 @@ function viewHtml(v){
   if(v==1)return titleHtml();
   if(v==2)return tocHtml();
   if(v==views()-1)return backHtml();
+  if(DNON()&&v==views()-2)return donateHtml();
   var p=pages[v-FIRST];
   return frame(pcls(),p.map(function(i){return blockHtml(blocks[i])}).join(""),v-FIRST+1);
 }
@@ -925,20 +1021,20 @@ function show(v){
   if(SP){var sv=spreadViews(spreadOf(v));var sl=slot(sv[0],"sL");if(sv[0]==null&&sv[1]==0)sl.appendChild(insidePage());stage.appendChild(sl);stage.appendChild(slot(sv[1],"sR"));cur=sv[0]!=null?sv[0]:sv[1]}
   else{stage.appendChild(mk(v));cur=v}
   ST.page=cur;
-  if(cur>=FIRST&&cur<views()-1)ST.anchor=pages[cur-FIRST][0]; else ST.anchor=null;
-  save(); label();
+  if(cur>=FIRST&&cur<FIRST+pages.length)ST.anchor=pages[cur-FIRST][0]; else ST.anchor=null;
+  save(); label(); moreBack();
   if(OVOPEN){if(cur==0)showOv();else OVOPEN=false}
   if(window.SGHOOK)SGHOOK();
 }
-function vname(v){var n=views();if(v==0)return "Cover";if(v==n-1)return "Back";if(v<FIRST)return v==1?"Title":"Contents";return String(v-FIRST+1)}
+function vname(v){var n=views();if(v==0)return "Cover";if(v==n-1)return "Back";if(DNON()&&v==n-2)return "Support";if(v<FIRST)return v==1?"Title":"Contents";return String(v-FIRST+1)}
 function label(){
   var n=views(), t;
   if(SP){var sv=spreadViews(spreadOf(cur)).filter(function(x){return x!=null});
     var a=sv[0],b=sv[sv.length-1];
-    if(a>=FIRST&&b<n-1)t=(a-FIRST+1)+(b!=a?"–"+(b-FIRST+1):"")+" / "+pages.length;
+    if(a>=FIRST&&b<FIRST+pages.length)t=(a-FIRST+1)+(b!=a?"–"+(b-FIRST+1):"")+" / "+pages.length;
     else t=sv.map(vname).join(" · ");
     $("#pg").textContent=t; $("#prev").disabled=spreadOf(cur)==0; $("#next").disabled=spreadOf(cur)>=lastSpread(); return}
-  if(cur==0)t="Cover";else if(cur==n-1)t="Back";else if(cur<FIRST)t=cur==1?"Title":"Contents";else t=(cur-FIRST+1)+" / "+pages.length;
+  if(cur==0)t="Cover";else if(cur==n-1)t="Back";else if(DNON()&&cur==n-2)t="Support";else if(cur<FIRST)t=cur==1?"Title":"Contents";else t=(cur-FIRST+1)+" / "+pages.length;
   $("#pg").textContent=t; $("#prev").disabled=cur==0; $("#next").disabled=cur==n-1;
 }
 function flipSpread(s,t){
@@ -1033,7 +1129,7 @@ $("#grid").onclick=function(e){var b=e.target.closest("button");if(b)jump(verseV
 stage.addEventListener("click",function(e){
   if(e.target.closest("[data-ov]")){showOv();return}
   if(e.target.closest("[data-back]")){OVOPEN=false;show(0);return}
-  if(e.target.closest(".ovp,.inside"))return; /* reading the overview: taps do not turn pages */
+  if(e.target.closest(".ovp,.inside,.dnp a,.dnp img,.morebk"))return; /* reading the overview: taps do not turn pages */
   var c=e.target.closest("[data-c]"),z=e.target.closest("[data-z]"),g=e.target.closest("[data-go]");
   if(c){var id=c.dataset.c;COUNTS[id]=COUNTS[id]>=12?12:COUNTS[id]+1;if(navigator.vibrate)try{navigator.vibrate(COUNTS[id]>=12?[30,60,30]:15)}catch(x){}
     c.textContent=COUNTS[id]>=12?"✓ 12 / 12":COUNTS[id]+" / 12";c.classList.toggle("done",COUNTS[id]>=12);return}
@@ -1372,6 +1468,8 @@ $("#tpb").onclick=function(){sgUI();document.body.classList.add("sg")};
 stage.addEventListener("click",function(e){var n=e.target.closest(".num[data-k]");if(n&&active()&&seekKey(n.dataset.k)){e.stopPropagation();e.preventDefault()}},true);
 ownLoad(); sgUI();
 
+$("#moreLink").href=moreUrl();
+if(DNON()){var dnl=$("#dnLink");dnl.hidden=false;dnl.onclick=function(){jump(views()-2)}}
 window.VM={show:show,views:views,SG:SG};
 layout(true);
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){layout(true)});
