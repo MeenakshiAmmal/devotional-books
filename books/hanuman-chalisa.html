@@ -463,6 +463,24 @@ kn:"<div class='dnt'>ಟ್ರಸ್ಟ್‌ಗೆ ನೆರವಾಗಿ</div>"
 "<h5>ದೇಣಿಗೆ ನೀಡುವ ವಿಧಾನ</h5>@PAY@"+
 "<p class='dnq'>ಸಣ್ಣದಿರಲಿ ದೊಡ್ಡದಿರಲಿ, ಪ್ರತಿಯೊಂದು ಕಾಣಿಕೆಯನ್ನೂ ಕೃತಜ್ಞತೆಯಿಂದ ಸ್ವೀಕರಿಸಲಾಗುತ್ತದೆ.</p>"
 };
+
+/* Short appeal: a button at the foot of Overview & Benefits, and a card after the last verse.
+   Shown only when the appeal itself is on (DONATE.upi filled); both open the Support page. */
+window.DONATE_CARD={
+en:{p:"This book is offered free by the Smt. Meenakshi Ammal Memorial Charitable Trust, which cares for needy elders, the differently abled, and children whose education is at risk. If this book has helped you, please consider supporting its work.",b:"♥ Support the Trust"},
+ta:{p:"இந்நூல் ஸ்ரீமதி மீனாட்சி அம்மாள் நினைவு அறக்கட்டளையால் இலவசமாக வழங்கப்படுகிறது. ஆதரவற்ற முதியோர், மாற்றுத் திறனாளிகள், கல்வி தடைபடும் நிலையிலுள்ள குழந்தைகள் ஆகியோருக்கு அறக்கட்டளை உதவுகிறது. இந்நூல் உங்களுக்குப் பயனளித்திருந்தால், அதன் பணிக்கு உதவ வேண்டுகிறோம்.",b:"♥ அறக்கட்டளைக்கு உதவுங்கள்"},
+hi:{p:"यह पुस्तक श्रीमती मीनाक्षी अम्माल मेमोरियल चैरिटेबल ट्रस्ट की ओर से निःशुल्क दी जाती है। ट्रस्ट ज़रूरतमंद बुज़ुर्गों, दिव्यांगजनों और उन बच्चों की सहायता करता है जिनकी पढ़ाई छूटने का खतरा है। यदि यह पुस्तक आपके काम आई हो, तो कृपया ट्रस्ट के कार्य में सहयोग करें।",b:"♥ ट्रस्ट की सहायता करें"},
+kn:{p:"ಈ ಪುಸ್ತಕವನ್ನು ಶ್ರೀಮತಿ ಮೀನಾಕ್ಷಿ ಅಮ್ಮಾಳ್ ಮೆಮೋರಿಯಲ್ ಚಾರಿಟಬಲ್ ಟ್ರಸ್ಟ್ ಉಚಿತವಾಗಿ ನೀಡುತ್ತಿದೆ. ಅಗತ್ಯವಿರುವ ಹಿರಿಯರು, ವಿಶೇಷ ಚೇತನರು ಮತ್ತು ಶಿಕ್ಷಣ ಮೊಟಕಾಗುವ ಅಪಾಯದಲ್ಲಿರುವ ಮಕ್ಕಳಿಗೆ ಟ್ರಸ್ಟ್ ನೆರವಾಗುತ್ತದೆ. ಈ ಪುಸ್ತಕ ನಿಮಗೆ ಉಪಯುಕ್ತವಾಗಿದ್ದರೆ, ದಯವಿಟ್ಟು ಅದರ ಕಾರ್ಯಕ್ಕೆ ನೆರವಾಗಿ.",b:"♥ ಟ್ರಸ್ಟ್‌ಗೆ ನೆರವಾಗಿ"}
+};
+window.DN_TXT=function(ml){return DONATE_CARD[ml]||DONATE_CARD.en};
+window.DN_BTN=function(ml){return '<div class="dnfoot"><button class="dngo" data-dn="1">'+DN_TXT(ml).b+'</button></div>'};
+window.DN_CARD=function(ml){var t=DN_TXT(ml);return '<div class="b dncard"><p>'+t.p+'</p><button class="dngo" data-dn="1">'+t.b+'</button></div>'};
+(function(){var s=document.createElement("style");s.textContent=
+".dncard{margin:.9em .2em .4em;padding:.8em .9em;border:1px solid var(--gold);border-radius:12px;background:rgba(217,169,63,.10);text-align:center}"+
+".dncard p{margin:0 0 .6em;font-family:var(--en,serif);font-size:.82em;line-height:1.5;color:var(--ink2,#6b4a2e)}"+
+".dngo{font:inherit;font-family:var(--disp,serif);font-weight:700;font-size:.95em;padding:.5em 1.1em;border-radius:22px;border:1px solid var(--gold);background:var(--gold);color:#fff;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.18)}"+
+".dnfoot{text-align:center;margin:1.2em 0 .6em;padding-top:.9em;border-top:1px dashed var(--rule,#c9a35a)}";
+document.head.appendChild(s)})();
 /* The devotional library: which collection each book belongs to, and the website addresses.
    Inlined by every book's build script; each book sets window.BOOK_ID in its own SOURCE/book_id.js. */
 window.LIBRARY={
@@ -1048,6 +1066,7 @@ function blockHtml(b){
     case "H": return '<div class="b H"><div class="t">'+esc(TX(b.x))+'</div><div class="he">'+esc(b.e)+'</div>'+ORN+'</div>';
     case "s": return '<div class="b s">'+esc(TX(b.x))+'</div>';
     case "sp": return '<div class="b spk">'+esc(TX(b.x))+(SP_EN[b.x]?'<span class="he">'+esc(SP_EN[b.x])+'</span>':'')+'</div>';
+    case "dn": return DN_CARD(ST.ml);
     case "v":
       var hm=L=="bi"&&(!b.prose||b.last)&&!!(window.MEAN||{})[mkey(b)];
       var pb=b.n!=null&&canPlayFrom(b.sid+"."+b.n)?'<button class="vplay" data-play="'+b.sid+"."+b.n+'" aria-label="Play the song from this verse">▶</button>':"";var dk=b.n!=null?' data-k="'+b.sid+"."+b.n+'"':"";var h='<div class="b v'+(b.n==null?' nonum':'')+(b.prose?' prose':'')+(hm?' hasm':'')+'"'+dk+'><div class="num"'+dk+'>'+(b.n!=null?b.n:'')+'</div>'+pb+'<div>';
@@ -1081,7 +1100,7 @@ function ovPage(left){
   var l=(window.OV_TEXT&&OV_TEXT[ST.ml])?ST.ml:"en";
   var html=OV_TEXT[l].split("@TITLE@").join('<span class="sc-'+ST.sc+'">'+esc(SC("श्रीहनुमान चालीसा"))+'</span>');
   var d=document.createElement("div");
-  d.innerHTML='<div class="page paper ovp'+(left?' lp':'')+'"><div class="phead sc-'+ST.sc+'">'+esc(SC("श्रीहनुमान चालीसा"))+'</div><div class="body ovbody ml-'+l+'">'+html+'</div></div>';
+  d.innerHTML='<div class="page paper ovp'+(left?' lp':'')+'"><div class="phead sc-'+ST.sc+'">'+esc(SC("श्रीहनुमान चालीसा"))+'</div><div class="body ovbody ml-'+l+'">'+html+(DNON()?DN_BTN(l):'')+'</div></div>';
   var el=d.firstChild; el.style.fontSize=fsPx()+"px"; return el;
 }
 function insidePage(){ /* left of the cover on a tablet or laptop */
@@ -1266,7 +1285,7 @@ function layout(keepAnchor){
   var aw=SP?Math.min(innerWidth-24,1500)/2:Math.min(innerWidth-16,560);
   W=Math.floor(Math.min(aw,ah*0.72)); H=Math.floor(Math.min(ah,W*1.78));
   stage.style.width=(SP?2*W:W)+"px"; stage.style.height=H+"px";
-  blocks=book();
+  blocks=book();if(DNON())blocks.push({t:"dn"});
   pages=paginate();
   var v=ST.page|0;
   if(keepAnchor&&ST.anchor!=null&&ST.anchor<blocks.length)v=pageOfBlock(ST.anchor);
@@ -1302,6 +1321,7 @@ $("#grid").onclick=function(e){var b=e.target.closest("button");if(b)jump(verseV
 stage.addEventListener("click",function(e){
   if(e.target.closest("[data-ov]")){showOv();return}
   if(e.target.closest("[data-back]")){OVOPEN=false;show(0);return}
+    if(e.target.closest("[data-dn]")){OVOPEN=false;jump(views()-2);return}
   if(e.target.closest(".ovp,.inside,.dnp a,.dnp img,.morebk"))return; /* reading the overview: taps do not turn pages */
   var c=e.target.closest("[data-c]"),z=e.target.closest("[data-z]"),g=e.target.closest("[data-go]");
   if(c){var id=c.dataset.c;COUNTS[id]=COUNTS[id]>=12?12:COUNTS[id]+1;if(navigator.vibrate)try{navigator.vibrate(COUNTS[id]>=12?[30,60,30]:15)}catch(x){}
