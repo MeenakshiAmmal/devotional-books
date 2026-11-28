@@ -327,6 +327,8 @@ body.rec #recBar{display:block}
 .dnq{text-align:center;font-style:italic;color:var(--ink2)}
 .dnlink{display:block;width:100%;margin:0 0 12px;padding:.6em;border-radius:10px;border:1px solid var(--gold);background:rgba(217,169,63,.15);color:var(--gold2);font:inherit;font-family:var(--en);font-weight:700;cursor:pointer}
 .morebk{display:inline-block;margin-top:14px;padding:.45em .9em;border:1px solid var(--gold);border-radius:20px;color:var(--gold2);text-decoration:none;font-family:var(--en);font-size:13px;background:rgba(217,169,63,.12)}
+.secs li .sen{display:block;font-family:var(--en);font-style:italic;font-size:12px;opacity:.75;margin-top:2px;line-height:1.3}
+#homeBtn{position:fixed;z-index:15;width:30px;height:30px;border-radius:50%;border:1px solid var(--gold);background:rgba(255,250,235,.94);color:var(--gold3);display:none;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.25);padding:0}body.hb #homeBtn{display:flex}#homeBtn svg{width:16px;height:16px}body.open #homeBtn,body.sg #homeBtn,body.tp #homeBtn{display:none}
 </style>
 </head>
 <body>
@@ -488,7 +490,8 @@ window.LIBRARY={
   collections:{
     devi:{name:"Devi",ta:"தேவி",books:["lalitha","aigiri","abhirami"]},
     "vishnu-rama":{name:"Vishnu · Rama · Hanuman",ta:"விஷ்ணு · ராமர் · ஹனுமான்",books:["vishnu","venkatesha","thiruppavai","hanuman"]},
-    murugan:{name:"Murugan",ta:"முருகன்",books:["velmaaral"]}
+    murugan:{name:"Murugan",ta:"முருகன்",books:["velmaaral"]},
+    children:{name:"For Children",ta:"குழந்தைகளுக்கு",books:["kids1"]}
   },
   books:{
     hanuman:{file:"hanuman-chalisa",col:"vishnu-rama"},
@@ -498,7 +501,8 @@ window.LIBRARY={
     lalitha:{file:"lalitha-sahasranamam",col:"devi"},
     aigiri:{file:"aigiri-nandini",col:"devi"},
     abhirami:{file:"abhirami-anthathi",col:"devi"},
-    velmaaral:{file:"vel-maaral",col:"murugan"}
+    velmaaral:{file:"vel-maaral",col:"murugan"},
+    kids1:{file:"slokas-for-children-1",col:"children"}
   }
 };
 window.BOOK_ID="hanuman";
@@ -1202,6 +1206,13 @@ function mk(v){var d=document.createElement("div");d.innerHTML=viewHtml(v);var e
 
 /* ---------- render + flip ---------- */
 var stage=$("#stage");
+/* back to the cover from any page: a small house button at the page's top-left corner */
+var HB=document.createElement("button");HB.id="homeBtn";HB.setAttribute("aria-label","Back to the cover");HB.title="Back to the cover";
+HB.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/></svg>';
+document.body.appendChild(HB);
+HB.onclick=function(e){e.stopPropagation();e.preventDefault();OVOPEN=false;show(0)};
+function placeHB(){var r=stage.getBoundingClientRect();HB.style.left=Math.round(r.left+14)+"px";HB.style.top=Math.round(r.top+12)+"px";document.body.classList.toggle("hb",cur!=0)}
+addEventListener("resize",function(){setTimeout(placeHB,80)});
 /* two-page spreads on wide screens: spread 0 = cover alone on the right; spread s = views 2s-1 | 2s */
 var SP=false;
 function spreadOf(v){return Math.ceil(v/2)}
@@ -1214,7 +1225,7 @@ function show(v){
   else{stage.appendChild(mk(v));cur=v}
   ST.page=cur;
   if(cur>=FIRST&&cur<FIRST+pages.length)ST.anchor=pages[cur-FIRST][0]; else ST.anchor=null;
-  save(); label(); moreBack();
+  save(); label(); moreBack(); placeHB();
   if(OVOPEN){if(cur==0)showOv();else OVOPEN=false}
   if(window.SGHOOK)SGHOOK();
 }
@@ -1297,7 +1308,7 @@ function layout(keepAnchor){
 function buildPanel(){
   [].forEach.call(document.querySelectorAll("#modes button"),function(b){b.classList.toggle("on",b.dataset.l==ST.lang)});
   [].forEach.call(document.querySelectorAll("#fsSeg button"),function(b){b.classList.toggle("on",+b.dataset.f==ST.fs)});
-  $("#secs").innerHTML=sections().map(function(s){return '<li data-go="'+s.v+'"><span>'+esc(TX(s.x))+'</span><span>'+(s.v-FIRST+1)+'</span></li>'}).join("");
+  $("#secs").innerHTML=sections().map(function(s){return '<li data-go="'+s.v+'"><span>'+esc(TX(s.x))+(s.e?'<small class="sen">'+esc(s.e)+'</small>':'')+'</span><span>'+(s.v-FIRST+1)+'</span></li>'}).join("");
   var g="";for(var n=1;n<=40;n++)g+='<button data-vs="'+n+'">'+n+'</button>';$("#grid").innerHTML=g;
 }
 function openPanel(o){document.body.classList.toggle("open",o)}
