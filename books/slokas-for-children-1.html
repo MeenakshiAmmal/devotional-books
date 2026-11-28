@@ -1,0 +1,990 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Slokas for Children – Part 1</title>
+<meta name="description" content="12 short daily slokas for children: listen, read, learn the meaning word by word, and record them in your own voice.">
+<meta property="og:title" content="Slokas for Children – Part 1">
+<meta property="og:description" content="12 short daily prayers for children, with recitation, meanings and your own recordings.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Baloo+Thambi+2:wght@500;700&family=Baloo+Tammudu+2:wght@500;700&family=Baloo+Tamma+2:wght@500;700&family=Noto+Sans+Devanagari:wght@400;600&family=Noto+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fff7ea;--paper:#fffdf8;--ink:#3b2a1a;--ink2:#7a6450;--rule:#ecdcc4;--sun:#f29b30;--sun2:#e0761e;--leaf:#4f9a4a;--sky:#4a90c8;--rose:#c9567f;
+  --bar:#fff1db;--shadow:0 6px 22px rgba(120,70,20,.14);
+  --lat:"Baloo 2","Noto Sans",system-ui,sans-serif;
+  --dv:"Baloo 2","Noto Sans Devanagari","Nirmala UI",sans-serif;
+  --ta:"Baloo Thambi 2","Nirmala UI",sans-serif;
+  --te:"Baloo Tammudu 2","Nirmala UI",sans-serif;
+  --kn:"Baloo Tamma 2","Nirmala UI",sans-serif;
+  --body:"Noto Sans","Nirmala UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:var(--body);-webkit-tap-highlight-color:transparent}
+body{display:flex;flex-direction:column;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+.f-dv{font-family:var(--dv)}.f-ta{font-family:var(--ta)}.f-te{font-family:var(--te)}.f-kn{font-family:var(--kn)}.f-en,.f-hi{font-family:var(--dv)}.f-la{font-family:var(--lat)}
+/* top + bottom bars */
+#top,#bot{flex:none;display:flex;align-items:center;gap:6px;padding:6px 10px;background:var(--bar);border-bottom:1px solid var(--rule)}
+#bot{border-top:1px solid var(--rule);border-bottom:none;padding-bottom:max(6px,env(safe-area-inset-bottom))}
+#top .tt{flex:1;min-width:0;font-family:var(--lat);font-weight:800;font-size:17px;color:var(--sun2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ib{border:none;background:#fff;border-radius:12px;min-width:42px;height:40px;font-size:19px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.ib:active{transform:scale(.95)}
+#bot .ib{min-width:64px;font-size:22px;font-weight:700}
+#bot .ib:disabled{opacity:.3}
+#pg{flex:1;text-align:center;font-family:var(--lat);font-weight:700;color:var(--ink2);font-size:15px}
+/* stage */
+#stage{flex:1;overflow:hidden;position:relative;perspective:1600px}
+.page{position:absolute;inset:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:14px 14px 30px}
+.page .in{max-width:760px;margin:0 auto}
+.turnN{animation:turnN .38s ease-out}.turnP{animation:turnP .38s ease-out}
+@keyframes turnN{from{transform:rotateY(-14deg) translateX(22%);opacity:0;transform-origin:left center}to{transform:none;opacity:1}}
+@keyframes turnP{from{transform:rotateY(14deg) translateX(-22%);opacity:0;transform-origin:right center}to{transform:none;opacity:1}}
+.card{background:var(--paper);border-radius:22px;box-shadow:var(--shadow);padding:18px;margin-bottom:14px}
+/* cover */
+.cover{text-align:center;padding-top:4vh}
+.cover h1{font-family:var(--lat);font-weight:800;font-size:clamp(34px,8vw,56px);line-height:1.02;margin:.25em 0 .1em;color:var(--sun2)}
+.cover .pt{display:inline-block;background:var(--sun);color:#fff;font-family:var(--lat);font-weight:800;font-size:22px;padding:2px 22px;border-radius:30px;margin:.2em 0 .5em}
+.cover .sb{font-family:var(--lat);font-size:20px;color:var(--ink2)}
+.cover .sk{font-family:var(--dv);font-size:22px;color:var(--rose);margin:.6em 0 0}
+.cover svg{width:min(62vw,250px);height:auto;display:block;margin:10px auto 0}
+.icons{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin:16px auto 0;max-width:420px}
+.icons span{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-size:22px;background:#fff;box-shadow:0 1px 4px rgba(0,0,0,.1)}
+.go{display:inline-block;margin-top:22px;border:none;background:var(--leaf);color:#fff;font-family:var(--lat);font-weight:800;font-size:22px;padding:10px 34px;border-radius:40px;box-shadow:0 4px 0 #3a7a36}
+.go:active{transform:translateY(3px);box-shadow:0 1px 0 #3a7a36}
+.cr{font-size:12px;color:var(--ink2);margin-top:26px;line-height:1.5}
+/* contents */
+.ttl{font-family:var(--lat);font-weight:800;font-size:28px;color:var(--sun2);text-align:center;margin:4px 0 12px}
+.toc{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.tci{display:flex;align-items:center;gap:10px;border:none;text-align:left;background:var(--paper);border-radius:18px;padding:10px 12px;box-shadow:var(--shadow);border-left:7px solid var(--c)}
+.tci .ic{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-size:24px;background:color-mix(in srgb,var(--c) 18%,#fff)}
+.tci b{display:block;font-size:17px;line-height:1.2}
+.tci small{display:block;color:var(--ink2);font-size:12.5px;line-height:1.3;margin-top:2px}
+.tci .ok{margin-left:auto;font-size:13px;color:var(--leaf)}
+.howto p{font-size:16px;line-height:1.6;margin:.5em 0}
+/* sloka page */
+.sh{display:flex;align-items:center;gap:12px;background:var(--c);color:#fff;border-radius:22px;padding:12px 16px;box-shadow:var(--shadow);margin-bottom:12px}
+.sh .ic{flex:none;width:64px;height:64px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:36px}
+.sh .no{font-family:var(--lat);font-weight:700;font-size:14px;opacity:.9}
+.sh h2{margin:0;font-size:24px;line-height:1.2}
+.sh .to{font-size:14px;opacity:.95;margin-top:2px}
+.when{display:flex;gap:10px;align-items:flex-start;background:#fff;border:2px dashed var(--c);border-radius:16px;padding:9px 12px;margin-bottom:12px;font-size:15px;line-height:1.45}
+.when b{color:var(--c)}
+.sl{text-align:center;padding:18px 12px}
+.sl .ln{font-size:calc(25px * var(--fz));line-height:1.45;font-weight:600;color:var(--ink)}
+.sl .ez{font-family:var(--lat);font-size:calc(17px * var(--fz));color:var(--c);margin:0 0 .6em;line-height:1.3;font-weight:500}
+.sl .ez.ia{font-family:var(--body);font-size:calc(14px * var(--fz));color:var(--ink2)}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
+.cb{border:none;border-radius:30px;padding:9px 16px;font-family:var(--lat);font-weight:700;font-size:17px;background:#f4ead9;color:var(--ink)}
+.cb.big{background:var(--c);color:#fff;font-size:20px;padding:10px 26px;box-shadow:0 4px 0 rgba(0,0,0,.18)}
+.cb.big:active{transform:translateY(3px);box-shadow:none}
+.cb.on{background:var(--ink);color:#fff}
+.src{text-align:center;font-size:12.5px;color:var(--ink2);margin-top:8px}
+.src a{color:var(--ink2)}
+.sec{font-family:var(--lat);font-weight:800;color:var(--c);font-size:18px;margin:0 0 8px}
+.words{display:flex;flex-wrap:wrap;gap:8px}
+.wd{background:color-mix(in srgb,var(--c) 12%,#fff);border:1.5px solid color-mix(in srgb,var(--c) 45%,#fff);border-radius:14px;padding:6px 10px;max-width:100%}
+.wd b{display:block;font-size:calc(18px * var(--fz));font-weight:600;line-height:1.3}
+.wd span{display:block;font-size:13.5px;color:var(--ink2);line-height:1.3}
+.mean{font-size:calc(16.5px * var(--fz));line-height:1.6}
+.nav2{display:flex;justify-content:space-between;gap:10px;margin-top:6px}
+.nav2 button{border:none;background:#fff;border-radius:14px;padding:8px 14px;font-family:var(--lat);font-weight:700;color:var(--ink2);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+@media (min-width:900px){.two{display:grid;grid-template-columns:1.1fr 1fr;gap:14px}.page .in.wide{max-width:1080px}}
+/* sheets */
+#scrim{position:fixed;inset:0;background:rgba(40,25,10,.35);display:none;z-index:20}
+.sheet{position:fixed;left:0;right:0;bottom:0;max-height:88vh;overflow-y:auto;background:var(--paper);border-radius:24px 24px 0 0;padding:16px 16px max(20px,env(safe-area-inset-bottom));z-index:21;transform:translateY(105%);transition:transform .25s;box-shadow:0 -8px 30px rgba(0,0,0,.2)}
+.sheet.open{transform:none}
+@media (min-width:700px){.sheet{left:50%;width:640px;margin-left:-320px}}
+.sheet h3{font-family:var(--lat);font-weight:800;color:var(--sun2);margin:0 0 10px;font-size:22px;display:flex;align-items:center}
+.sheet h3 .x{margin-left:auto}
+.sheet h4{margin:14px 0 6px;font-size:14px;color:var(--ink2);text-transform:uppercase;letter-spacing:.04em}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opt{border:2px solid var(--rule);background:#fff;border-radius:14px;padding:7px 12px;font-size:16px}
+.opt.on{border-color:var(--sun);background:#fff1dc;font-weight:700}
+.opt.blk{display:block;width:100%;text-align:left}
+.small{font-size:12.5px;color:var(--ink2);line-height:1.5}
+/* recorder */
+.rtop{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.rtop .ic{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-size:24px;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.1)}
+.rtxt{text-align:center;background:#fff;border-radius:16px;padding:10px;margin:6px 0}
+.rtxt .ln{font-size:21px;line-height:1.4;font-weight:600}
+.rtxt .ez{font-family:var(--lat);font-size:15px;color:var(--ink2);margin-bottom:.4em}
+.rbtns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:10px 0}
+.rec{background:#d93b3b!important;color:#fff!important}
+.rstat{text-align:center;font-family:var(--lat);font-weight:700;color:var(--ink2)}
+.rstat.live{color:#d93b3b}
+.rlist{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;margin-top:10px}
+.rli{border:1.5px solid var(--rule);background:#fff;border-radius:12px;padding:6px 8px;text-align:left;font-size:13.5px}
+.rli.cur{border-color:var(--sun);background:#fff1dc}
+.rli .ok{color:var(--leaf);font-weight:700}
+/* youtube box + toast */
+#ytBox{position:fixed;right:10px;bottom:70px;width:220px;height:200px;z-index:15;border-radius:14px;overflow:hidden;box-shadow:0 6px 20px rgba(0,0,0,.35);background:#000;visibility:hidden}
+#ytBox.show{visibility:visible}
+#ytBox.top{bottom:auto;top:60px}
+#ytMove{position:absolute;left:4px;top:4px;z-index:2;border:none;border-radius:8px;background:rgba(255,255,255,.85);font-size:13px;padding:2px 6px}
+#toast{position:fixed;left:50%;bottom:80px;transform:translateX(-50%);background:#3b2a1a;color:#fff;padding:9px 16px;border-radius:14px;font-size:14px;z-index:30;max-width:90vw;display:none;text-align:center}
+#toast a{color:#ffd28a}
+/* support + back */
+.dnbody{text-align:left}
+.dnt{font-family:var(--lat);font-size:1.6em;font-weight:800;color:var(--rose);text-align:center}
+.dnn{text-align:center;font-weight:700;margin:.35em 0}.dnn span{display:block;font-weight:400;font-size:.88em;color:var(--ink2)}
+.dntag{text-align:center;font-style:italic;color:var(--ink2);font-size:.9em;margin:.2em 0 .7em}
+.dnbody p,.dnbody li{line-height:1.55}
+.dnbody h5{color:var(--rose);margin:.8em 0 .3em;font-size:1em}
+.dnqr{display:block;width:160px;height:160px;margin:.4em auto;border-radius:8px;background:#fff;object-fit:contain}
+.dnupi{text-align:center}
+.dnpay{display:block;margin:.5em auto;max-width:240px;text-align:center;padding:.55em;border-radius:12px;background:var(--sun);color:#fff;text-decoration:none;font-weight:700}
+.dngo{border:none;background:var(--rose);color:#fff;border-radius:30px;padding:9px 20px;font-weight:700;font-family:var(--lat);font-size:16px}
+.back{text-align:center;padding-top:6vh}
+.back .bl{font-family:var(--lat);font-weight:700;font-size:24px;color:var(--leaf);line-height:1.3;margin:12px 0}
+.morebk{display:inline-block;margin-top:14px;background:#fff;border-radius:30px;padding:9px 20px;text-decoration:none;color:var(--sky);font-weight:700;box-shadow:var(--shadow)}
+</style>
+</head>
+<body>
+<div id="top">
+  <button class="ib" id="bHome" title="Contents">☰</button>
+  <div class="tt" id="ttl"></div>
+  <button class="ib" id="bRec" title="Record">🎙</button>
+  <button class="ib" id="bSet" title="Settings">⚙</button>
+</div>
+<div id="stage"></div>
+<div id="bot">
+  <button class="ib" id="prev">‹</button>
+  <div id="pg"></div>
+  <button class="ib" id="next">›</button>
+</div>
+<div id="scrim"></div>
+<div class="sheet" id="shSet"></div>
+<div class="sheet" id="shRec"></div>
+<div id="ytBox"><button id="ytMove">⇅</button><div id="yt"></div></div>
+<div id="toast"></div>
+<script>
+/* Donation appeal shared by all the devotional flip-books (inlined by each book's build script).
+   The appeal stays HIDDEN until DONATE.upi is filled in. When the Trust's UPI details are ready:
+   fill upi (and qr, a data:image/png;base64,... or a file path relative to the book), then rebuild every book. */
+window.DONATE={
+  upi:"",            /* e.g. "meenakshitrust@okhdfcbank" */
+  payee:"Smt. Meenakshi Ammal Memorial Charitable Trust",
+  qr:"",             /* QR code image: data URI */
+  extra:""           /* optional HTML line, e.g. bank details or registration number, once confirmed */
+};
+window.DONATE_TEXT={
+en:"<div class='dnt'>Support the Trust</div>"+
+"<div class='dnn'>Smt. Meenakshi Ammal Memorial Charitable Trust<span>ஸ்ரீமதி மீனாட்சி அம்மாள் நினைவு அறக்கட்டளை</span></div>"+
+"<div class='dntag'>Care for the elderly · Dignity for the differently abled · Education for every child</div>"+
+"<p>This book is offered free. The Trust works for people who, through no fault of their own, need support: elders left without the care of their families, people living with physical challenges, and children from poor homes whose education is at risk. It serves everyone, whatever their caste, creed or religion.</p>"+
+"<h5>Your gift helps the Trust to</h5>"+
+"<ul><li><b>Elders:</b> food, shelter and medical care for needy senior citizens, and dignity at the end of life</li>"+
+"<li><b>The physically challenged:</b> direct help, and support for the institutions that serve them</li>"+
+"<li><b>Children:</b> school fees, books and learning materials, libraries and reading rooms</li>"+
+"<li><b>All:</b> food for the hungry, and enrolment in health insurance schemes</li></ul>"+
+"<h5>How to give</h5>@PAY@"+
+"<p class='dnq'>Every offering, small or large, is received with gratitude.</p>",
+ta:"<div class='dnt'>அறக்கட்டளைக்கு உதவுங்கள்</div>"+
+"<div class='dnn'>ஸ்ரீமதி மீனாட்சி அம்மாள் நினைவு அறக்கட்டளை<span>Smt. Meenakshi Ammal Memorial Charitable Trust</span></div>"+
+"<div class='dntag'>முதியோருக்குப் பராமரிப்பு · மாற்றுத்திறனாளிகளுக்கு மரியாதை · ஒவ்வொரு குழந்தைக்கும் கல்வி</div>"+
+"<p>இந்த நூல் இலவசமாக வழங்கப்படுகிறது. குடும்பத்தின் அரவணைப்பின்றி வாழும் முதியோர், மாற்றுத்திறனாளிகள், கல்வி தடைபடும் ஏழைக் குடும்பக் குழந்தைகள் ஆகியோருக்கு அறக்கட்டளை உதவுகிறது; சாதி, மதம், இனம் பாராமல் அனைவருக்கும் சேவை செய்கிறது.</p>"+
+"<h5>உங்கள் நன்கொடை உதவுவது</h5>"+
+"<ul><li><b>முதியோருக்கு:</b> தேவையுள்ள முதியோருக்கு உணவு, இருப்பிடம், மருத்துவ உதவி; வாழ்வின் நிறைவில் மரியாதை</li>"+
+"<li><b>மாற்றுத்திறனாளிகளுக்கு:</b> நேரடி உதவி, அவர்களுக்குச் சேவை செய்யும் நிறுவனங்களுக்குத் துணை</li>"+
+"<li><b>குழந்தைகளுக்கு:</b> கல்விக் கட்டணம், புத்தகங்கள், கல்விப் பொருட்கள், நூலகங்களும் படிப்பகங்களும்</li>"+
+"<li><b>அனைவருக்கும்:</b> பசித்தோருக்கு அன்னதானம், மருத்துவக் காப்பீட்டுத் திட்டங்களில் சேர்க்க உதவி</li></ul>"+
+"<h5>நன்கொடை அளிக்க</h5>@PAY@"+
+"<p class='dnq'>சிறியதோ பெரியதோ, ஒவ்வொரு காணிக்கையும் நன்றியுடன் ஏற்கப்படுகிறது.</p>",
+hi:"<div class='dnt'>ट्रस्ट की सहायता करें</div>"+
+"<div class='dnn'>श्रीमती मीनाक्षी अम्माल मेमोरियल चैरिटेबल ट्रस्ट<span>Smt. Meenakshi Ammal Memorial Charitable Trust</span></div>"+
+"<div class='dntag'>बुज़ुर्गों की देखभाल · दिव्यांगों का सम्मान · हर बच्चे के लिए शिक्षा</div>"+
+"<p>यह पुस्तक निःशुल्क दी जाती है। ट्रस्ट उन लोगों के लिए काम करता है जिन्हें, बिना किसी दोष के, सहारे की ज़रूरत है: परिवार की देखभाल से वंचित बुज़ुर्ग, शारीरिक चुनौतियों के साथ जीने वाले लोग, और गरीब घरों के बच्चे जिनकी पढ़ाई ख़तरे में है। यह जाति, पंथ या धर्म का भेद किए बिना सबकी सेवा करता है।</p>"+
+"<h5>आपका दान ट्रस्ट को सहायता देता है</h5>"+
+"<ul><li><b>बुज़ुर्गों के लिए:</b> ज़रूरतमंद वरिष्ठ नागरिकों के लिए भोजन, आश्रय और चिकित्सा, और जीवन के अंत में सम्मान</li>"+
+"<li><b>दिव्यांगों के लिए:</b> सीधी सहायता, और उनकी सेवा करने वाली संस्थाओं को सहयोग</li>"+
+"<li><b>बच्चों के लिए:</b> स्कूल फ़ीस, किताबें और पढ़ाई की सामग्री, पुस्तकालय और वाचनालय</li>"+
+"<li><b>सबके लिए:</b> भूखों को भोजन, और स्वास्थ्य बीमा योजनाओं में नामांकन</li></ul>"+
+"<h5>दान कैसे दें</h5>@PAY@"+
+"<p class='dnq'>हर भेंट, छोटी हो या बड़ी, कृतज्ञता से स्वीकार की जाती है।</p>",
+kn:"<div class='dnt'>ಟ್ರಸ್ಟ್‌ಗೆ ನೆರವಾಗಿ</div>"+
+"<div class='dnn'>ಶ್ರೀಮತಿ ಮೀನಾಕ್ಷಿ ಅಮ್ಮಾಳ್ ಮೆಮೋರಿಯಲ್ ಚಾರಿಟಬಲ್ ಟ್ರಸ್ಟ್<span>Smt. Meenakshi Ammal Memorial Charitable Trust</span></div>"+
+"<div class='dntag'>ಹಿರಿಯರ ಆರೈಕೆ · ವಿಶೇಷ ಚೇತನರಿಗೆ ಗೌರವ · ಪ್ರತಿ ಮಗುವಿಗೂ ಶಿಕ್ಷಣ</div>"+
+"<p>ಈ ಪುಸ್ತಕವನ್ನು ಉಚಿತವಾಗಿ ನೀಡಲಾಗಿದೆ. ಯಾವ ತಪ್ಪೂ ಇಲ್ಲದೆ ನೆರವಿನ ಅಗತ್ಯವಿರುವವರಿಗಾಗಿ ಟ್ರಸ್ಟ್ ಕೆಲಸ ಮಾಡುತ್ತದೆ: ಕುಟುಂಬದ ಆರೈಕೆಯಿಲ್ಲದ ಹಿರಿಯರು, ದೈಹಿಕ ಸವಾಲುಗಳೊಂದಿಗೆ ಬದುಕುವವರು, ಮತ್ತು ಶಿಕ್ಷಣ ಅಪಾಯದಲ್ಲಿರುವ ಬಡ ಮನೆಗಳ ಮಕ್ಕಳು. ಜಾತಿ, ಮತ, ಧರ್ಮ ನೋಡದೆ ಎಲ್ಲರಿಗೂ ಸೇವೆ ಸಲ್ಲಿಸುತ್ತದೆ.</p>"+
+"<h5>ನಿಮ್ಮ ದೇಣಿಗೆ ಟ್ರಸ್ಟ್‌ಗೆ ನೆರವಾಗುವುದು</h5>"+
+"<ul><li><b>ಹಿರಿಯರಿಗೆ:</b> ಅಗತ್ಯವಿರುವ ಹಿರಿಯ ನಾಗರಿಕರಿಗೆ ಆಹಾರ, ಆಶ್ರಯ, ವೈದ್ಯಕೀಯ ನೆರವು, ಮತ್ತು ಜೀವನದ ಕೊನೆಯಲ್ಲಿ ಗೌರವ</li>"+
+"<li><b>ವಿಶೇಷ ಚೇತನರಿಗೆ:</b> ನೇರ ನೆರವು, ಮತ್ತು ಅವರ ಸೇವೆ ಮಾಡುವ ಸಂಸ್ಥೆಗಳಿಗೆ ಬೆಂಬಲ</li>"+
+"<li><b>ಮಕ್ಕಳಿಗೆ:</b> ಶಾಲಾ ಶುಲ್ಕ, ಪುಸ್ತಕಗಳು, ಕಲಿಕಾ ಸಾಮಗ್ರಿ, ಗ್ರಂಥಾಲಯಗಳು ಮತ್ತು ವಾಚನಾಲಯಗಳು</li>"+
+"<li><b>ಎಲ್ಲರಿಗೂ:</b> ಹಸಿದವರಿಗೆ ಅನ್ನ, ಮತ್ತು ಆರೋಗ್ಯ ವಿಮಾ ಯೋಜನೆಗಳಿಗೆ ಸೇರ್ಪಡೆ</li></ul>"+
+"<h5>ದೇಣಿಗೆ ನೀಡುವ ವಿಧಾನ</h5>@PAY@"+
+"<p class='dnq'>ಸಣ್ಣದಿರಲಿ ದೊಡ್ಡದಿರಲಿ, ಪ್ರತಿಯೊಂದು ಕಾಣಿಕೆಯನ್ನೂ ಕೃತಜ್ಞತೆಯಿಂದ ಸ್ವೀಕರಿಸಲಾಗುತ್ತದೆ.</p>"
+};
+
+/* Short appeal: a button at the foot of Overview & Benefits, and a card after the last verse.
+   Shown only when the appeal itself is on (DONATE.upi filled); both open the Support page. */
+window.DONATE_CARD={
+en:{p:"This book is offered free by the Smt. Meenakshi Ammal Memorial Charitable Trust, which cares for needy elders, the differently abled, and children whose education is at risk. If this book has helped you, please consider supporting its work.",b:"♥ Support the Trust"},
+ta:{p:"இந்நூல் ஸ்ரீமதி மீனாட்சி அம்மாள் நினைவு அறக்கட்டளையால் இலவசமாக வழங்கப்படுகிறது. ஆதரவற்ற முதியோர், மாற்றுத் திறனாளிகள், கல்வி தடைபடும் நிலையிலுள்ள குழந்தைகள் ஆகியோருக்கு அறக்கட்டளை உதவுகிறது. இந்நூல் உங்களுக்குப் பயனளித்திருந்தால், அதன் பணிக்கு உதவ வேண்டுகிறோம்.",b:"♥ அறக்கட்டளைக்கு உதவுங்கள்"},
+hi:{p:"यह पुस्तक श्रीमती मीनाक्षी अम्माल मेमोरियल चैरिटेबल ट्रस्ट की ओर से निःशुल्क दी जाती है। ट्रस्ट ज़रूरतमंद बुज़ुर्गों, दिव्यांगजनों और उन बच्चों की सहायता करता है जिनकी पढ़ाई छूटने का खतरा है। यदि यह पुस्तक आपके काम आई हो, तो कृपया ट्रस्ट के कार्य में सहयोग करें।",b:"♥ ट्रस्ट की सहायता करें"},
+kn:{p:"ಈ ಪುಸ್ತಕವನ್ನು ಶ್ರೀಮತಿ ಮೀನಾಕ್ಷಿ ಅಮ್ಮಾಳ್ ಮೆಮೋರಿಯಲ್ ಚಾರಿಟಬಲ್ ಟ್ರಸ್ಟ್ ಉಚಿತವಾಗಿ ನೀಡುತ್ತಿದೆ. ಅಗತ್ಯವಿರುವ ಹಿರಿಯರು, ವಿಶೇಷ ಚೇತನರು ಮತ್ತು ಶಿಕ್ಷಣ ಮೊಟಕಾಗುವ ಅಪಾಯದಲ್ಲಿರುವ ಮಕ್ಕಳಿಗೆ ಟ್ರಸ್ಟ್ ನೆರವಾಗುತ್ತದೆ. ಈ ಪುಸ್ತಕ ನಿಮಗೆ ಉಪಯುಕ್ತವಾಗಿದ್ದರೆ, ದಯವಿಟ್ಟು ಅದರ ಕಾರ್ಯಕ್ಕೆ ನೆರವಾಗಿ.",b:"♥ ಟ್ರಸ್ಟ್‌ಗೆ ನೆರವಾಗಿ"}
+};
+window.DN_TXT=function(ml){return DONATE_CARD[ml]||DONATE_CARD.en};
+window.DN_BTN=function(ml){return '<div class="dnfoot"><button class="dngo" data-dn="1">'+DN_TXT(ml).b+'</button></div>'};
+window.DN_CARD=function(ml){var t=DN_TXT(ml);return '<div class="b dncard"><p>'+t.p+'</p><button class="dngo" data-dn="1">'+t.b+'</button></div>'};
+(function(){var s=document.createElement("style");s.textContent=
+".dncard{margin:.9em .2em .4em;padding:.8em .9em;border:1px solid var(--gold);border-radius:12px;background:rgba(217,169,63,.10);text-align:center}"+
+".dncard p{margin:0 0 .6em;font-family:var(--en,serif);font-size:.82em;line-height:1.5;color:var(--ink2,#6b4a2e)}"+
+".dngo{font:inherit;font-family:var(--disp,serif);font-weight:700;font-size:.95em;padding:.5em 1.1em;border-radius:22px;border:1px solid var(--gold);background:var(--gold);color:#fff;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.18)}"+
+".dnfoot{text-align:center;margin:1.2em 0 .6em;padding-top:.9em;border-top:1px dashed var(--rule,#c9a35a)}";
+document.head.appendChild(s)})();
+/* The devotional library: which collection each book belongs to, and the website addresses.
+   Inlined by every book's build script; each book sets window.BOOK_ID in its own SOURCE/book_id.js. */
+window.LIBRARY={
+  base:"https://meenakshiammal.github.io/devotional-books/",
+  collections:{
+    devi:{name:"Devi",ta:"தேவி",books:["lalitha","aigiri","abhirami"]},
+    "vishnu-rama":{name:"Vishnu · Rama · Hanuman",ta:"விஷ்ணு · ராமர் · ஹனுமான்",books:["vishnu","venkatesha","thiruppavai","hanuman"]},
+    murugan:{name:"Murugan",ta:"முருகன்",books:["velmaaral"]},
+    children:{name:"For Children",ta:"குழந்தைகளுக்கு",books:["kids1"]}
+  },
+  books:{
+    hanuman:{file:"hanuman-chalisa",col:"vishnu-rama"},
+    vishnu:{file:"vishnu-sahasranamam",col:"vishnu-rama"},
+    venkatesha:{file:"venkatesha-suprabhatam",col:"vishnu-rama"},
+    thiruppavai:{file:"thiruppavai",col:"vishnu-rama"},
+    lalitha:{file:"lalitha-sahasranamam",col:"devi"},
+    aigiri:{file:"aigiri-nandini",col:"devi"},
+    abhirami:{file:"abhirami-anthathi",col:"devi"},
+    velmaaral:{file:"vel-maaral",col:"murugan"},
+    kids1:{file:"slokas-for-children-1",col:"children"}
+  }
+};
+window.BOOK_ID="kids1";
+/* LIPI: Devanagari Sanskrit -> other Indian scripts and IAST (English letters).
+   Runs in the book at display time, so the text is stored once (Devanagari). */
+var LIPI=(function(){
+  var V={"अ":"a","आ":"ā","इ":"i","ई":"ī","उ":"u","ऊ":"ū","ऋ":"ṛ","ॠ":"ṝ","ऌ":"ḷ","ए":"e","ऐ":"ai","ओ":"o","औ":"au"};
+  var M={"ा":"ā","ि":"i","ी":"ī","ु":"u","ू":"ū","ृ":"ṛ","ॄ":"ṝ","ॢ":"ḷ","े":"e","ै":"ai","ो":"o","ौ":"au"};
+  var C={"क":"k","ख":"kh","ग":"g","घ":"gh","ङ":"ṅ","च":"c","छ":"ch","ज":"j","झ":"jh","ञ":"ñ","ट":"ṭ","ठ":"ṭh","ड":"ḍ","ढ":"ḍh","ण":"ṇ","त":"t","थ":"th","द":"d","ध":"dh","न":"n","प":"p","फ":"ph","ब":"b","भ":"bh","म":"m","य":"y","र":"r","ल":"l","ळ":"ḷ","व":"v","श":"ś","ष":"ṣ","स":"s","ह":"h"};
+  var VIR="्";
+  function iast(s){
+    var o="",i,ch,nx;
+    for(i=0;i<s.length;i++){
+      ch=s[i];
+      if(C[ch]){
+        o+=C[ch]; nx=s[i+1];
+        if(nx===VIR){i++;continue}
+        if(nx&&M[nx]){o+=M[nx];i++;continue}
+        o+="a"; continue;
+      }
+      if(V[ch]){o+=V[ch];continue}
+      if(ch==="ं")o+="ṃ";
+      else if(ch==="ः")o+="ḥ";
+      else if(ch==="ँ")o+="m̐";
+      else if(ch==="ऽ")o+="'";
+      else if(ch==="ॐ")o+="oṃ";
+      else if(ch==="।")o+=" |";
+      else if(ch==="॥")o+=" ||";
+      else if(ch==="‌"||ch==="‍"){}
+      else o+=ch;
+    }
+    return o.replace(/ \| \|/g," ||").replace(/\s+\|/g," |").replace(/\s+/g," ").trim();
+  }
+  /* Brahmic scripts laid out in parallel with Devanagari: shift the code point, then patch the gaps. */
+  var BASE={bn:0x0980,gu:0x0A80,or:0x0B00,te:0x0C00,kn:0x0C80,ml:0x0D00};
+  var FIX={
+    bn:{"व":"ব","ॐ":"ওঁ","ळ":"ল"},
+    gu:{"ॐ":"ૐ"},
+    or:{"व":"ବ","ॐ":"ଓଁ"},
+    te:{"ॐ":"ఓం"},
+    kn:{"ॐ":"ಓಂ"},
+    ml:{"ॐ":"ഓം","ँ":"ം"}
+  };
+  function shift(s,k){
+    var b=BASE[k],f=FIX[k]||{},o="";
+    for(var i=0;i<s.length;i++){
+      var ch=s[i],cp=ch.charCodeAt(0);
+      if(f[ch]!=null){o+=f[ch];continue}
+      if(cp>=0x0901&&cp<=0x094D||cp>=0x0960&&cp<=0x0963||cp==0x0950)o+=String.fromCharCode(cp-0x0900+b);
+      else o+=ch;
+    }
+    return o;
+  }
+  /* Tamil: no letters for aspirated/voiced stops, so the usual temple-book marks ² ³ ⁴ are added after the syllable. */
+  var TC={"क":["க",""],"ख":["க","²"],"ग":["க","³"],"घ":["க","⁴"],"ङ":["ங",""],
+    "च":["ச",""],"छ":["ச","²"],"ज":["ஜ",""],"झ":["ஜ","²"],"ञ":["ஞ",""],
+    "ट":["ட",""],"ठ":["ட","²"],"ड":["ட","³"],"ढ":["ட","⁴"],"ण":["ண",""],
+    "त":["த",""],"थ":["த","²"],"द":["த","³"],"ध":["த","⁴"],"न":["ந",""],
+    "प":["ப",""],"फ":["ப","²"],"ब":["ப","³"],"भ":["ப","⁴"],"म":["ம",""],
+    "य":["ய",""],"र":["ர",""],"ल":["ல",""],"ळ":["ள",""],"व":["வ",""],
+    "श":["ஶ",""],"ष":["ஷ",""],"स":["ஸ",""],"ह":["ஹ",""]};
+  var TV={"अ":"அ","आ":"ஆ","इ":"இ","ई":"ஈ","उ":"உ","ऊ":"ஊ","ऋ":"ரு","ॠ":"ரூ","ऌ":"லு","ए":"ஏ","ऐ":"ஐ","ओ":"ஓ","औ":"ஔ"};
+  var TM={"ा":"ா","ि":"ி","ी":"ீ","ु":"ு","ू":"ூ","ृ":"்ரு","ॄ":"்ரூ","ॢ":"்லு","े":"ே","ै":"ை","ो":"ோ","ौ":"ௌ"};
+  function tamil(s){
+    var o="",i,ch,nx,t;
+    for(i=0;i<s.length;i++){
+      ch=s[i];
+      if(TC[ch]){
+        t=TC[ch]; o+=t[0]; nx=s[i+1];
+        if(nx===VIR){o+="்"+t[1];i++;continue}
+        if(nx&&TM[nx]){o+=TM[nx]+t[1];i++;continue}
+        o+=t[1]; continue;
+      }
+      if(TV[ch]){o+=TV[ch];continue}
+      if(ch==="ं"||ch==="ँ")o+="ம்";
+      else if(ch==="ः")o+="ஃ";
+      else if(ch==="ऽ")o+="’";
+      else if(ch==="ॐ")o+="ஓம்";
+      else if(ch==="‌"||ch==="‍"){}
+      else o+=ch;
+    }
+    return o;
+  }
+  var NAMES=[["dv","देवनागरी","Devanagari"],["ta","தமிழ்","Tamil"],["te","తెలుగు","Telugu"],["kn","ಕನ್ನಡ","Kannada"],["ml","മലയാളം","Malayalam"],["bn","বাংলা","Bengali"],["gu","ગુજરાતી","Gujarati"],["or","ଓଡ଼ିଆ","Odia"]];
+  function to(k,s){
+    if(k==="dv"||!k)return s;
+    if(k==="ta")return tamil(s);
+    if(BASE[k])return shift(s,k);
+    if(k==="la")return iast(s);
+    return s;
+  }
+  return {to:to,iast:iast,names:NAMES};
+})();
+/* Slokas for Children - Part 1: the 12 slokas, stored once in Devanagari (LIPI converts to other scripts at display time).
+   t = title, l = lines, w = the written words in order (glosses are in meanings/<lang>.js, same order),
+   yt = pre-built recitation: v = YouTube id, s/e = start/end seconds of the recitation inside the clip (e 0 = to the end), by = credit. */
+window.SL=[
+{id:"vakratunda",icon:"🐘",col:"#e8833a",t:"वक्रतुण्ड महाकाय",
+ l:["वक्रतुण्ड महाकाय सूर्यकोटि समप्रभ ।","निर्विघ्नं कुरु मे देव सर्वकार्येषु सर्वदा ॥"],
+ w:["वक्रतुण्ड","महाकाय","सूर्यकोटि","समप्रभ","निर्विघ्नं","कुरु","मे","देव","सर्वकार्येषु","सर्वदा"],
+ yt:{v:"lrhvmhQHQHM",s:0,e:0,by:"Sloka Nidhi"}},
+{id:"saraswati",icon:"📚",col:"#4a90c8",t:"सरस्वति नमस्तुभ्यं",
+ l:["सरस्वति नमस्तुभ्यं वरदे कामरूपिणि ।","विद्यारम्भं करिष्यामि सिद्धिर्भवतु मे सदा ॥"],
+ w:["सरस्वति","नमस्तुभ्यं","वरदे","कामरूपिणि","विद्यारम्भं","करिष्यामि","सिद्धिर्भवतु","मे","सदा"],
+ yt:{v:"VEzL6lH3iS0",s:0,e:0,by:"Sloka Nidhi"}},
+{id:"shuklam",icon:"🌕",col:"#8a7fd0",t:"शुक्लाम्बरधरं विष्णुं",
+ l:["शुक्लाम्बरधरं विष्णुं शशिवर्णं चतुर्भुजम् ।","प्रसन्नवदनं ध्यायेत् सर्वविघ्नोपशान्तये ॥"],
+ w:["शुक्लाम्बरधरं","विष्णुं","शशिवर्णं","चतुर्भुजम्","प्रसन्नवदनं","ध्यायेत्","सर्वविघ्नोपशान्तये"],
+ yt:{v:"dvUNKMlwyd4",s:0,e:0,by:"Sloka Nidhi"}},
+{id:"guru",icon:"🙏",col:"#c0605a",t:"गुरुर्ब्रह्मा गुरुर्विष्णुः",
+ l:["गुरुर्ब्रह्मा गुरुर्विष्णुः गुरुर्देवो महेश्वरः ।","गुरुः साक्षात् परब्रह्म तस्मै श्रीगुरवे नमः ॥"],
+ w:["गुरुर्ब्रह्मा","गुरुर्विष्णुः","गुरुर्देवो","महेश्वरः","गुरुः","साक्षात्","परब्रह्म","तस्मै","श्रीगुरवे","नमः"],
+ yt:{v:"jHk5qfH4srE",s:0,e:0,by:"Sloka Nidhi"}},
+{id:"karagre",icon:"🤲",col:"#e0a526",t:"कराग्रे वसते लक्ष्मीः",
+ l:["कराग्रे वसते लक्ष्मीः करमध्ये सरस्वती ।","करमूले तु गोविन्दः प्रभाते करदर्शनम् ॥"],
+ w:["कराग्रे","वसते","लक्ष्मीः","करमध्ये","सरस्वती","करमूले","तु","गोविन्दः","प्रभाते","करदर्शनम्"],
+ yt:{v:"JMR8S-A7CU4",s:0,e:0,by:"Sloka Nidhi"}},
+{id:"samudra",icon:"🌍",col:"#3d9a74",t:"समुद्रवसने देवि",
+ l:["समुद्रवसने देवि पर्वतस्तनमण्डिते ।","विष्णुपत्नि नमस्तुभ्यं पादस्पर्शं क्षमस्व मे ॥"],
+ w:["समुद्रवसने","देवि","पर्वतस्तनमण्डिते","विष्णुपत्नि","नमस्तुभ्यं","पादस्पर्शं","क्षमस्व","मे"],
+ yt:{v:"O5hGR1-LQak",s:0,e:0,by:"Sloka Nidhi"}},
+{id:"deepa",icon:"🪔",col:"#d9682b",t:"दीपज्योतिः परब्रह्म",
+ l:["दीपज्योतिः परब्रह्म दीपज्योतिर्जनार्दनः ।","दीपो हरतु मे पापं दीपज्योतिर्नमोऽस्तु ते ॥"],
+ w:["दीपज्योतिः","परब्रह्म","दीपज्योतिर्जनार्दनः","दीपो","हरतु","मे","पापं","दीपज्योतिर्नमोऽस्तु","ते"],
+ yt:{v:"thUiY7PfPJI",s:0,e:0,by:"Sloka Nidhi"}},
+{id:"tvameva",icon:"💛",col:"#c9567f",t:"त्वमेव माता च पिता त्वमेव",
+ l:["त्वमेव माता च पिता त्वमेव","त्वमेव बन्धुश्च सखा त्वमेव ।","त्वमेव विद्या द्रविणं त्वमेव","त्वमेव सर्वं मम देवदेव ॥"],
+ w:["त्वमेव","माता","च","पिता","बन्धुश्च","सखा","विद्या","द्रविणं","सर्वं","मम","देवदेव"],
+ yt:{v:"QUZpQM4T1aQ",s:0,e:0,by:"Sloka Nidhi"}},
+{id:"kayena",icon:"🌸",col:"#9a6bc0",t:"कायेन वाचा",
+ l:["कायेन वाचा मनसेन्द्रियैर्वा","बुद्ध्यात्मना वा प्रकृतेः स्वभावात् ।","करोमि यद्यत् सकलं परस्मै","नारायणायेति समर्पयामि ॥"],
+ w:["कायेन","वाचा","मनसेन्द्रियैर्वा","बुद्ध्यात्मना","वा","प्रकृतेः","स्वभावात्","करोमि","यद्यत्","सकलं","परस्मै","नारायणायेति","समर्पयामि"],
+ yt:{v:"bdlMhXDFW2o",s:0,e:0,by:"Sloka Nidhi"}},
+{id:"asato",icon:"🌅",col:"#e07b39",t:"असतो मा सद्गमय",
+ l:["ॐ असतो मा सद्गमय ।","तमसो मा ज्योतिर्गमय ।","मृत्योर्मा अमृतं गमय ।","ॐ शान्तिः शान्तिः शान्तिः ॥"],
+ w:["असतो","मा","सद्गमय","तमसो","ज्योतिर्गमय","मृत्योर्मा","अमृतं","गमय","शान्तिः"],
+ yt:{v:"chhrmgHrQjk",s:0,e:0,by:"Sloka Nidhi"}},
+{id:"purnam",icon:"⭕",col:"#3f86a8",t:"पूर्णमदः पूर्णमिदम्",
+ l:["ॐ पूर्णमदः पूर्णमिदं पूर्णात्पूर्णमुदच्यते ।","पूर्णस्य पूर्णमादाय पूर्णमेवावशिष्यते ॥","ॐ शान्तिः शान्तिः शान्तिः ॥"],
+ w:["पूर्णमदः","पूर्णमिदं","पूर्णात्पूर्णमुदच्यते","पूर्णस्य","पूर्णमादाय","पूर्णमेवावशिष्यते","शान्तिः"],
+ yt:{v:"h8QaPZUdyY0",s:0,e:0,by:"The Vedanta Channel"}},
+{id:"sarve",icon:"🌈",col:"#4f9a4a",t:"सर्वे भवन्तु सुखिनः",
+ l:["सर्वे भवन्तु सुखिनः सर्वे सन्तु निरामयाः ।","सर्वे भद्राणि पश्यन्तु मा कश्चिद्दुःखभाग्भवेत् ॥","ॐ शान्तिः शान्तिः शान्तिः ॥"],
+ w:["सर्वे","भवन्तु","सुखिनः","सन्तु","निरामयाः","भद्राणि","पश्यन्तु","मा","कश्चिद्","दुःखभाग्भवेत्"],
+ yt:{v:"oYG3Da33k4g",s:0,e:0,by:"Sloka Nidhi"}}
+];
+/* English: per-sloka texts (to = whom it is said to, when = when to say it, m = meaning, w = word glosses in the order of SL[i].w) and the interface words. */
+window.M=window.M||{};
+M.en={
+name:"English",
+s:{
+vakratunda:{to:"Prayer to Lord Ganesha",when:"Before starting anything new: school, homework, an exam or a journey.",
+ m:"O Lord Ganesha, with the curved trunk and the mighty body, shining as bright as a crore suns, please clear away every obstacle from all that I do, always.",
+ w:["curved trunk","big, mighty body","a crore suns","shining as bright as","free of obstacles","please make","for me","O Lord","in all my work","always"]},
+saraswati:{to:"Prayer to Goddess Saraswati",when:"Before you sit down to study, read or write.",
+ m:"O Goddess Saraswati, I bow to you. You give us what we ask for and can take any form you wish. I am starting my studies now; please bless me so that I always succeed.",
+ w:["O Saraswati","I bow to you","giver of blessings","who takes any form she wishes","the start of my studies","I am going to make","may there be success","for me","always"]},
+shuklam:{to:"Prayer to Lord Ganesha (also said to Vishnu)",when:"At the very start of a prayer or of any good work.",
+ m:"Think of the Lord who wears white clothes, who is bright like the moon, who has four arms and a smiling face. Thinking of him, all obstacles become calm and go away.",
+ w:["wearing white clothes","the Lord who is everywhere","bright as the moon","with four arms","with a smiling face","let us think of him","so that all obstacles calm down"]},
+guru:{to:"Prayer to the Teacher (Guru)",when:"Before a class or a lesson, and whenever you thank your teachers.",
+ m:"The teacher is Brahma, who creates; the teacher is Vishnu, who protects; the teacher is Shiva, the great Lord. The teacher is truly the Supreme God standing before us. I bow to that respected teacher.",
+ w:["the teacher is Brahma (who creates)","the teacher is Vishnu (who protects)","the teacher is God","the great Lord Shiva","the teacher","truly, right before us","the Supreme God","to that","respected teacher","I bow"]},
+karagre:{to:"Morning prayer on waking",when:"First thing when you wake up: open both palms, look at them and say it.",
+ m:"Goddess Lakshmi lives at the tips of my fingers, Goddess Saraswati in the middle of my palm, and Lord Govinda at the base of my palm. So in the morning I look at my hands. (My hands will do good work today.)",
+ w:["at the fingertips","lives","Goddess Lakshmi (wealth)","in the middle of the palm","Goddess Saraswati (learning)","at the base of the palm","and","Lord Govinda (Krishna)","in the morning","looking at the hands"]},
+samudra:{to:"Prayer to Mother Earth",when:"When you get out of bed, before your feet touch the floor.",
+ m:"O Mother Earth, the oceans are your clothes and the mountains are your ornaments. You are the companion of Lord Vishnu. I bow to you. Please forgive me for touching you with my feet.",
+ w:["whose clothes are the oceans","O Goddess","adorned with mountains","companion of Vishnu","I bow to you","the touch of my feet","please forgive","me"]},
+deepa:{to:"Prayer to the lamp",when:"In the evening, when the lamp is lit at home.",
+ m:"The light of the lamp is the Supreme God; the light of the lamp is Lord Vishnu. May the lamp take away my wrong deeds. O light of the lamp, I bow to you.",
+ w:["the light of the lamp","the Supreme God","the light of the lamp is Lord Vishnu","the lamp","may it take away","my","wrong deeds","light of the lamp, I bow","to you"]},
+tvameva:{to:"Prayer to God, our everything",when:"At the end of your prayers, morning or night.",
+ m:"You alone are my mother and my father. You alone are my family and my friend. You alone are my learning and my wealth. You are everything to me, O God of all gods.",
+ w:["you alone","mother","and","father","and family","friend","learning","wealth","everything","my","O God of gods"]},
+kayena:{to:"Offering everything to God",when:"At bedtime, or after finishing any work.",
+ m:"Whatever I do, with my body, my words, my mind or my senses, with my thinking or my heart, or just out of habit, I offer all of it to the Supreme Lord Narayana.",
+ w:["with my body","with my words","with my mind or senses","with my thinking and my heart","or","of my nature","out of habit","I do","whatever","all of it","to the Supreme","\"to Narayana\" — thus","I offer"]},
+asato:{to:"Peace prayer (from the Upanishads)",when:"Any time: morning prayer, school assembly, or before meditation.",
+ m:"Lead me from what is untrue to what is true. Lead me from darkness to light. Lead me from death to what never dies. Om, peace, peace, peace.",
+ w:["from untruth","me","lead to truth","from darkness","lead to light","from death, me","to what never dies","lead","peace"]},
+purnam:{to:"Peace prayer (from the Isha Upanishad)",when:"At the start or end of prayers or study.",
+ m:"That is whole and complete, and this is whole and complete. When the whole comes out of the whole, the whole is still left. It is like lighting many lamps from one lamp: the first flame never becomes smaller. Om, peace, peace, peace.",
+ w:["that is whole","this is whole","from the whole, the whole comes out","of the whole","taking the whole","the whole alone remains","peace"]},
+sarve:{to:"Prayer for everyone's happiness",when:"Any time, and especially at the end of prayers.",
+ m:"May everyone be happy. May everyone be healthy. May everyone see only good things. May no one ever suffer. Om, peace, peace, peace.",
+ w:["everyone","may be","happy","may be","free from illness","good things","may see","not","anyone","may suffer"]}
+},
+ui:{
+title:"Slokas for Children",part:"Part 1",sub:"12 short daily prayers",
+contents:"Contents",howto:"How to use this book",
+howtoText:"<p>Each page has one sloka. Tap <b>▶ Listen</b> to hear it, <b>🔁 Repeat</b> to hear it again and again, and <b>🐢 Slow</b> to hear it slowly.</p><p>Read the sloka line by line with the <b>easy reading</b> under it. The coloured word boxes tell you what each word means.</p><p>Tap <b>⚙</b> to change the script, the meaning language and the voice.</p><p><b>🎙 Record</b>: a parent, a grandparent or a teacher can record every sloka in their own voice. Then choose in ⚙ whether the book plays the ready-made recitation or your recording.</p>",
+listen:"Listen",pause:"Pause",repeat:"Repeat",slow:"Slow",
+when:"When to say it",meaning:"Meaning",words:"Word by word",easy:"Easy reading",
+settings:"Settings",script:"Sloka script",lang:"Meaning language",voice:"Voice",
+voicePre:"Ready-made recitation",voiceMine:"My recordings",voiceAuto:"My recording where I have one, else ready-made",
+easyShow:"Show easy reading",record:"Record",recordAll:"Record all slokas",
+recStart:"● Start recording",recStop:"■ Stop",recPlay:"▶ Play mine",recAgain:"Record again",recDel:"Delete",
+recNone:"Not recorded yet",recHave:"Recorded",recNext:"Next sloka ›",recPrev:"‹ Previous",
+recHelp:"Find a quiet room. Tap Start, say the sloka clearly and slowly, then tap Stop. Listen, and record again if you like. Recordings stay on this phone only.",
+recDone:"recorded",backup:"Save all my recordings as a file",restore:"Load recordings from a file",
+mic:"The microphone could not be opened. Please allow microphone access for this page.",
+noMine:"No recording yet for this sloka; playing the ready-made recitation.",
+openYT:"Open in YouTube",credit:"Ready-made recitation",textSize:"Text size",
+close:"Close",more:"More devotional books",support:"Support the Trust",
+back:"May all children grow up happy, healthy and good.",part2:"Part 2 is coming soon.",
+sloka:"Sloka",of:"of",cover:"Cover",home:"Contents"
+}
+};
+/* Tamil: per-sloka texts (to = whom it is said to, when = when to say it, m = meaning, w = word glosses in the order of SL[i].w) and the interface words. */
+window.M=window.M||{};
+M.ta={
+name:"தமிழ்",
+s:{
+vakratunda:{to:"விநாயகருக்கான பிரார்த்தனை",when:"புதிதாக எதையும் தொடங்கும் முன்: பள்ளி, வீட்டுப்பாடம், தேர்வு அல்லது பயணம்.",
+ m:"வளைந்த தும்பிக்கையும் பெரிய உடலும் கொண்டவரே, கோடி சூரியன்களைப் போல ஒளிரும் விநாயகப் பெருமானே, நான் செய்யும் எல்லா வேலைகளிலும் எப்போதும் தடைகளை நீக்கி அருள்வாயாக.",
+ w:["வளைந்த தும்பிக்கை","பெரிய, வலிமையான உடல்","கோடி சூரியன்கள்","போல ஒளிர்பவர்","தடை இல்லாமல்","செய்வாயாக","எனக்கு","இறைவனே","எல்லா வேலைகளிலும்","எப்போதும்"]},
+saraswati:{to:"சரஸ்வதி தேவிக்கான பிரார்த்தனை",when:"படிக்க, வாசிக்க அல்லது எழுத உட்காரும் முன்.",
+ m:"சரஸ்வதி தேவியே, உன்னை வணங்குகிறேன். நாம் கேட்பதைத் தருபவள் நீ; விரும்பிய வடிவம் எடுப்பவள் நீ. இப்போது என் படிப்பைத் தொடங்குகிறேன்; எப்போதும் வெற்றி கிடைக்க அருள்வாயாக.",
+ w:["சரஸ்வதியே","உன்னை வணங்குகிறேன்","வரம் தருபவளே","விரும்பிய வடிவம் எடுப்பவளே","படிப்பின் தொடக்கம்","செய்யப் போகிறேன்","வெற்றி உண்டாகட்டும்","எனக்கு","எப்போதும்"]},
+shuklam:{to:"விநாயகருக்கான பிரார்த்தனை (விஷ்ணுவுக்கும் சொல்வர்)",when:"பிரார்த்தனை அல்லது எந்த நல்ல வேலையின் தொடக்கத்திலும்.",
+ m:"வெள்ளை ஆடை அணிந்தவர், நிலவு போல ஒளிர்பவர், நான்கு கைகளும் புன்னகை முகமும் கொண்ட இறைவனை நினைப்போம். அவரை நினைத்தால் எல்லாத் தடைகளும் அடங்கி விலகிவிடும்.",
+ w:["வெள்ளை ஆடை அணிந்தவர்","எங்கும் நிறைந்த இறைவன்","நிலவு போல ஒளிர்பவர்","நான்கு கைகள் உடையவர்","புன்னகை முகம் கொண்டவர்","அவரை நினைப்போம்","எல்லாத் தடைகளும் அடங்க"]},
+guru:{to:"ஆசிரியருக்கான (குரு) பிரார்த்தனை",when:"வகுப்பு அல்லது பாடம் தொடங்கும் முன், ஆசிரியர்களுக்கு நன்றி சொல்லும்போதெல்லாம்.",
+ m:"ஆசிரியரே பிரம்மா, படைப்பவர்; ஆசிரியரே விஷ்ணு, காப்பவர்; ஆசிரியரே மகேஸ்வரனான சிவன். ஆசிரியரே நம் முன் நிற்கும் பரம்பொருள். அந்த மதிப்பிற்குரிய ஆசிரியரை வணங்குகிறேன்.",
+ w:["குருவே பிரம்மா (படைப்பவர்)","குருவே விஷ்ணு (காப்பவர்)","குருவே தெய்வம்","மகேஸ்வரனான சிவன்","குரு","உண்மையில், நம் கண் முன்","பரம்பொருள்","அந்த","மதிப்பிற்குரிய குருவுக்கு","வணக்கம்"]},
+karagre:{to:"காலையில் எழுந்ததும் சொல்லும் பிரார்த்தனை",when:"காலையில் கண் விழித்ததும் முதலில்: இரு உள்ளங்கைகளையும் விரித்துப் பார்த்துச் சொல்லுங்கள்.",
+ m:"என் விரல் நுனிகளில் லட்சுமி தேவி வசிக்கிறாள், உள்ளங்கையின் நடுவில் சரஸ்வதி தேவி, உள்ளங்கையின் அடியில் கோவிந்தன். அதனால் காலையில் என் கைகளைப் பார்க்கிறேன். (இன்று என் கைகள் நல்ல வேலைகள் செய்யும்.)",
+ w:["விரல் நுனியில்","வசிக்கிறாள்","லட்சுமி தேவி (செல்வம்)","உள்ளங்கையின் நடுவில்","சரஸ்வதி தேவி (கல்வி)","உள்ளங்கையின் அடியில்","மேலும்","கோவிந்தன் (கிருஷ்ணன்)","காலையில்","கைகளைப் பார்த்து"]},
+samudra:{to:"பூமாதேவிக்கான பிரார்த்தனை",when:"படுக்கையிலிருந்து எழும்போது, கால் தரையைத் தொடும் முன்.",
+ m:"பூமாதேவியே, கடல்கள் உன் ஆடை, மலைகள் உன் அணிகலன்கள். நீ விஷ்ணுவின் துணைவி. உன்னை வணங்குகிறேன். என் கால்களால் உன்னைத் தொடுவதற்கு என்னை மன்னித்துவிடு.",
+ w:["கடலையே ஆடையாகக் கொண்டவளே","தேவியே","மலைகளை அணிந்தவளே","விஷ்ணுவின் துணைவியே","உன்னை வணங்குகிறேன்","என் கால் படுவதை","மன்னிப்பாயாக","என்னை"]},
+deepa:{to:"விளக்குக்கான பிரார்த்தனை",when:"மாலையில், வீட்டில் விளக்கு ஏற்றும்போது.",
+ m:"விளக்கின் ஒளியே பரம்பொருள்; விளக்கின் ஒளியே விஷ்ணு. விளக்கு என் தவறுகளை நீக்கட்டும். விளக்கின் ஒளியே, உன்னை வணங்குகிறேன்.",
+ w:["விளக்கின் ஒளி","பரம்பொருள்","விளக்கின் ஒளியே விஷ்ணு","விளக்கு","நீக்கட்டும்","என்","தவறுகளை","விளக்கொளியே, வணக்கம்","உனக்கு"]},
+tvameva:{to:"எல்லாமுமான இறைவனுக்கான பிரார்த்தனை",when:"காலை அல்லது இரவு பிரார்த்தனையின் முடிவில்.",
+ m:"நீயே என் அம்மா, நீயே என் அப்பா. நீயே என் உறவு, நீயே என் நண்பன். நீயே என் கல்வி, நீயே என் செல்வம். தேவர்களுக்கெல்லாம் தேவனே, நீயே எனக்கு எல்லாம்.",
+ w:["நீயே","அம்மா","மேலும்","அப்பா","மேலும் உறவு","நண்பன்","கல்வி","செல்வம்","எல்லாம்","என்","தேவாதி தேவனே"]},
+kayena:{to:"எல்லாவற்றையும் இறைவனுக்கு அர்ப்பணித்தல்",when:"தூங்கப் போகும் முன், அல்லது எந்த வேலையையும் முடித்த பின்.",
+ m:"என் உடலால், சொல்லால், மனத்தால், புலன்களால், அறிவால், உள்ளத்தால், அல்லது பழக்கத்தால் நான் எதைச் செய்தாலும், அவை அனைத்தையும் பரம்பொருளான நாராயணனுக்கு அர்ப்பணிக்கிறேன்.",
+ w:["உடலால்","சொல்லால்","மனத்தால், புலன்களால்","அறிவால், உள்ளத்தால்","அல்லது","என் இயல்பால்","பழக்கத்தால்","செய்கிறேன்","எதை","அவை அனைத்தையும்","பரம்பொருளுக்கு","\"நாராயணனுக்கு\" என்று","அர்ப்பணிக்கிறேன்"]},
+asato:{to:"சாந்தி பிரார்த்தனை (உபநிடதத்திலிருந்து)",when:"எப்போது வேண்டுமானாலும்: காலைப் பிரார்த்தனை, பள்ளிக் கூட்டம், அல்லது தியானத்துக்கு முன்.",
+ m:"பொய்யிலிருந்து உண்மைக்கு என்னை அழைத்துச் செல். இருளிலிருந்து ஒளிக்கு என்னை அழைத்துச் செல். மரணத்திலிருந்து அழியாத நிலைக்கு என்னை அழைத்துச் செல். ஓம், சாந்தி, சாந்தி, சாந்தி.",
+ w:["பொய்யிலிருந்து","என்னை","உண்மைக்கு அழைத்துச் செல்","இருளிலிருந்து","ஒளிக்கு அழைத்துச் செல்","மரணத்திலிருந்து, என்னை","அழியாத நிலைக்கு","அழைத்துச் செல்","அமைதி"]},
+purnam:{to:"சாந்தி பிரார்த்தனை (ஈஷா உபநிடதத்திலிருந்து)",when:"பிரார்த்தனை அல்லது படிப்பின் தொடக்கத்திலோ முடிவிலோ.",
+ m:"அது முழுமையானது, இதுவும் முழுமையானது. முழுமையிலிருந்து முழுமை வெளிவந்தாலும், மீதி இருப்பதும் முழுமையே. ஒரு விளக்கிலிருந்து பல விளக்குகளை ஏற்றுவது போல: முதல் சுடர் ஒருபோதும் குறைவதில்லை. ஓம், சாந்தி, சாந்தி, சாந்தி.",
+ w:["அது முழுமை","இது முழுமை","முழுமையிலிருந்து முழுமை வருகிறது","முழுமையின்","முழுமையை எடுத்தாலும்","முழுமையே மீதி இருக்கும்","அமைதி"]},
+sarve:{to:"எல்லோரின் மகிழ்ச்சிக்கான பிரார்த்தனை",when:"எப்போது வேண்டுமானாலும், குறிப்பாகப் பிரார்த்தனையின் முடிவில்.",
+ m:"எல்லோரும் மகிழ்ச்சியாக இருக்கட்டும். எல்லோரும் நோயின்றி நலமாக இருக்கட்டும். எல்லோரும் நல்லதையே காணட்டும். யாரும் ஒருபோதும் துன்பப்பட வேண்டாம். ஓம், சாந்தி, சாந்தி, சாந்தி.",
+ w:["எல்லோரும்","இருக்கட்டும்","மகிழ்ச்சியாக","இருக்கட்டும்","நோயின்றி","நல்லவற்றை","காணட்டும்","இல்லை","யாரும்","துன்பப்பட"]}
+},
+ui:{
+title:"குழந்தைகளுக்கான ஸ்லோகங்கள்",part:"பாகம் 1",sub:"தினமும் சொல்ல 12 சிறிய பிரார்த்தனைகள்",
+contents:"பொருளடக்கம்",howto:"இந்தப் புத்தகத்தைப் பயன்படுத்துவது எப்படி",
+howtoText:"<p>ஒவ்வொரு பக்கத்திலும் ஒரு ஸ்லோகம் உள்ளது. கேட்க <b>▶ கேள்</b>, மீண்டும் மீண்டும் கேட்க <b>🔁 மீண்டும்</b>, மெதுவாகக் கேட்க <b>🐢 மெதுவாக</b> என்பதைத் தொடுங்கள்.</p><p>ஸ்லோகத்தின் கீழே உள்ள <b>எளிய வாசிப்பு</b> உதவியுடன் வரி வரியாகப் படியுங்கள். வண்ணச் சொல் பெட்டிகள் ஒவ்வொரு சொல்லின் பொருளையும் சொல்லும்.</p><p>எழுத்து வடிவம், பொருள் மொழி, குரல் ஆகியவற்றை மாற்ற <b>⚙</b> தொடுங்கள்.</p><p><b>🎙 பதிவு</b>: அம்மா, அப்பா, தாத்தா, பாட்டி அல்லது ஆசிரியர் ஒவ்வொரு ஸ்லோகத்தையும் தங்கள் குரலில் பதிவு செய்யலாம். பிறகு ⚙ இல், புத்தகம் தயாரான பாராயணத்தை ஒலிக்க வேண்டுமா அல்லது உங்கள் பதிவை ஒலிக்க வேண்டுமா என்று தேர்ந்தெடுக்கலாம்.</p>",
+listen:"கேள்",pause:"நிறுத்து",repeat:"மீண்டும்",slow:"மெதுவாக",
+when:"எப்போது சொல்ல வேண்டும்",meaning:"பொருள்",words:"சொல்லுக்குச் சொல்",easy:"எளிய வாசிப்பு",
+settings:"அமைப்புகள்",script:"ஸ்லோக எழுத்து வடிவம்",lang:"பொருள் மொழி",voice:"குரல்",
+voicePre:"தயாரான பாராயணம்",voiceMine:"என் பதிவுகள்",voiceAuto:"என் பதிவு இருந்தால் அது, இல்லையெனில் தயாரானது",
+easyShow:"எளிய வாசிப்பைக் காட்டு",record:"பதிவு",recordAll:"எல்லா ஸ்லோகங்களையும் பதிவு செய்",
+recStart:"● பதிவைத் தொடங்கு",recStop:"■ நிறுத்து",recPlay:"▶ என் பதிவைக் கேள்",recAgain:"மீண்டும் பதிவு செய்",recDel:"நீக்கு",
+recNone:"இன்னும் பதிவு செய்யவில்லை",recHave:"பதிவு செய்யப்பட்டது",recNext:"அடுத்த ஸ்லோகம் ›",recPrev:"‹ முந்தையது",
+recHelp:"அமைதியான அறையைத் தேர்ந்தெடுங்கள். தொடங்கு என்பதைத் தொட்டு, ஸ்லோகத்தைத் தெளிவாகவும் மெதுவாகவும் சொல்லி, பிறகு நிறுத்து என்பதைத் தொடுங்கள். கேட்டுப் பாருங்கள், விரும்பினால் மீண்டும் பதிவு செய்யுங்கள். பதிவுகள் இந்த போனில் மட்டுமே இருக்கும்.",
+recDone:"பதிவானவை",backup:"என் பதிவுகள் அனைத்தையும் ஒரு கோப்பாகச் சேமி",restore:"கோப்பிலிருந்து பதிவுகளை ஏற்று",
+mic:"மைக்ரோஃபோனைத் திறக்க முடியவில்லை. இந்தப் பக்கத்திற்கு மைக்ரோஃபோன் அனுமதி தாருங்கள்.",
+noMine:"இந்த ஸ்லோகத்திற்கு இன்னும் பதிவு இல்லை; தயாரான பாராயணம் ஒலிக்கிறது.",
+openYT:"YouTube இல் திற",credit:"தயாரான பாராயணம்",textSize:"எழுத்தின் அளவு",
+close:"மூடு",more:"மேலும் பக்திப் புத்தகங்கள்",support:"அறக்கட்டளைக்கு ஆதரவு தாருங்கள்",
+back:"எல்லாக் குழந்தைகளும் மகிழ்ச்சியாக, நலமாக, நல்லவர்களாக வளரட்டும்.",part2:"பாகம் 2 விரைவில் வருகிறது.",
+sloka:"ஸ்லோகம்",of:"/",cover:"அட்டை",home:"பொருளடக்கம்"
+}
+};
+/* Hindi: per-sloka texts (to = whom it is said to, when = when to say it, m = meaning, w = word glosses in the order of SL[i].w) and the interface words. */
+window.M=window.M||{};
+M.hi={
+name:"हिन्दी",
+s:{
+vakratunda:{to:"गणेश जी की प्रार्थना",when:"कोई भी नया काम शुरू करने से पहले: स्कूल, होमवर्क, परीक्षा या यात्रा।",
+ m:"हे गणेश जी, टेढ़ी सूँड़ और बड़े शक्तिशाली शरीर वाले, करोड़ सूरजों जितने चमकने वाले, मेरे हर काम की सारी रुकावटें हमेशा दूर कर दो।",
+ w:["टेढ़ी सूँड़","बड़ा, शक्तिशाली शरीर","करोड़ सूरज","जितना चमकने वाले","बिना रुकावट","कर दो","मेरे","हे भगवान","मेरे सब कामों में","हमेशा"]},
+saraswati:{to:"सरस्वती माँ की प्रार्थना",when:"पढ़ने, लिखने या पढ़ाई करने बैठने से पहले।",
+ m:"हे सरस्वती माँ, आपको प्रणाम। आप हमें मनचाहा वरदान देती हैं और जो चाहें वह रूप ले सकती हैं। मैं अब अपनी पढ़ाई शुरू कर रहा हूँ; मुझे आशीर्वाद दो कि मुझे हमेशा सफलता मिले।",
+ w:["हे सरस्वती माँ","आपको प्रणाम","वरदान देने वाली","जो चाहे वह रूप लेने वाली","पढ़ाई की शुरुआत","मैं करने जा रहा हूँ","सफलता मिले","मुझे","हमेशा"]},
+shuklam:{to:"गणेश जी की प्रार्थना (विष्णु भगवान के लिए भी)",when:"पूजा की बिल्कुल शुरुआत में, या कोई भी अच्छा काम शुरू करते समय।",
+ m:"उन भगवान का ध्यान करो जो सफ़ेद कपड़े पहनते हैं, जो चाँद जैसे उजले हैं, जिनके चार हाथ हैं और चेहरे पर मुस्कान है। उनका ध्यान करने से सारी रुकावटें शांत होकर दूर हो जाती हैं।",
+ w:["सफ़ेद कपड़े पहने","हर जगह रहने वाले भगवान","चाँद जैसे उजले","चार हाथों वाले","मुस्कुराते चेहरे वाले","उनका ध्यान करें","ताकि सब रुकावटें शांत हों"]},
+guru:{to:"गुरु (शिक्षक) की प्रार्थना",when:"कक्षा या पाठ से पहले, और जब भी आप अपने गुरुजनों को धन्यवाद दें।",
+ m:"गुरु ब्रह्मा हैं, जो बनाते हैं; गुरु विष्णु हैं, जो रक्षा करते हैं; गुरु शिव जी हैं, महान भगवान। गुरु सच में हमारे सामने खड़े परम भगवान हैं। उन आदरणीय गुरु को मेरा प्रणाम।",
+ w:["गुरु ब्रह्मा हैं (जो बनाते हैं)","गुरु विष्णु हैं (जो रक्षा करते हैं)","गुरु भगवान हैं","महान शिव जी","गुरु","सच में, हमारे सामने","परम भगवान","उन","आदरणीय गुरु को","प्रणाम"]},
+karagre:{to:"सुबह उठते ही की प्रार्थना",when:"सुबह उठते ही सबसे पहले: दोनों हथेलियाँ खोलो, उन्हें देखो और यह बोलो।",
+ m:"मेरी उँगलियों के सिरों पर लक्ष्मी माँ रहती हैं, हथेली के बीच में सरस्वती माँ, और हथेली की जड़ में गोविन्द भगवान। इसलिए सुबह मैं अपने हाथ देखता हूँ। (आज मेरे हाथ अच्छे काम करेंगे।)",
+ w:["उँगलियों के सिरे पर","रहती हैं","लक्ष्मी माँ (धन)","हथेली के बीच में","सरस्वती माँ (विद्या)","हथेली की जड़ में","और","गोविन्द भगवान (कृष्ण)","सुबह","हाथों को देखना"]},
+samudra:{to:"धरती माँ की प्रार्थना",when:"बिस्तर से उठते समय, ज़मीन पर पैर रखने से पहले।",
+ m:"हे धरती माँ, समुद्र आपके कपड़े हैं और पर्वत आपके गहने। आप विष्णु भगवान की साथी हैं। आपको प्रणाम। मेरे पैर आपको छूते हैं, इसके लिए मुझे माफ़ करना।",
+ w:["समुद्र जिनके कपड़े हैं","हे देवी","पर्वतों से सजी","विष्णु भगवान की साथी","आपको प्रणाम","मेरे पैरों का छूना","माफ़ करना","मुझे"]},
+deepa:{to:"दीपक की प्रार्थना",when:"शाम को, जब घर में दीया जलाया जाए।",
+ m:"दीपक की रोशनी परम भगवान है; दीपक की रोशनी विष्णु भगवान है। दीपक मेरे बुरे कामों को दूर करे। हे दीपक की रोशनी, आपको प्रणाम।",
+ w:["दीपक की रोशनी","परम भगवान","दीपक की रोशनी विष्णु भगवान है","दीपक","दूर करे","मेरे","बुरे काम","दीपक की रोशनी, प्रणाम","आपको"]},
+tvameva:{to:"भगवान की प्रार्थना, जो हमारे सब कुछ हैं",when:"सुबह या रात, अपनी प्रार्थना के अंत में।",
+ m:"आप ही मेरी माता हो और आप ही मेरे पिता। आप ही मेरा परिवार हो और आप ही मेरे मित्र। आप ही मेरी विद्या हो और आप ही मेरा धन। हे सब देवों के देव, आप ही मेरे सब कुछ हो।",
+ w:["आप ही","माता","और","पिता","और परिवार","मित्र","विद्या","धन","सब कुछ","मेरे","हे देवों के देव"]},
+kayena:{to:"सब कुछ भगवान को अर्पित करना",when:"सोने से पहले, या कोई भी काम पूरा करने के बाद।",
+ m:"मैं जो कुछ भी करता हूँ, अपने शरीर से, अपनी बातों से, अपने मन या इंद्रियों से, अपनी सोच या दिल से, या बस आदत से, वह सब मैं परम भगवान नारायण को अर्पित करता हूँ।",
+ w:["शरीर से","वाणी से","मन या इंद्रियों से","सोच और दिल से","या","अपने स्वभाव से","आदत से","मैं करता हूँ","जो कुछ भी","वह सब","परम","\"नारायण को\" — ऐसे","अर्पित करता हूँ"]},
+asato:{to:"शांति प्रार्थना (उपनिषद से)",when:"कभी भी: सुबह की प्रार्थना, स्कूल की प्रार्थना-सभा, या ध्यान से पहले।",
+ m:"मुझे झूठ से सच की ओर ले चलो। मुझे अँधेरे से रोशनी की ओर ले चलो। मुझे मृत्यु से उस ओर ले चलो जो कभी नहीं मरता। ॐ शांति, शांति, शांति।",
+ w:["झूठ से","मुझे","सच की ओर ले चलो","अँधेरे से","रोशनी की ओर ले चलो","मृत्यु से, मुझे","अमरता की ओर","ले चलो","शांति"]},
+purnam:{to:"शांति प्रार्थना (ईशा उपनिषद से)",when:"प्रार्थना या पढ़ाई की शुरुआत या अंत में।",
+ m:"वह पूरा और पूर्ण है, और यह भी पूरा और पूर्ण है। पूर्ण में से पूर्ण निकालने पर भी पूर्ण ही बचता है। यह ऐसा है जैसे एक दीये से बहुत सारे दीये जलाना: पहले दीये की लौ कभी छोटी नहीं होती। ॐ शांति, शांति, शांति।",
+ w:["वह पूर्ण है","यह पूर्ण है","पूर्ण से पूर्ण निकलता है","पूर्ण का","पूर्ण को लेकर","पूर्ण ही बचता है","शांति"]},
+sarve:{to:"सबकी खुशी के लिए प्रार्थना",when:"कभी भी, और खासकर प्रार्थना के अंत में।",
+ m:"सब खुश रहें। सब स्वस्थ रहें। सब केवल अच्छी चीज़ें देखें। कोई भी कभी दुखी न हो। ॐ शांति, शांति, शांति।",
+ w:["सब","हों","सुखी","हों","रोग से मुक्त","अच्छी चीज़ें","देखें","न","कोई","दुखी हो"]}
+},
+ui:{
+title:"बच्चों के श्लोक",part:"भाग 1",sub:"रोज़ की 12 छोटी प्रार्थनाएँ",
+contents:"विषय-सूची",howto:"इस किताब का उपयोग कैसे करें",
+howtoText:"<p>हर पन्ने पर एक श्लोक है। सुनने के लिए <b>▶ सुनो</b> दबाओ, बार-बार सुनने के लिए <b>🔁 दोहराओ</b>, और धीरे-धीरे सुनने के लिए <b>🐢 धीरे</b>।</p><p>श्लोक को उसके नीचे दिए <b>आसान पाठ</b> के साथ एक-एक पंक्ति करके पढ़ो। रंगीन शब्द-डिब्बे बताते हैं कि हर शब्द का क्या मतलब है।</p><p>लिपि, अर्थ की भाषा और आवाज़ बदलने के लिए <b>⚙</b> दबाओ।</p><p><b>🎙 रिकॉर्ड</b>: माता-पिता, दादा-दादी, नाना-नानी या शिक्षक हर श्लोक अपनी आवाज़ में रिकॉर्ड कर सकते हैं। फिर ⚙ में चुनो कि किताब तैयार पाठ सुनाए या आपकी रिकॉर्डिंग।</p>",
+listen:"सुनो",pause:"रुको",repeat:"दोहराओ",slow:"धीरे",
+when:"कब बोलें",meaning:"अर्थ",words:"शब्द-दर-शब्द",easy:"आसान पाठ",
+settings:"सेटिंग्स",script:"श्लोक की लिपि",lang:"अर्थ की भाषा",voice:"आवाज़",
+voicePre:"तैयार पाठ",voiceMine:"मेरी रिकॉर्डिंग",voiceAuto:"जहाँ मेरी रिकॉर्डिंग है वहाँ वह, बाकी तैयार पाठ",
+easyShow:"आसान पाठ दिखाओ",record:"रिकॉर्ड",recordAll:"सारे श्लोक रिकॉर्ड करो",
+recStart:"● रिकॉर्डिंग शुरू करो",recStop:"■ रोको",recPlay:"▶ मेरी सुनो",recAgain:"फिर से रिकॉर्ड करो",recDel:"मिटाओ",
+recNone:"अभी रिकॉर्ड नहीं किया",recHave:"रिकॉर्ड हो गया",recNext:"अगला श्लोक ›",recPrev:"‹ पिछला",
+recHelp:"कोई शांत कमरा चुनो। शुरू दबाओ, श्लोक साफ़ और धीरे-धीरे बोलो, फिर रोको दबाओ। सुनो, और चाहो तो फिर से रिकॉर्ड करो। रिकॉर्डिंग सिर्फ़ इसी फ़ोन में रहती हैं।",
+recDone:"रिकॉर्ड हुए",backup:"मेरी सारी रिकॉर्डिंग एक फ़ाइल में सहेजो",restore:"फ़ाइल से रिकॉर्डिंग लाओ",
+mic:"माइक्रोफ़ोन नहीं खुल सका। कृपया इस पेज को माइक्रोफ़ोन इस्तेमाल करने की अनुमति दें।",
+noMine:"इस श्लोक की अभी कोई रिकॉर्डिंग नहीं है; तैयार पाठ चल रहा है।",
+openYT:"YouTube में खोलें",credit:"तैयार पाठ",textSize:"अक्षरों का आकार",
+close:"बंद करो",more:"और भक्ति पुस्तकें",support:"ट्रस्ट की सहायता करें",
+back:"सभी बच्चे खुश, स्वस्थ और अच्छे बनकर बड़े हों।",part2:"भाग 2 जल्द आ रहा है।",
+sloka:"श्लोक",of:"में से",cover:"मुखपृष्ठ",home:"विषय-सूची"
+}
+};
+/* Kannada: per-sloka texts (to = whom it is said to, when = when to say it, m = meaning, w = word glosses in the order of SL[i].w) and the interface words. */
+window.M=window.M||{};
+M.kn={
+name:"ಕನ್ನಡ",
+s:{
+vakratunda:{to:"ಗಣೇಶನಿಗೆ ಪ್ರಾರ್ಥನೆ",when:"ಯಾವುದೇ ಹೊಸ ಕೆಲಸ ಶುರು ಮಾಡುವ ಮೊದಲು: ಶಾಲೆ, ಮನೆಗೆಲಸ, ಪರೀಕ್ಷೆ ಅಥವಾ ಪ್ರಯಾಣ.",
+ m:"ಬಾಗಿದ ಸೊಂಡಿಲಿನ, ದೊಡ್ಡ ಬಲಶಾಲಿ ದೇಹದ, ಕೋಟಿ ಸೂರ್ಯರಂತೆ ಹೊಳೆಯುವ ಗಣೇಶನೇ, ನಾನು ಮಾಡುವ ಎಲ್ಲಾ ಕೆಲಸಗಳಲ್ಲಿ ಯಾವಾಗಲೂ ಎಲ್ಲಾ ಅಡ್ಡಿಗಳನ್ನು ದೂರ ಮಾಡು.",
+ w:["ಬಾಗಿದ ಸೊಂಡಿಲು","ದೊಡ್ಡ, ಬಲಶಾಲಿ ದೇಹ","ಕೋಟಿ ಸೂರ್ಯರು","ಅಷ್ಟು ಹೊಳೆಯುವ","ಅಡ್ಡಿ ಇಲ್ಲದಂತೆ","ದಯವಿಟ್ಟು ಮಾಡು","ನನಗೆ","ಓ ದೇವನೇ","ನನ್ನ ಎಲ್ಲಾ ಕೆಲಸಗಳಲ್ಲಿ","ಯಾವಾಗಲೂ"]},
+saraswati:{to:"ಸರಸ್ವತಿ ದೇವಿಗೆ ಪ್ರಾರ್ಥನೆ",when:"ಓದಲು, ಬರೆಯಲು ಅಥವಾ ಕಲಿಯಲು ಕುಳಿತುಕೊಳ್ಳುವ ಮೊದಲು.",
+ m:"ಓ ಸರಸ್ವತಿ ದೇವಿ, ನಿನಗೆ ನಮಸ್ಕಾರ. ನಾವು ಕೇಳಿದ್ದನ್ನು ಕೊಡುವವಳು ನೀನು, ಬೇಕಾದ ರೂಪ ತಾಳುವವಳು ನೀನು. ನಾನು ಈಗ ಓದು ಶುರು ಮಾಡುತ್ತಿದ್ದೇನೆ; ನನಗೆ ಯಾವಾಗಲೂ ಯಶಸ್ಸು ಸಿಗಲಿ ಎಂದು ಆಶೀರ್ವದಿಸು.",
+ w:["ಓ ಸರಸ್ವತಿ","ನಿನಗೆ ನಮಸ್ಕಾರ","ವರ ಕೊಡುವವಳು","ಬೇಕಾದ ರೂಪ ತಾಳುವವಳು","ಓದಿನ ಆರಂಭ","ನಾನು ಮಾಡುತ್ತೇನೆ","ಯಶಸ್ಸು ಸಿಗಲಿ","ನನಗೆ","ಯಾವಾಗಲೂ"]},
+shuklam:{to:"ಗಣೇಶನಿಗೆ ಪ್ರಾರ್ಥನೆ (ವಿಷ್ಣುವಿಗೂ ಹೇಳುತ್ತಾರೆ)",when:"ಪೂಜೆ ಅಥವಾ ಯಾವುದೇ ಒಳ್ಳೆಯ ಕೆಲಸದ ಮೊಟ್ಟಮೊದಲಿಗೆ.",
+ m:"ಬಿಳಿ ಬಟ್ಟೆ ಧರಿಸಿದ, ಚಂದ್ರನಂತೆ ಹೊಳೆಯುವ, ನಾಲ್ಕು ಕೈಗಳ, ನಗುಮುಖದ ದೇವರನ್ನು ನೆನೆಯೋಣ. ಅವನನ್ನು ನೆನೆದರೆ ಎಲ್ಲಾ ಅಡ್ಡಿಗಳು ಶಾಂತವಾಗಿ ದೂರ ಹೋಗುತ್ತವೆ.",
+ w:["ಬಿಳಿ ಬಟ್ಟೆ ಧರಿಸಿದ","ಎಲ್ಲೆಡೆ ಇರುವ ದೇವರು","ಚಂದ್ರನಂತೆ ಹೊಳೆಯುವ","ನಾಲ್ಕು ಕೈಗಳ","ನಗುಮುಖದ","ಅವನನ್ನು ನೆನೆಯೋಣ","ಎಲ್ಲಾ ಅಡ್ಡಿಗಳು ಶಾಂತವಾಗಲು"]},
+guru:{to:"ಗುರುವಿಗೆ ಪ್ರಾರ್ಥನೆ",when:"ತರಗತಿ ಅಥವಾ ಪಾಠದ ಮೊದಲು, ಮತ್ತು ಗುರುಗಳಿಗೆ ಧನ್ಯವಾದ ಹೇಳುವಾಗ.",
+ m:"ಗುರುವೇ ಸೃಷ್ಟಿಸುವ ಬ್ರಹ್ಮ; ಗುರುವೇ ಕಾಪಾಡುವ ವಿಷ್ಣು; ಗುರುವೇ ಮಹಾದೇವ ಶಿವ. ಗುರುವೇ ನಮ್ಮ ಮುಂದೆ ನಿಂತಿರುವ ಪರಮ ದೇವರು. ಅಂತಹ ಪೂಜ್ಯ ಗುರುವಿಗೆ ನಮಸ್ಕಾರ.",
+ w:["ಗುರುವೇ ಬ್ರಹ್ಮ (ಸೃಷ್ಟಿಸುವವನು)","ಗುರುವೇ ವಿಷ್ಣು (ಕಾಪಾಡುವವನು)","ಗುರುವೇ ದೇವರು","ಮಹಾದೇವ ಶಿವ","ಗುರು","ನಿಜವಾಗಿ, ನಮ್ಮ ಮುಂದೆ","ಪರಮ ದೇವರು","ಅಂತಹ","ಪೂಜ್ಯ ಗುರುವಿಗೆ","ನಮಸ್ಕಾರ"]},
+karagre:{to:"ಎದ್ದ ತಕ್ಷಣ ಬೆಳಗಿನ ಪ್ರಾರ್ಥನೆ",when:"ಬೆಳಿಗ್ಗೆ ಎದ್ದ ತಕ್ಷಣ: ಎರಡೂ ಅಂಗೈಗಳನ್ನು ತೆರೆದು, ನೋಡುತ್ತಾ ಹೇಳು.",
+ m:"ನನ್ನ ಬೆರಳ ತುದಿಯಲ್ಲಿ ಲಕ್ಷ್ಮಿ, ಅಂಗೈ ಮಧ್ಯದಲ್ಲಿ ಸರಸ್ವತಿ, ಅಂಗೈ ಬುಡದಲ್ಲಿ ಗೋವಿಂದ ಇದ್ದಾರೆ. ಅದಕ್ಕೇ ಬೆಳಿಗ್ಗೆ ನನ್ನ ಕೈಗಳನ್ನು ನೋಡುತ್ತೇನೆ. (ಇಂದು ನನ್ನ ಕೈಗಳು ಒಳ್ಳೆಯ ಕೆಲಸ ಮಾಡುತ್ತವೆ.)",
+ w:["ಬೆರಳ ತುದಿಯಲ್ಲಿ","ಇರುತ್ತಾಳೆ","ಲಕ್ಷ್ಮಿ (ಸಂಪತ್ತು)","ಅಂಗೈ ಮಧ್ಯದಲ್ಲಿ","ಸರಸ್ವತಿ (ವಿದ್ಯೆ)","ಅಂಗೈ ಬುಡದಲ್ಲಿ","ಮತ್ತು","ಗೋವಿಂದ (ಕೃಷ್ಣ)","ಬೆಳಿಗ್ಗೆ","ಕೈಗಳನ್ನು ನೋಡುತ್ತಾ"]},
+samudra:{to:"ಭೂಮಿತಾಯಿಗೆ ಪ್ರಾರ್ಥನೆ",when:"ಹಾಸಿಗೆಯಿಂದ ಇಳಿಯುವಾಗ, ಕಾಲು ನೆಲಕ್ಕೆ ಮುಟ್ಟುವ ಮೊದಲು.",
+ m:"ಓ ಭೂಮಿತಾಯಿ, ಸಮುದ್ರಗಳೇ ನಿನ್ನ ಬಟ್ಟೆ, ಬೆಟ್ಟಗಳೇ ನಿನ್ನ ಆಭರಣ. ನೀನು ವಿಷ್ಣುವಿನ ಪತ್ನಿ. ನಿನಗೆ ನಮಸ್ಕಾರ. ನಿನ್ನನ್ನು ಕಾಲಿನಿಂದ ಮುಟ್ಟುತ್ತಿದ್ದೇನೆ, ನನ್ನನ್ನು ಕ್ಷಮಿಸು.",
+ w:["ಸಮುದ್ರಗಳೇ ಬಟ್ಟೆಯಾದವಳು","ಓ ದೇವಿ","ಬೆಟ್ಟಗಳ ಆಭರಣದವಳು","ವಿಷ್ಣುವಿನ ಪತ್ನಿ","ನಿನಗೆ ನಮಸ್ಕಾರ","ನನ್ನ ಕಾಲಿನ ಸ್ಪರ್ಶ","ದಯವಿಟ್ಟು ಕ್ಷಮಿಸು","ನನ್ನನ್ನು"]},
+deepa:{to:"ದೀಪಕ್ಕೆ ಪ್ರಾರ್ಥನೆ",when:"ಸಂಜೆ, ಮನೆಯಲ್ಲಿ ದೀಪ ಹಚ್ಚಿದಾಗ.",
+ m:"ದೀಪದ ಬೆಳಕೇ ಪರಮ ದೇವರು; ದೀಪದ ಬೆಳಕೇ ವಿಷ್ಣು. ದೀಪವು ನನ್ನ ತಪ್ಪು ಕೆಲಸಗಳನ್ನು ದೂರ ಮಾಡಲಿ. ಓ ದೀಪದ ಬೆಳಕೇ, ನಿನಗೆ ನಮಸ್ಕಾರ.",
+ w:["ದೀಪದ ಬೆಳಕು","ಪರಮ ದೇವರು","ದೀಪದ ಬೆಳಕೇ ವಿಷ್ಣು","ದೀಪ","ದೂರ ಮಾಡಲಿ","ನನ್ನ","ತಪ್ಪು ಕೆಲಸಗಳು","ದೀಪದ ಬೆಳಕೇ, ನಮಸ್ಕಾರ","ನಿನಗೆ"]},
+tvameva:{to:"ನಮ್ಮ ಎಲ್ಲವೂ ಆದ ದೇವರಿಗೆ ಪ್ರಾರ್ಥನೆ",when:"ಬೆಳಿಗ್ಗೆ ಅಥವಾ ರಾತ್ರಿ, ಪ್ರಾರ್ಥನೆಯ ಕೊನೆಯಲ್ಲಿ.",
+ m:"ನೀನೇ ನನ್ನ ತಾಯಿ, ನೀನೇ ನನ್ನ ತಂದೆ. ನೀನೇ ನನ್ನ ಬಂಧು, ನೀನೇ ನನ್ನ ಗೆಳೆಯ. ನೀನೇ ನನ್ನ ವಿದ್ಯೆ, ನೀನೇ ನನ್ನ ಸಂಪತ್ತು. ಓ ದೇವರ ದೇವನೇ, ನೀನೇ ನನಗೆ ಎಲ್ಲವೂ.",
+ w:["ನೀನೇ","ತಾಯಿ","ಮತ್ತು","ತಂದೆ","ಮತ್ತು ಬಂಧು","ಗೆಳೆಯ","ವಿದ್ಯೆ","ಸಂಪತ್ತು","ಎಲ್ಲವೂ","ನನ್ನ","ಓ ದೇವರ ದೇವನೇ"]},
+kayena:{to:"ಎಲ್ಲವನ್ನೂ ದೇವರಿಗೆ ಅರ್ಪಿಸುವುದು",when:"ಮಲಗುವಾಗ, ಅಥವಾ ಯಾವುದೇ ಕೆಲಸ ಮುಗಿಸಿದ ಮೇಲೆ.",
+ m:"ದೇಹದಿಂದ, ಮಾತಿನಿಂದ, ಮನಸ್ಸು ಅಥವಾ ಇಂದ್ರಿಯಗಳಿಂದ, ಬುದ್ಧಿಯಿಂದ ಅಥವಾ ಹೃದಯದಿಂದ, ಅಥವಾ ಸುಮ್ಮನೆ ಅಭ್ಯಾಸದಿಂದ ನಾನು ಏನೇ ಮಾಡಿದರೂ, ಅದೆಲ್ಲವನ್ನೂ ಪರಮಾತ್ಮ ನಾರಾಯಣನಿಗೆ ಅರ್ಪಿಸುತ್ತೇನೆ.",
+ w:["ದೇಹದಿಂದ","ಮಾತಿನಿಂದ","ಮನಸ್ಸು ಅಥವಾ ಇಂದ್ರಿಯಗಳಿಂದ","ಬುದ್ಧಿ ಮತ್ತು ಹೃದಯದಿಂದ","ಅಥವಾ","ನನ್ನ ಸ್ವಭಾವದ","ಅಭ್ಯಾಸದಿಂದ","ನಾನು ಮಾಡುವ","ಏನೇ ಇರಲಿ","ಅದೆಲ್ಲವನ್ನೂ","ಪರಮಾತ್ಮನಿಗೆ","\"ನಾರಾಯಣನಿಗೆ\" ಎಂದು","ಅರ್ಪಿಸುತ್ತೇನೆ"]},
+asato:{to:"ಶಾಂತಿ ಪ್ರಾರ್ಥನೆ (ಉಪನಿಷತ್ತಿನಿಂದ)",when:"ಯಾವಾಗ ಬೇಕಾದರೂ: ಬೆಳಗಿನ ಪ್ರಾರ್ಥನೆ, ಶಾಲೆಯ ಪ್ರಾರ್ಥನಾ ಸಭೆ, ಅಥವಾ ಧ್ಯಾನದ ಮೊದಲು.",
+ m:"ಸುಳ್ಳಿನಿಂದ ಸತ್ಯದ ಕಡೆಗೆ ನನ್ನನ್ನು ನಡೆಸು. ಕತ್ತಲೆಯಿಂದ ಬೆಳಕಿನ ಕಡೆಗೆ ನನ್ನನ್ನು ನಡೆಸು. ಸಾವಿನಿಂದ ಎಂದೂ ಸಾಯದುದರ ಕಡೆಗೆ ನನ್ನನ್ನು ನಡೆಸು. ಓಂ ಶಾಂತಿ, ಶಾಂತಿ, ಶಾಂತಿ.",
+ w:["ಸುಳ್ಳಿನಿಂದ","ನನ್ನನ್ನು","ಸತ್ಯದ ಕಡೆಗೆ ನಡೆಸು","ಕತ್ತಲೆಯಿಂದ","ಬೆಳಕಿನ ಕಡೆಗೆ ನಡೆಸು","ಸಾವಿನಿಂದ, ನನ್ನನ್ನು","ಎಂದೂ ಸಾಯದುದರ ಕಡೆಗೆ","ನಡೆಸು","ಶಾಂತಿ"]},
+purnam:{to:"ಶಾಂತಿ ಪ್ರಾರ್ಥನೆ (ಈಶ ಉಪನಿಷತ್ತಿನಿಂದ)",when:"ಪ್ರಾರ್ಥನೆ ಅಥವಾ ಓದಿನ ಆರಂಭದಲ್ಲಿ ಅಥವಾ ಕೊನೆಯಲ್ಲಿ.",
+ m:"ಅದು ಪೂರ್ಣ, ಇದೂ ಪೂರ್ಣ. ಪೂರ್ಣದಿಂದ ಪೂರ್ಣ ಹೊರಬಂದರೂ, ಪೂರ್ಣವೇ ಉಳಿಯುತ್ತದೆ. ಒಂದು ದೀಪದಿಂದ ಅನೇಕ ದೀಪಗಳನ್ನು ಹಚ್ಚಿದಂತೆ: ಮೊದಲ ದೀಪದ ಜ್ವಾಲೆ ಎಂದೂ ಚಿಕ್ಕದಾಗುವುದಿಲ್ಲ. ಓಂ ಶಾಂತಿ, ಶಾಂತಿ, ಶಾಂತಿ.",
+ w:["ಅದು ಪೂರ್ಣ","ಇದು ಪೂರ್ಣ","ಪೂರ್ಣದಿಂದ ಪೂರ್ಣ ಬರುತ್ತದೆ","ಪೂರ್ಣದ","ಪೂರ್ಣವನ್ನು ತೆಗೆದರೂ","ಪೂರ್ಣವೇ ಉಳಿಯುತ್ತದೆ","ಶಾಂತಿ"]},
+sarve:{to:"ಎಲ್ಲರ ಸಂತೋಷಕ್ಕಾಗಿ ಪ್ರಾರ್ಥನೆ",when:"ಯಾವಾಗ ಬೇಕಾದರೂ, ಮುಖ್ಯವಾಗಿ ಪ್ರಾರ್ಥನೆಯ ಕೊನೆಯಲ್ಲಿ.",
+ m:"ಎಲ್ಲರೂ ಸಂತೋಷವಾಗಿರಲಿ. ಎಲ್ಲರೂ ಆರೋಗ್ಯವಾಗಿರಲಿ. ಎಲ್ಲರೂ ಒಳ್ಳೆಯದನ್ನೇ ನೋಡಲಿ. ಯಾರೂ ಎಂದೂ ದುಃಖ ಪಡದಿರಲಿ. ಓಂ ಶಾಂತಿ, ಶಾಂತಿ, ಶಾಂತಿ.",
+ w:["ಎಲ್ಲರೂ","ಆಗಿರಲಿ","ಸಂತೋಷ","ಆಗಿರಲಿ","ರೋಗವಿಲ್ಲದೆ","ಒಳ್ಳೆಯದನ್ನು","ನೋಡಲಿ","ಇಲ್ಲ","ಯಾರೂ","ದುಃಖ ಪಡಲಿ"]}
+},
+ui:{
+title:"ಮಕ್ಕಳ ಶ್ಲೋಕಗಳು",part:"ಭಾಗ 1",sub:"12 ಚಿಕ್ಕ ದಿನನಿತ್ಯದ ಪ್ರಾರ್ಥನೆಗಳು",
+contents:"ಪರಿವಿಡಿ",howto:"ಈ ಪುಸ್ತಕವನ್ನು ಹೇಗೆ ಬಳಸುವುದು",
+howtoText:"<p>ಪ್ರತಿ ಪುಟದಲ್ಲಿ ಒಂದು ಶ್ಲೋಕ ಇದೆ. ಕೇಳಲು <b>▶ ಕೇಳಿ</b> ಒತ್ತಿ, ಮತ್ತೆ ಮತ್ತೆ ಕೇಳಲು <b>🔁 ಮತ್ತೆ</b> ಒತ್ತಿ, ನಿಧಾನವಾಗಿ ಕೇಳಲು <b>🐢 ನಿಧಾನ</b> ಒತ್ತಿ.</p><p>ಶ್ಲೋಕವನ್ನು ಅದರ ಕೆಳಗಿನ <b>ಸುಲಭ ಓದು</b> ಜೊತೆ ಸಾಲು ಸಾಲಾಗಿ ಓದಿ. ಬಣ್ಣದ ಪದ ಪೆಟ್ಟಿಗೆಗಳು ಪ್ರತಿ ಪದದ ಅರ್ಥ ಹೇಳುತ್ತವೆ.</p><p>ಲಿಪಿ, ಅರ್ಥದ ಭಾಷೆ ಮತ್ತು ಧ್ವನಿಯನ್ನು ಬದಲಿಸಲು <b>⚙</b> ಒತ್ತಿ.</p><p><b>🎙 ರೆಕಾರ್ಡ್</b>: ತಂದೆ-ತಾಯಿ, ಅಜ್ಜ-ಅಜ್ಜಿ ಅಥವಾ ಶಿಕ್ಷಕರು ಪ್ರತಿ ಶ್ಲೋಕವನ್ನು ತಮ್ಮ ಸ್ವಂತ ಧ್ವನಿಯಲ್ಲಿ ರೆಕಾರ್ಡ್ ಮಾಡಬಹುದು. ನಂತರ ಪುಸ್ತಕವು ಸಿದ್ಧ ಪಠಣವನ್ನು ಹಾಕಬೇಕೋ ಅಥವಾ ನಿಮ್ಮ ರೆಕಾರ್ಡಿಂಗ್ ಅನ್ನೋ ಎಂದು ⚙ ನಲ್ಲಿ ಆರಿಸಿ.</p>",
+listen:"ಕೇಳಿ",pause:"ನಿಲ್ಲಿಸಿ",repeat:"ಮತ್ತೆ",slow:"ನಿಧಾನ",
+when:"ಯಾವಾಗ ಹೇಳಬೇಕು",meaning:"ಅರ್ಥ",words:"ಪದ ಪದವಾಗಿ",easy:"ಸುಲಭ ಓದು",
+settings:"ಸೆಟ್ಟಿಂಗ್‌ಗಳು",script:"ಶ್ಲೋಕದ ಲಿಪಿ",lang:"ಅರ್ಥದ ಭಾಷೆ",voice:"ಧ್ವನಿ",
+voicePre:"ಸಿದ್ಧ ಪಠಣ",voiceMine:"ನನ್ನ ರೆಕಾರ್ಡಿಂಗ್‌ಗಳು",voiceAuto:"ನನ್ನ ರೆಕಾರ್ಡಿಂಗ್ ಇದ್ದರೆ ಅದು, ಇಲ್ಲದಿದ್ದರೆ ಸಿದ್ಧ ಪಠಣ",
+easyShow:"ಸುಲಭ ಓದು ತೋರಿಸಿ",record:"ರೆಕಾರ್ಡ್",recordAll:"ಎಲ್ಲಾ ಶ್ಲೋಕಗಳನ್ನು ರೆಕಾರ್ಡ್ ಮಾಡಿ",
+recStart:"● ರೆಕಾರ್ಡಿಂಗ್ ಶುರು",recStop:"■ ನಿಲ್ಲಿಸಿ",recPlay:"▶ ನನ್ನದನ್ನು ಕೇಳಿ",recAgain:"ಮತ್ತೆ ರೆಕಾರ್ಡ್ ಮಾಡಿ",recDel:"ಅಳಿಸಿ",
+recNone:"ಇನ್ನೂ ರೆಕಾರ್ಡ್ ಮಾಡಿಲ್ಲ",recHave:"ರೆಕಾರ್ಡ್ ಆಗಿದೆ",recNext:"ಮುಂದಿನ ಶ್ಲೋಕ ›",recPrev:"‹ ಹಿಂದಿನದು",
+recHelp:"ಶಾಂತವಾದ ಕೋಣೆಯನ್ನು ಆರಿಸಿ. ಶುರು ಒತ್ತಿ, ಶ್ಲೋಕವನ್ನು ಸ್ಪಷ್ಟವಾಗಿ ನಿಧಾನವಾಗಿ ಹೇಳಿ, ನಂತರ ನಿಲ್ಲಿಸಿ ಒತ್ತಿ. ಕೇಳಿ ನೋಡಿ, ಬೇಕಿದ್ದರೆ ಮತ್ತೆ ರೆಕಾರ್ಡ್ ಮಾಡಿ. ರೆಕಾರ್ಡಿಂಗ್‌ಗಳು ಈ ಫೋನ್‌ನಲ್ಲಿ ಮಾತ್ರ ಇರುತ್ತವೆ.",
+recDone:"ರೆಕಾರ್ಡ್ ಆಗಿವೆ",backup:"ನನ್ನ ಎಲ್ಲಾ ರೆಕಾರ್ಡಿಂಗ್‌ಗಳನ್ನು ಫೈಲ್ ಆಗಿ ಉಳಿಸಿ",restore:"ಫೈಲ್‌ನಿಂದ ರೆಕಾರ್ಡಿಂಗ್‌ಗಳನ್ನು ತೆರೆಯಿರಿ",
+mic:"ಮೈಕ್ರೊಫೋನ್ ತೆರೆಯಲಾಗಲಿಲ್ಲ. ದಯವಿಟ್ಟು ಈ ಪುಟಕ್ಕೆ ಮೈಕ್ರೊಫೋನ್ ಬಳಸಲು ಅನುಮತಿ ಕೊಡಿ.",
+noMine:"ಈ ಶ್ಲೋಕಕ್ಕೆ ಇನ್ನೂ ರೆಕಾರ್ಡಿಂಗ್ ಇಲ್ಲ; ಸಿದ್ಧ ಪಠಣ ಕೇಳಿಸುತ್ತಿದೆ.",
+openYT:"YouTube ನಲ್ಲಿ ತೆರೆಯಿರಿ",credit:"ಸಿದ್ಧ ಪಠಣ",textSize:"ಅಕ್ಷರದ ಗಾತ್ರ",
+close:"ಮುಚ್ಚಿ",more:"ಇನ್ನಷ್ಟು ಭಕ್ತಿ ಪುಸ್ತಕಗಳು",support:"ಟ್ರಸ್ಟ್‌ಗೆ ಬೆಂಬಲ ನೀಡಿ",
+back:"ಎಲ್ಲಾ ಮಕ್ಕಳು ಸಂತೋಷವಾಗಿ, ಆರೋಗ್ಯವಾಗಿ, ಒಳ್ಳೆಯವರಾಗಿ ಬೆಳೆಯಲಿ.",part2:"ಭಾಗ 2 ಶೀಘ್ರದಲ್ಲೇ ಬರಲಿದೆ.",
+sloka:"ಶ್ಲೋಕ",of:"/",cover:"ಮುಖಪುಟ",home:"ಪರಿವಿಡಿ"
+}
+};
+/* Telugu: per-sloka texts (to = whom it is said to, when = when to say it, m = meaning, w = word glosses in the order of SL[i].w) and the interface words. */
+window.M=window.M||{};
+M.te={
+name:"తెలుగు",
+s:{
+vakratunda:{to:"వినాయకుడికి ప్రార్థన",when:"ఏ కొత్త పని మొదలుపెట్టే ముందైనా: బడి, హోంవర్క్, పరీక్ష లేదా ప్రయాణం.",
+ m:"వంకర తొండం, పెద్ద బలమైన శరీరం ఉన్న ఓ వినాయకా, కోటి సూర్యుల అంత కాంతితో వెలిగే దేవా, నేను చేసే ప్రతి పనిలోనూ ఎప్పుడూ ఏ ఆటంకమూ రాకుండా చూడు.",
+ w:["వంకర తొండం","పెద్ద బలమైన శరీరం","కోటి సూర్యులు","అంత కాంతితో వెలిగే","ఆటంకాలు లేకుండా","దయచేసి చెయ్యి","నాకు","ఓ దేవా","నా అన్ని పనులలో","ఎల్లప్పుడూ"]},
+saraswati:{to:"సరస్వతీ దేవికి ప్రార్థన",when:"చదవడానికి, రాయడానికి కూర్చునే ముందు.",
+ m:"ఓ సరస్వతీ దేవీ, నీకు నమస్కారం. మేము అడిగినవి ఇచ్చే తల్లివి, నువ్వు కోరిన రూపం దాల్చగలవు. నేను ఇప్పుడు చదువు మొదలుపెడుతున్నాను; నాకు ఎప్పుడూ విజయం కలిగేలా ఆశీర్వదించు.",
+ w:["ఓ సరస్వతీ","నీకు నమస్కారం","వరాలు ఇచ్చే తల్లి","కోరిన రూపం దాల్చే తల్లి","నా చదువు ప్రారంభం","నేను చేయబోతున్నాను","విజయం కలగాలి","నాకు","ఎల్లప్పుడూ"]},
+shuklam:{to:"వినాయకుడికి ప్రార్థన (విష్ణువుకు కూడా చెబుతారు)",when:"పూజ లేదా ఏ మంచి పని అయినా మొదలుపెట్టేటప్పుడు.",
+ m:"తెల్లని బట్టలు కట్టుకుని, చంద్రుడిలా వెలిగిపోతూ, నాలుగు చేతులతో, నవ్వుతున్న ముఖంతో ఉన్న దేవుడిని తలచుకో. ఆయనను తలచుకుంటే అన్ని ఆటంకాలు తొలగిపోతాయి.",
+ w:["తెల్లని బట్టలు ధరించిన","అంతటా ఉండే దేవుడు","చంద్రుడిలా వెలిగే","నాలుగు చేతులు ఉన్న","నవ్వుతున్న ముఖంతో","ఆయనను ధ్యానిద్దాం","అన్ని ఆటంకాలు తొలగడానికి"]},
+guru:{to:"గురువుకు ప్రార్థన",when:"పాఠం మొదలయ్యే ముందు, గురువులకు కృతజ్ఞత చెప్పేటప్పుడు.",
+ m:"గురువే సృష్టించే బ్రహ్మ; గురువే కాపాడే విష్ణువు; గురువే గొప్ప దేవుడైన శివుడు. గురువే మన ఎదుట నిలిచిన పరబ్రహ్మ. అలాంటి పూజ్యులైన గురువుకు నమస్కారం.",
+ w:["గురువే బ్రహ్మ (సృష్టించేవాడు)","గురువే విష్ణువు (కాపాడేవాడు)","గురువే దేవుడు","గొప్ప దేవుడు శివుడు","గురువు","నిజంగా, మన ఎదుటే","పరబ్రహ్మ","ఆ","పూజ్యులైన గురువుకు","నమస్కారం"]},
+karagre:{to:"నిద్ర లేవగానే ఉదయం ప్రార్థన",when:"నిద్ర లేవగానే మొదట: రెండు అరచేతులు తెరిచి, వాటిని చూస్తూ చెప్పాలి.",
+ m:"నా వేళ్ల చివర లక్ష్మీ దేవి, అరచేతి మధ్యలో సరస్వతీ దేవి, అరచేతి అడుగున గోవిందుడు ఉంటారు. అందుకే ఉదయాన్నే నా చేతులను చూసుకుంటాను. (ఈ రోజు నా చేతులు మంచి పనులు చేస్తాయి.)",
+ w:["వేళ్ల చివర","ఉంటుంది","లక్ష్మీ దేవి (సంపద)","అరచేతి మధ్యలో","సరస్వతీ దేవి (చదువు)","అరచేతి అడుగున","మరియు","గోవిందుడు (కృష్ణుడు)","ఉదయాన్నే","చేతులను చూస్తూ"]},
+samudra:{to:"భూదేవికి ప్రార్థన",when:"మంచం దిగేటప్పుడు, పాదాలు నేలను తాకే ముందు.",
+ m:"ఓ భూదేవీ, సముద్రాలే నీ బట్టలు, పర్వతాలే నీ నగలు. నువ్వు విష్ణువు భార్యవు. నీకు నమస్కారం. నా పాదాలతో నిన్ను తాకుతున్నందుకు నన్ను క్షమించు.",
+ w:["సముద్రాలే బట్టలుగా ఉన్న","ఓ దేవీ","పర్వతాలే నగలుగా ఉన్న","విష్ణువు భార్య","నీకు నమస్కారం","నా పాదాల స్పర్శను","దయచేసి క్షమించు","నన్ను"]},
+deepa:{to:"దీపానికి ప్రార్థన",when:"సాయంత్రం, ఇంట్లో దీపం వెలిగించినప్పుడు.",
+ m:"దీపపు వెలుగే పరబ్రహ్మ; దీపపు వెలుగే విష్ణువు. దీపం నా తప్పు పనులను తొలగించాలి. ఓ దీపపు వెలుగా, నీకు నమస్కారం.",
+ w:["దీపపు వెలుగు","పరబ్రహ్మ","దీపపు వెలుగే విష్ణువు","దీపం","తొలగించాలి","నా","తప్పు పనులను","దీపపు వెలుగా, నమస్కారం","నీకు"]},
+tvameva:{to:"అన్నీ నువ్వే అయిన దేవుడికి ప్రార్థన",when:"పూజ చివర, ఉదయం గానీ రాత్రి గానీ.",
+ m:"నువ్వే నా అమ్మ, నువ్వే నా నాన్న. నువ్వే నా బంధువు, నువ్వే నా స్నేహితుడు. నువ్వే నా చదువు, నువ్వే నా సంపద. ఓ దేవదేవా, నాకు అన్నీ నువ్వే.",
+ w:["నువ్వే","అమ్మ","మరియు","నాన్న","మరియు బంధువు","స్నేహితుడు","చదువు","సంపద","అన్నీ","నాకు","ఓ దేవదేవా"]},
+kayena:{to:"అన్నీ దేవుడికి అర్పించడం",when:"పడుకునే ముందు, లేదా ఏ పని అయినా పూర్తయ్యాక.",
+ m:"శరీరంతో, మాటలతో, మనసుతో, ఇంద్రియాలతో, ఆలోచనతో, హృదయంతో, లేదా అలవాటుగా నేను ఏది చేసినా, అదంతా పరమాత్ముడైన నారాయణుడికే అర్పిస్తాను.",
+ w:["శరీరంతో","మాటలతో","మనసుతో లేదా ఇంద్రియాలతో","ఆలోచనతో, హృదయంతో","లేదా","నా స్వభావం వల్ల","అలవాటుగా","నేను చేసే","ఏదైనా","అదంతా","పరమాత్మకు","\"నారాయణుడికి\" అని","అర్పిస్తాను"]},
+asato:{to:"శాంతి ప్రార్థన (ఉపనిషత్తుల నుండి)",when:"ఎప్పుడైనా: ఉదయం పూజ, బడి ప్రార్థన, లేదా ధ్యానం ముందు.",
+ m:"అసత్యం నుండి సత్యానికి నన్ను నడిపించు. చీకటి నుండి వెలుగుకు నన్ను నడిపించు. మరణం నుండి ఎప్పటికీ చావులేని దానికి నన్ను నడిపించు. ఓం శాంతి, శాంతి, శాంతి.",
+ w:["అసత్యం నుండి","నన్ను","సత్యానికి నడిపించు","చీకటి నుండి","వెలుగుకు నడిపించు","మరణం నుండి, నన్ను","చావులేని దానికి","నడిపించు","శాంతి"]},
+purnam:{to:"శాంతి ప్రార్థన (ఈశావాస్య ఉపనిషత్తు నుండి)",when:"పూజ లేదా చదువు మొదట్లో గానీ చివర్లో గానీ.",
+ m:"అది పూర్ణం, ఇది కూడా పూర్ణం. పూర్ణం నుండి పూర్ణం బయటికి వచ్చినా, పూర్ణమే మిగులుతుంది. ఒక దీపం నుండి ఎన్నో దీపాలు వెలిగించినట్టు: మొదటి దీపం జ్యోతి ఎప్పుడూ తగ్గదు. ఓం శాంతి, శాంతి, శాంతి.",
+ w:["అది పూర్ణం","ఇది పూర్ణం","పూర్ణం నుండి పూర్ణం వస్తుంది","పూర్ణం యొక్క","పూర్ణాన్ని తీసుకున్నా","పూర్ణమే మిగులుతుంది","శాంతి"]},
+sarve:{to:"అందరి సంతోషం కోసం ప్రార్థన",when:"ఎప్పుడైనా, ముఖ్యంగా పూజ చివర.",
+ m:"అందరూ సంతోషంగా ఉండాలి. అందరూ ఆరోగ్యంగా ఉండాలి. అందరూ మంచినే చూడాలి. ఎవరికీ ఎప్పుడూ బాధ కలగకూడదు. ఓం శాంతి, శాంతి, శాంతి.",
+ w:["అందరూ","ఉండాలి","సంతోషంగా","ఉండాలి","రోగం లేకుండా","మంచి విషయాలను","చూడాలి","వద్దు","ఎవరికీ","బాధపడటం"]}
+},
+ui:{
+title:"పిల్లల శ్లోకాలు",part:"భాగం 1",sub:"రోజూ చెప్పే 12 చిన్న ప్రార్థనలు",
+contents:"విషయ సూచిక",howto:"ఈ పుస్తకాన్ని ఎలా వాడాలి",
+howtoText:"<p>ప్రతి పేజీలో ఒక శ్లోకం ఉంటుంది. వినడానికి <b>▶ విను</b>, మళ్ళీ మళ్ళీ వినడానికి <b>🔁 మళ్ళీ</b>, నెమ్మదిగా వినడానికి <b>🐢 నెమ్మదిగా</b> నొక్కండి.</p><p>కింద ఉన్న <b>సులభ పఠనం</b> చూస్తూ శ్లోకాన్ని ఒక్కో పంక్తిగా చదవండి. రంగుల పదాల పెట్టెలు ప్రతి పదానికి అర్థం చెబుతాయి.</p><p>లిపి, అర్థం భాష, గొంతు మార్చడానికి <b>⚙</b> నొక్కండి.</p><p><b>🎙 రికార్డ్</b>: అమ్మానాన్నలు, తాతయ్య అమ్మమ్మలు లేదా టీచర్ ప్రతి శ్లోకాన్నీ తమ గొంతులో రికార్డ్ చేయవచ్చు. తర్వాత పుస్తకం సిద్ధంగా ఉన్న పఠనాన్ని వినిపించాలా, మీ రికార్డింగ్‌ను వినిపించాలా అని ⚙ లో ఎంచుకోండి.</p>",
+listen:"విను",pause:"ఆపు",repeat:"మళ్ళీ",slow:"నెమ్మదిగా",
+when:"ఎప్పుడు చెప్పాలి",meaning:"అర్థం",words:"పదం పదంగా",easy:"సులభ పఠనం",
+settings:"సెట్టింగ్స్",script:"శ్లోకం లిపి",lang:"అర్థం భాష",voice:"గొంతు",
+voicePre:"సిద్ధంగా ఉన్న పఠనం",voiceMine:"నా రికార్డింగ్‌లు",voiceAuto:"నా రికార్డింగ్ ఉంటే అది, లేకపోతే సిద్ధంగా ఉన్నది",
+easyShow:"సులభ పఠనం చూపించు",record:"రికార్డ్",recordAll:"అన్ని శ్లోకాలు రికార్డ్ చేయండి",
+recStart:"● రికార్డింగ్ మొదలుపెట్టు",recStop:"■ ఆపు",recPlay:"▶ నాది వినిపించు",recAgain:"మళ్ళీ రికార్డ్ చేయి",recDel:"తొలగించు",
+recNone:"ఇంకా రికార్డ్ చేయలేదు",recHave:"రికార్డ్ అయింది",recNext:"తర్వాతి శ్లోకం ›",recPrev:"‹ ముందుది",
+recHelp:"నిశ్శబ్దంగా ఉన్న గదిని ఎంచుకోండి. మొదలుపెట్టు నొక్కి, శ్లోకాన్ని స్పష్టంగా, నెమ్మదిగా చెప్పి, ఆపు నొక్కండి. విని, కావాలంటే మళ్ళీ రికార్డ్ చేయండి. రికార్డింగ్‌లు ఈ ఫోన్‌లో మాత్రమే ఉంటాయి.",
+recDone:"రికార్డ్ అయ్యాయి",backup:"నా రికార్డింగ్‌లన్నీ ఒక ఫైల్‌గా సేవ్ చేయి",restore:"ఫైల్ నుండి రికార్డింగ్‌లు తెచ్చుకో",
+mic:"మైక్రోఫోన్ తెరవలేకపోయాం. దయచేసి ఈ పేజీకి మైక్రోఫోన్ అనుమతి ఇవ్వండి.",
+noMine:"ఈ శ్లోకానికి ఇంకా రికార్డింగ్ లేదు; సిద్ధంగా ఉన్న పఠనం వినిపిస్తున్నాం.",
+openYT:"YouTube లో తెరవండి",credit:"సిద్ధంగా ఉన్న పఠనం",textSize:"అక్షరాల సైజు",
+close:"మూసివేయి",more:"మరిన్ని భక్తి పుస్తకాలు",support:"ట్రస్ట్‌కు సహాయం చేయండి",
+back:"పిల్లలందరూ సంతోషంగా, ఆరోగ్యంగా, మంచివాళ్ళుగా పెరగాలి.",part2:"భాగం 2 త్వరలో వస్తుంది.",
+sloka:"శ్లోకం",of:"/",cover:"ముఖచిత్రం",home:"విషయ సూచిక"
+}
+};
+</script>
+<script>
+(function(){
+"use strict";
+var $=function(s){return document.querySelector(s)};
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+var N=SL.length, KEY="kids1slokas-v1";
+var ST={v:0,sc:"dv",ml:"en",voice:"auto",easy:true,fz:1,rep:false,slow:false};
+try{var o=JSON.parse(localStorage.getItem(KEY)||"{}");for(var k in o)ST[k]=o[k]}catch(e){}
+if(!M[ST.ml])ST.ml="en";
+function save(){try{localStorage.setItem(KEY,JSON.stringify(ST))}catch(e){}}
+function L(){return M[ST.ml]||M.en}
+function T(k){var u=L().ui;return (u&&u[k])||M.en.ui[k]||k}
+function S(i){var id=SL[i].id,a=L().s[id]||{},b=M.en.s[id];return {to:a.to||b.to,when:a.when||b.when,m:a.m||b.m,w:(a.w&&a.w.length==b.w.length)?a.w:b.w}}
+
+/* ---------- scripts + easy reading ---------- */
+var SCRIPTS=[["dv","देवनागरी"],["ta","தமிழ்"],["te","తెలుగు"],["kn","ಕನ್ನಡ"],["la","English"]];
+function phon(dev){
+  var s=LIPI.iast(dev),o="",i,c,nx,j,p;
+  for(i=0;i<s.length;i++){
+    c=s[i];nx=s[i+1]||"";
+    if(c==="ḥ"){
+      /* visarga: echoed vowel at a pause (end of line / before |), else a soft h */
+      j=i+1;while(s[j]===" ")j++;
+      if(j>=s.length||s[j]==="|"){p=o.match(/(aa|ee|oo|ai|au|a|i|u|e|o)$/);o+="h"+(p?({aa:"a",ee:"i",oo:"u",ai:"i",au:"u"}[p[1]]||p[1]):"a")}
+      else o+="h";continue}
+    if(c==="ṃ"){var q=nx;o+=(q&&/[kgcjṭḍtdnṅñṇ]/.test(q))?"n":"m";continue}
+    if(c==="c"){if(nx==="h"){o+="chh";i++}else o+="ch";continue}
+    var mp={"ā":"aa","ī":"ee","ū":"oo","ṛ":"ri","ṝ":"ree","ś":"sh","ṣ":"sh","ṭ":"t","ḍ":"d","ṇ":"n","ñ":"n","ṅ":"n","ḷ":"l","'":"","̐":""}[c];
+    o+=(mp!=null?mp:c);
+  }
+  return o.replace(/\s+/g," ").trim();
+}
+function scr(dev){return ST.sc==="la"?phon(dev):LIPI.to(ST.sc,dev)}
+function fcls(){return "f-"+ST.sc}
+function mcls(){return "f-"+(ST.ml==="en"?"la":ST.ml)}
+
+/* ---------- views: 0 cover, 1 how to, 2 contents, 3..3+N-1 slokas, then support (if on), back ---------- */
+var FIRST=3;
+function DNON(){return !!(window.DONATE&&DONATE.upi&&window.DONATE_TEXT)}
+function views(){return FIRST+N+(DNON()?2:1)}
+function moreUrl(){var Lb=window.LIBRARY,b=Lb&&window.BOOK_ID&&Lb.books[BOOK_ID];return Lb?Lb.base+(b?b.col+"/":""):"https://meenakshiammal.github.io/devotional-books/"}
+
+var LAMP='<svg viewBox="0 0 200 170" aria-hidden="true"><defs><radialGradient id="gl" cx="50%" cy="40%" r="50%"><stop offset="0" stop-color="#ffe9a8"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></radialGradient></defs><circle cx="100" cy="55" r="52" fill="url(#gl)"/><path d="M100 18c10 16 16 26 16 37a16 16 0 0 1-32 0c0-11 6-21 16-37z" fill="#f6a623"/><path d="M100 34c6 10 9 15 9 22a9 9 0 0 1-18 0c0-7 3-12 9-22z" fill="#ffe27a"/><path d="M30 92h140c-6 30-36 46-70 46S36 122 30 92z" fill="#d9682b"/><path d="M30 92h140c-2 6-6 11-11 15H41c-5-4-9-9-11-15z" fill="#f29b30"/><ellipse cx="100" cy="92" rx="70" ry="9" fill="#b9521f"/><path d="M84 88q16-14 32 0" stroke="#7a3a12" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M70 148h60l-8 12H78z" fill="#c45a24"/><circle cx="58" cy="114" r="4" fill="#ffd28a"/><circle cx="100" cy="120" r="4" fill="#ffd28a"/><circle cx="142" cy="114" r="4" fill="#ffd28a"/></svg>';
+
+function coverHtml(){
+  return '<div class="in cover"><div>'+LAMP+'</div><h1 class="'+mcls()+'">'+esc(T("title"))+'</h1><div class="pt">'+esc(T("part"))+'</div><div class="sb '+mcls()+'">'+esc(T("sub"))+'</div>'+
+  '<div class="sk">॥ श्लोकाः ॥</div><div class="icons">'+SL.map(function(s){return '<span>'+s.icon+'</span>'}).join("")+'</div>'+
+  '<button class="go" data-go="2">▶ '+esc(T("contents"))+'</button>'+
+  '<div class="cr">Smt. Meenakshi Ammal Memorial Charitable Trust</div></div>';
+}
+function howHtml(){
+  return '<div class="in"><div class="ttl '+mcls()+'">'+esc(T("howto"))+'</div><div class="card howto '+mcls()+'">'+T("howtoText")+'</div>'+
+  '<div class="card small">'+esc(T("credit"))+': '+uniqCredits()+'.<br>Text checked against standard sources; meanings written for children by the book’s editors.</div></div>';
+}
+function uniqCredits(){var seen={},o=[];SL.forEach(function(s){if(!seen[s.yt.by]){seen[s.yt.by]=1;o.push(esc(s.yt.by)+' (YouTube)')}});return o.join(", ")}
+function tocHtml(){
+  return '<div class="in"><div class="ttl '+mcls()+'">'+esc(T("contents"))+'</div><div class="toc">'+SL.map(function(s,i){
+    var t=S(i);return '<button class="tci" style="--c:'+s.col+'" data-go="'+(FIRST+i)+'"><span class="ic">'+s.icon+'</span><span><b class="'+fcls()+'">'+(i+1)+'. '+esc(scr(s.t))+'</b><small class="'+mcls()+'">'+esc(t.to)+'</small></span>'+(HAVE[s.id]?'<span class="ok" title="'+esc(T("recHave"))+'">🎙✓</span>':'')+'</button>'}).join("")+'</div></div>';
+}
+function slokaHtml(i){
+  var s=SL[i],t=S(i),fc=fcls(),mc=mcls();
+  var lines=s.l.map(function(l){
+    var main='<div class="ln '+fc+'">'+esc(scr(l))+'</div>';
+    var ez=ST.easy?(ST.sc==="la"?'<div class="ez ia">'+esc(LIPI.iast(l))+'</div>':'<div class="ez">'+esc(phon(l))+'</div>'):'';
+    return main+ez}).join("");
+  var words=s.w.map(function(w,k){return '<div class="wd"><b class="'+fc+'">'+esc(scr(w))+'</b><span class="'+mc+'">'+esc(t.w[k])+'</span></div>'}).join("");
+  var mine=HAVE[s.id], useMine=(ST.voice==="mine"||ST.voice==="auto")&&mine;
+  var srcTxt=useMine?'🎙 '+esc(T("voiceMine")):'🔊 '+esc(T("credit"))+': '+esc(s.yt.by)+' · <a href="https://www.youtube.com/watch?v='+s.yt.v+(s.yt.s?'&t='+s.yt.s+'s':'')+'" target="_blank" rel="noopener">YouTube</a>';
+  var playing=PL.i===i&&PL.on;
+  return '<div class="in wide" style="--c:'+s.col+';--fz:'+ST.fz+'">'+
+  '<div class="sh"><span class="ic">'+s.icon+'</span><div><div class="no '+mc+'">'+esc(T("sloka"))+' '+(i+1)+' / '+N+'</div><h2 class="'+fc+'">'+esc(scr(s.t))+'</h2><div class="to '+mc+'">'+esc(t.to)+'</div></div></div>'+
+  '<div class="when '+mc+'"><span>🕒</span><span><b>'+esc(T("when"))+':</b> '+esc(t.when)+'</span></div>'+
+  '<div class="two"><div><div class="card sl">'+lines+
+  '<div class="ctl"><button class="cb big" data-play="'+i+'">'+(playing?'❚❚ '+esc(T("pause")):'▶ '+esc(T("listen")))+'</button>'+
+  '<button class="cb'+(ST.rep?' on':'')+'" data-rep="1">🔁 '+esc(T("repeat"))+'</button>'+
+  '<button class="cb'+(ST.slow?' on':'')+'" data-slow="1">🐢 '+esc(T("slow"))+'</button>'+
+  '<button class="cb" data-rec="'+i+'">🎙 '+esc(T("record"))+'</button></div>'+
+  '<div class="src '+mc+'">'+srcTxt+'</div></div></div>'+
+  '<div><div class="card"><div class="sec '+mc+'">'+esc(T("words"))+'</div><div class="words">'+words+'</div></div>'+
+  '<div class="card"><div class="sec '+mc+'">'+esc(T("meaning"))+'</div><div class="mean '+mc+'">'+esc(t.m)+'</div></div></div></div>'+
+  '<div class="nav2"><button data-go="2">☰ '+esc(T("home"))+'</button>'+(DNON()&&i==N-1?'<button class="dngo" data-dn="1">♥ '+esc(T("support"))+'</button>':'')+'</div></div>';
+}
+function donateHtml(){var l=DONATE_TEXT[ST.ml]?ST.ml:"en",D=DONATE;var pay=(D.qr?'<img class="dnqr" src="'+D.qr+'" alt="UPI QR code">':'')+'<div class="dnupi">UPI: <b>'+esc(D.upi)+'</b></div><a class="dnpay" href="upi://pay?pa='+encodeURIComponent(D.upi)+'&pn='+encodeURIComponent(D.payee||"")+'&cu=INR">Pay with a UPI app</a>'+(D.extra?'<div class="small">'+D.extra+'</div>':'');return '<div class="in"><div class="card dnbody '+mcls()+'">'+DONATE_TEXT[l].replace("@PAY@",pay)+'</div></div>'}
+function backHtml(){return '<div class="in back"><div>'+LAMP+'</div><div class="bl '+mcls()+'">'+esc(T("back"))+'</div><div class="'+mcls()+'" style="color:var(--ink2)">'+esc(T("part2"))+'</div><div class="sk" style="font-family:var(--dv);font-size:22px;color:var(--rose);margin-top:14px">ॐ शान्तिः शान्तिः शान्तिः</div><a class="morebk" href="'+moreUrl()+'">📚 '+esc(T("more"))+' ›</a></div>'}
+function viewHtml(v){
+  if(v==0)return coverHtml();if(v==1)return howHtml();if(v==2)return tocHtml();
+  if(v<FIRST+N)return slokaHtml(v-FIRST);
+  if(DNON()&&v==FIRST+N)return donateHtml();
+  return backHtml();
+}
+var stage=$("#stage");
+function show(v,dir){
+  v=Math.max(0,Math.min(views()-1,v));
+  var d=document.createElement("div");d.className="page"+(dir>0?" turnN":dir<0?" turnP":"");d.innerHTML=viewHtml(v);
+  stage.innerHTML="";stage.appendChild(d);ST.v=v;save();label();
+}
+function rerender(){var y=stage.firstChild?stage.firstChild.scrollTop:0;show(ST.v,0);if(stage.firstChild)stage.firstChild.scrollTop=y}
+function label(){
+  var v=ST.v,n=views(),t;
+  if(v==0)t=T("cover");else if(v==1)t=T("howto");else if(v==2)t=T("contents");else if(v<FIRST+N)t=(v-FIRST+1)+" / "+N;else if(DNON()&&v==FIRST+N)t="♥";else t="ॐ";
+  $("#pg").textContent=t;$("#prev").disabled=v==0;$("#next").disabled=v==n-1;
+  $("#ttl").textContent=T("title")+" · "+T("part");
+}
+$("#prev").onclick=function(){show(ST.v-1,-1)};
+$("#next").onclick=function(){show(ST.v+1,1)};
+$("#bHome").onclick=function(){show(2,ST.v>2?-1:1)};
+document.addEventListener("keydown",function(e){if(document.querySelector(".sheet.open"))return;if(e.key==="ArrowRight")show(ST.v+1,1);else if(e.key==="ArrowLeft")show(ST.v-1,-1)});
+/* swipe */
+(function(){var x0=null,y0=0,t0=0;stage.addEventListener("touchstart",function(e){var t=e.touches[0];x0=t.clientX;y0=t.clientY;t0=Date.now()},{passive:true});
+stage.addEventListener("touchend",function(e){if(x0==null)return;var t=e.changedTouches[0],dx=t.clientX-x0,dy=t.clientY-y0;x0=null;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5&&Date.now()-t0<700){if(dx<0)show(ST.v+1,1);else show(ST.v-1,-1)}},{passive:true})})();
+
+stage.addEventListener("click",function(e){
+  var b=e.target.closest("button");if(!b)return;
+  if(b.dataset.go!=null){var g=+b.dataset.go;show(g,g>=ST.v?1:-1);return}
+  if(b.dataset.play!=null){toggle(+b.dataset.play);return}
+  if(b.dataset.rep){ST.rep=!ST.rep;save();applyLoop();rerender();return}
+  if(b.dataset.slow){ST.slow=!ST.slow;save();applyRate();rerender();return}
+  if(b.dataset.rec!=null){openRec(+b.dataset.rec);return}
+  if(b.dataset.dn){show(FIRST+N,1);return}
+});
+
+/* ---------- toast ---------- */
+var tT;function toast(h,ms){var t=$("#toast");t.innerHTML=h;t.style.display="block";clearTimeout(tT);tT=setTimeout(function(){t.style.display="none"},ms||3500)}
+
+/* ---------- recordings (IndexedDB, this device only) ---------- */
+var DBN="kids1slokas",db=null,HAVE={};
+function dbOpen(cb){if(db)return cb(db);try{var r=indexedDB.open(DBN,1);r.onupgradeneeded=function(){r.result.createObjectStore("rec")};r.onsuccess=function(){db=r.result;cb(db)};r.onerror=function(){cb(null)}}catch(e){cb(null)}}
+function recGet(id,cb){dbOpen(function(d){if(!d)return cb(null);var q=d.transaction("rec").objectStore("rec").get(id);q.onsuccess=function(){cb(q.result||null)};q.onerror=function(){cb(null)}})}
+function recPut(id,val,cb){dbOpen(function(d){if(!d)return cb&&cb();var tx=d.transaction("rec","readwrite");tx.objectStore("rec").put(val,id);tx.oncomplete=function(){HAVE[id]=1;cb&&cb()}})}
+function recDel(id,cb){dbOpen(function(d){if(!d)return cb&&cb();var tx=d.transaction("rec","readwrite");tx.objectStore("rec").delete(id);tx.oncomplete=function(){delete HAVE[id];cb&&cb()}})}
+function recScan(cb){dbOpen(function(d){if(!d)return cb&&cb();var q=d.transaction("rec").objectStore("rec").getAllKeys();q.onsuccess=function(){HAVE={};q.result.forEach(function(k){HAVE[k]=1});cb&&cb()};q.onerror=function(){cb&&cb()}})}
+
+/* ---------- player: YouTube (ready-made) or the reader's own recording ---------- */
+var PL={i:-1,on:false,kind:null}, yt=null, ytReady=false, ytWant=null, au=null;
+function loadYT(){if(window.YT&&YT.Player){mkYT();return}if(loadYT.d)return;loadYT.d=1;window.onYouTubeIframeAPIReady=mkYT;var s=document.createElement("script");s.src="https://www.youtube.com/iframe_api";s.onerror=function(){ytFail()};document.head.appendChild(s)}
+function mkYT(){if(yt)return;yt=new YT.Player("yt",{width:"220",height:"200",playerVars:{playsinline:1,rel:0,modestbranding:1},events:{
+  onReady:function(){ytReady=true;if(ytWant!=null){var w=ytWant;ytWant=null;ytStart(w)}},
+  onStateChange:function(e){
+    if(e.data===YT.PlayerState.PLAYING){applyRate()}
+    if(e.data===YT.PlayerState.ENDED&&PL.kind==="yt"){if(ST.rep&&PL.on)ytStart(PL.i);else stopAll()}},
+  onError:function(){ytFail()}}})}
+function ytFail(){var s=SL[PL.i>=0?PL.i:0];stopAll();toast('⚠ <a href="https://www.youtube.com/watch?v='+s.yt.v+'" target="_blank" rel="noopener">'+esc(T("openYT"))+'</a>',7000)}
+function ytStart(i){var y=SL[i].yt;var o={videoId:y.v,startSeconds:y.s||0};if(y.e)o.endSeconds=y.e;$("#ytBox").classList.add("show");yt.loadVideoById(o)}
+function applyRate(){var r=ST.slow?0.75:1;if(PL.kind==="yt"&&yt&&yt.setPlaybackRate)try{yt.setPlaybackRate(r)}catch(e){}if(au)au.playbackRate=r}
+function applyLoop(){if(au)au.loop=ST.rep}
+function stopAll(){
+  if(yt&&ytReady)try{yt.stopVideo()}catch(e){}
+  $("#ytBox").classList.remove("show");
+  if(au){au.pause();URL.revokeObjectURL(au.src);au=null}
+  var was=PL.on;PL.on=false;PL.kind=null;if(was)rerender();
+}
+function toggle(i){if(PL.on&&PL.i===i){stopAll();return}play(i)}
+function play(i){
+  stopAll();var s=SL[i];PL.i=i;
+  var wantMine=ST.voice==="mine"||ST.voice==="auto";
+  recGet(s.id,function(r){
+    if(wantMine&&r&&r.blob){
+      au=new Audio(URL.createObjectURL(r.blob));au.loop=ST.rep;au.playbackRate=ST.slow?0.75:1;
+      au.onended=function(){if(!ST.rep)stopAll()};
+      PL.on=true;PL.kind="mine";au.play().catch(function(){stopAll()});rerender();return}
+    if(ST.voice==="mine")toast(esc(T("noMine")));
+    PL.on=true;PL.kind="yt";rerender();
+    if(ytReady)ytStart(i);else{ytWant=i;loadYT()}
+  });
+}
+$("#ytMove").onclick=function(){$("#ytBox").classList.toggle("top")};
+
+/* ---------- sheets ---------- */
+function openSheet(id){closeSheets();$("#scrim").style.display="block";$(id).classList.add("open")}
+function closeSheets(){$("#scrim").style.display="none";document.querySelectorAll(".sheet.open").forEach(function(s){s.classList.remove("open")});if(REC.mr)recStop()}
+$("#scrim").onclick=closeSheets;
+
+function setHtml(){
+  var langs=Object.keys(M);
+  function opts(list,cur,attr){return '<div class="opts">'+list.map(function(x){return '<button class="opt'+(x[0]===cur?' on':'')+'" data-'+attr+'="'+x[0]+'">'+esc(x[1])+'</button>'}).join("")+'</div>'}
+  return '<h3>⚙ '+esc(T("settings"))+'<button class="ib x" data-close="1">✕</button></h3>'+
+  '<h4>'+esc(T("script"))+'</h4>'+opts(SCRIPTS,ST.sc,"sc")+
+  '<h4>'+esc(T("lang"))+'</h4>'+opts(langs.map(function(k){return [k,M[k].name]}),ST.ml,"ml")+
+  '<h4>'+esc(T("voice"))+'</h4><div>'+[["pre","voicePre"],["mine","voiceMine"],["auto","voiceAuto"]].map(function(x){return '<button class="opt blk'+(ST.voice===x[0]?' on':'')+'" data-voice="'+x[0]+'">'+esc(T(x[1]))+'</button>'}).join("")+'</div>'+
+  '<div class="small" style="margin-top:6px">🎙 '+Object.keys(HAVE).length+' / '+N+' '+esc(T("recDone"))+' · <button class="opt" data-openrec="1">🎙 '+esc(T("recordAll"))+'</button></div>'+
+  '<h4>'+esc(T("easy"))+'</h4><div class="opts"><button class="opt'+(ST.easy?' on':'')+'" data-easy="1">'+esc(T("easyShow"))+'</button></div>'+
+  '<h4>'+esc(T("textSize"))+'</h4><div class="opts"><button class="opt" data-fz="-1">A−</button><button class="opt" data-fz="1">A+</button></div>'+
+  '<h4>'+esc(T("credit"))+'</h4><div class="small">'+uniqCredits()+'</div>';
+}
+function openSet(){$("#shSet").innerHTML=setHtml();openSheet("#shSet")}
+$("#bSet").onclick=openSet;
+$("#shSet").addEventListener("click",function(e){
+  var b=e.target.closest("button");if(!b)return;var d=b.dataset;
+  if(d.close){closeSheets();return}
+  if(d.openrec){openRec(ST.v>=FIRST&&ST.v<FIRST+N?ST.v-FIRST:0);return}
+  if(d.sc)ST.sc=d.sc;else if(d.ml)ST.ml=d.ml;else if(d.voice){ST.voice=d.voice;stopAll()}else if(d.easy)ST.easy=!ST.easy;else if(d.fz)ST.fz=Math.max(.8,Math.min(1.6,Math.round((ST.fz+(+d.fz)*0.1)*10)/10));else return;
+  save();$("#shSet").innerHTML=setHtml();rerender();
+});
+
+/* ---------- recorder ---------- */
+var REC={i:0,mr:null,chunks:[],t0:0,tick:null,stream:null};
+function openRec(i){stopAll();REC.i=i||0;$("#shRec").innerHTML=recHtml();openSheet("#shRec")}
+$("#bRec").onclick=function(){openRec(ST.v>=FIRST&&ST.v<FIRST+N?ST.v-FIRST:0)};
+function recHtml(){
+  var i=REC.i,s=SL[i],fc=fcls(),live=!!REC.mr,have=HAVE[s.id];
+  var txt=s.l.map(function(l){return '<div class="ln '+fc+'">'+esc(scr(l))+'</div>'+(ST.easy&&ST.sc!=="la"?'<div class="ez">'+esc(phon(l))+'</div>':'')}).join("");
+  return '<h3>🎙 '+esc(T("recordAll"))+'<button class="ib x" data-close="1">✕</button></h3>'+
+  '<div class="small '+mcls()+'">'+esc(T("recHelp"))+'</div>'+
+  '<div class="rtop" style="margin-top:10px"><span class="ic">'+s.icon+'</span><b class="'+fc+'" style="font-size:18px">'+(i+1)+'. '+esc(scr(s.t))+'</b></div>'+
+  '<div class="rtxt">'+txt+'</div>'+
+  '<div class="rstat'+(live?' live':'')+'" id="rstat">'+(live?'● 0:00':(have?'✓ '+esc(T("recHave")):esc(T("recNone"))))+'</div>'+
+  '<div class="rbtns">'+(live?'<button class="cb rec" data-r="stop">'+esc(T("recStop"))+'</button>':
+    '<button class="cb rec" data-r="start">'+esc(have?'● '+T("recAgain"):T("recStart"))+'</button>'+
+    (have?'<button class="cb" data-r="play">'+esc(T("recPlay"))+'</button><button class="cb" data-r="del">🗑 '+esc(T("recDel"))+'</button>':''))+'</div>'+
+  '<div class="rbtns"><button class="cb" data-r="prev"'+(i==0?' disabled':'')+'>'+esc(T("recPrev"))+'</button><button class="cb" data-r="next"'+(i==N-1?' disabled':'')+'>'+esc(T("recNext"))+'</button></div>'+
+  '<div class="rlist">'+SL.map(function(x,k){return '<button class="rli'+(k==i?' cur':'')+'" data-ri="'+k+'">'+x.icon+' <span class="'+fc+'">'+(k+1)+'. '+esc(scr(x.t))+'</span> '+(HAVE[x.id]?'<span class="ok">✓</span>':'')+'</button>'}).join("")+'</div>'+
+  '<div class="small" style="margin-top:12px">'+Object.keys(HAVE).length+' / '+N+' '+esc(T("recDone"))+'</div>'+
+  '<div class="opts" style="margin-top:6px"><button class="opt" data-r="backup">💾 '+esc(T("backup"))+'</button><button class="opt" data-r="restore">📂 '+esc(T("restore"))+'</button></div>'+
+  '<input type="file" id="rfile" accept=".json,application/json" style="display:none">';
+}
+function recRefresh(){$("#shRec").innerHTML=recHtml()}
+var mineAu=null;
+$("#shRec").addEventListener("click",function(e){
+  var b=e.target.closest("button");if(!b)return;var d=b.dataset;
+  if(d.close){closeSheets();return}
+  if(d.ri!=null){if(REC.mr)return;REC.i=+d.ri;recRefresh();return}
+  var s=SL[REC.i];
+  switch(d.r){
+    case "start":recStart();break;
+    case "stop":recStop();break;
+    case "play":recGet(s.id,function(r){if(!r)return;if(mineAu){mineAu.pause()}mineAu=new Audio(URL.createObjectURL(r.blob));mineAu.play()});break;
+    case "del":recDel(s.id,function(){recRefresh();rerender()});break;
+    case "prev":if(REC.i>0){REC.i--;recRefresh()}break;
+    case "next":if(REC.i<N-1){REC.i++;recRefresh()}break;
+    case "backup":backup();break;
+    case "restore":$("#rfile").click();break;
+  }
+});
+$("#shRec").addEventListener("change",function(e){if(e.target.id==="rfile"&&e.target.files[0])restore(e.target.files[0])});
+function pickMime(){var c=["audio/webm;codecs=opus","audio/webm","audio/mp4","audio/ogg;codecs=opus"];if(!window.MediaRecorder)return null;for(var k=0;k<c.length;k++)if(MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(c[k]))return c[k];return ""}
+function recStart(){
+  if(mineAu){mineAu.pause();mineAu=null}
+  var mime=pickMime();
+  if(mime===null||!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){toast(esc(T("mic")),6000);return}
+  navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}}).then(function(stream){
+    REC.stream=stream;REC.chunks=[];
+    var mr=mime?new MediaRecorder(stream,{mimeType:mime}):new MediaRecorder(stream);REC.mr=mr;REC.id=SL[REC.i].id;
+    mr.ondataavailable=function(ev){if(ev.data&&ev.data.size)REC.chunks.push(ev.data)};
+    mr.onstop=function(){
+      var type=mr.mimeType||mime||"audio/webm",blob=new Blob(REC.chunks,{type:type}),id=REC.id;
+      stream.getTracks().forEach(function(t){t.stop()});REC.stream=null;
+      if(blob.size>800)recPut(id,{blob:blob,type:type,t:Date.now()},function(){recRefresh();rerender()});else recRefresh();
+    };
+    mr.start(250);REC.t0=Date.now();recRefresh();
+    REC.tick=setInterval(function(){var s=Math.floor((Date.now()-REC.t0)/1000),el=$("#rstat");if(el)el.textContent="● "+Math.floor(s/60)+":"+("0"+s%60).slice(-2);if(s>=300)recStop()},250);
+  }).catch(function(){toast(esc(T("mic")),6000)});
+}
+function recStop(){clearInterval(REC.tick);var mr=REC.mr;REC.mr=null;if(mr&&mr.state!=="inactive")mr.stop()}
+function b64(blob,cb){var r=new FileReader();r.onload=function(){cb(String(r.result).split(",")[1])};r.readAsDataURL(blob)}
+function backup(){
+  var ids=Object.keys(HAVE),out={book:"slokas-for-children-1",saved:new Date().toISOString(),recs:{}},n=ids.length;
+  if(!n){toast(esc(T("recNone")));return}
+  ids.forEach(function(id){recGet(id,function(r){b64(r.blob,function(d){out.recs[id]={type:r.type,data:d};if(--n===0){
+    var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(out)],{type:"application/json"}));a.download="Slokas-for-Children-Part-1-my-recordings.json";document.body.appendChild(a);a.click();setTimeout(function(){a.remove()},500)}})})});
+}
+function restore(file){
+  var r=new FileReader();r.onload=function(){try{var j=JSON.parse(r.result),ids=Object.keys(j.recs||{}),n=ids.length;if(!n)throw 0;
+    ids.forEach(function(id){var x=j.recs[id],bin=atob(x.data),u=new Uint8Array(bin.length);for(var k=0;k<bin.length;k++)u[k]=bin.charCodeAt(k);
+      recPut(id,{blob:new Blob([u],{type:x.type}),type:x.type,t:Date.now()},function(){if(--n===0){recRefresh();rerender();toast("✓ "+ids.length+" "+esc(T("recDone")))}})})}catch(e){toast("⚠")}};r.readAsText(file);
+}
+
+/* ---------- start ---------- */
+recScan(function(){show(ST.v||0,0)});
+show(ST.v||0,0);
+})();
+</script>
+</body>
+</html>
