@@ -486,7 +486,8 @@ window.LIBRARY={
     devi:{name:"Devi",ta:"தேவி",books:["lalitha","aigiri","abhirami"]},
     "vishnu-rama":{name:"Vishnu · Rama · Hanuman",ta:"விஷ்ணு · ராமர் · ஹனுமான்",books:["vishnu","venkatesha","thiruppavai","hanuman"]},
     murugan:{name:"Murugan",ta:"முருகன்",books:["velmaaral"]},
-    children:{name:"For Children",ta:"குழந்தைகளுக்கு",books:["kids1"]}
+    children:{name:"For Children",ta:"குழந்தைகளுக்கு",books:["kids1"]},
+    songs:{name:"Devotional Songs",ta:"பக்திப் பாடல்கள்",books:["bhajagovindam"]}
   },
   books:{
     hanuman:{file:"hanuman-chalisa",col:"vishnu-rama"},
@@ -497,7 +498,8 @@ window.LIBRARY={
     aigiri:{file:"aigiri-nandini",col:"devi"},
     abhirami:{file:"abhirami-anthathi",col:"devi"},
     velmaaral:{file:"vel-maaral",col:"murugan"},
-    kids1:{file:"slokas-for-children-1",col:"children"}
+    kids1:{file:"slokas-for-children-1",col:"children"},
+    bhajagovindam:{file:"bhaja-govindam",col:"songs"}
   }
 };
 window.BOOK_ID="vishnu";
@@ -2311,7 +2313,7 @@ function sgPlay(){
 }
 function resume(){var s=src();if(s.kind=="youtube"&&SG.yt)SG.yt.playVideo();else if(SG.audio)SG.audio.play()}
 function sgPause(){var s=src();if(s.kind=="youtube"&&SG.yt&&SG.yt.pauseVideo)SG.yt.pauseVideo();else if(SG.audio)SG.audio.pause()}
-function sgStop(){
+function sgStop(){SG.want=0;
   if(SG.yt&&SG.yt.stopVideo){try{SG.yt.stopVideo()}catch(e){}}
   if(SG.audio){SG.audio.pause();SG.audio.currentTime=0}
   SG.playing=false;SG.paused=false;SG.cur=null;stopTick();document.body.classList.remove("yt");markSing();sgUI();
@@ -2340,16 +2342,18 @@ function ytLoad(cb){
 function ytLink(){var s=src(),t=SG.cur?Math.floor(times()[SG.cur]||0):0;return "https://www.youtube.com/watch?v="+(s&&s.vid||"")+(t?"&t="+t+"s":"")}
 function ytPlay(s){
   document.body.classList.add("yt"); msg("Starting YouTube…");
-  if(SG.yt&&SG.ytReady&&SG.ytVid==s.vid){SG.yt.loadVideoById({videoId:s.vid,startSeconds:takeStart()});return}
+  if(SG.yt&&SG.ytReady&&SG.ytVid==s.vid){SG.want=SG.startAt||0;SG.yt.loadVideoById({videoId:s.vid,startSeconds:takeStart()});return}
   ytLoad(function(){
     if(SG.yt){try{SG.yt.destroy()}catch(e){} $("#ytBox").insertAdjacentHTML("beforeend",'<div id="ytP"></div>')}
     SG.ytReady=false;SG.ytVid=s.vid;
     SG.yt=new YT.Player("ytP",{width:200,height:200,videoId:s.vid,
       playerVars:{playsinline:1,rel:0,controls:1,origin:/^https?:/.test(location.protocol)?location.origin:undefined},
       events:{
-        onReady:function(e){SG.ytReady=true;var st=takeStart();if(st)e.target.seekTo(st,true);e.target.playVideo()},
+        onReady:function(e){SG.ytReady=true;var st=takeStart();SG.want=st||0;if(st)e.target.seekTo(st,true);e.target.playVideo()},
         onStateChange:function(e){
-          if(e.data==1){SG.playing=true;SG.paused=false;msg("");startTick()}
+          if(e.data==1){ /* a seek sent while an advert plays is lost: repeat it once the song itself starts */
+            if(SG.want){var w=SG.want;SG.want=0;if(Math.abs(e.target.getCurrentTime()-w)>3)e.target.seekTo(w,true)}
+            SG.playing=true;SG.paused=false;msg("");startTick()}
           else if(e.data==2){SG.playing=false;SG.paused=true;stopTick();onTick()}
           else if(e.data==0)sgEnded();
           sgUI()},
