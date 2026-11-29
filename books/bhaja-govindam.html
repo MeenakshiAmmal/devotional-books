@@ -200,6 +200,7 @@ body.open #panel{transform:none}
 .v .tr.xr{font-size:.7em}
 .v.nonum{display:block}
 .v.nonum .num{display:none}
+.v.nonum .vplay{position:static;margin:0 auto .35em;font-size:.9em} /* no number column: the play button sits above the verse */
 .v.prose{line-height:1.6}
 .mn .nm{font-style:italic;color:#15245a}
 .howto{border:1px solid rgba(217,169,63,.45);border-radius:10px;margin:0 0 14px;padding:0 12px;font-family:var(--en);background:rgba(255,220,150,.05)}
@@ -605,6 +606,9 @@ var LIPI=(function(){
   return {to:to,iast:iast,names:NAMES};
 })();
 const VS=[
+{id:"prarthana",v:[
+{sp:"स्वामी विवेकानन्दः",l:["स्थापकाय च धर्मस्य","सर्वधर्मस्वरूपिणे ।","अवतारवरिष्ठाय","रामकृष्णाय ते नमः ॥"]},
+]},
 {id:"dvadasa",v:[
 {n:1,l:["भज गोविन्दं भज गोविन्दं","गोविन्दं भज मूढमते ।","सम्प्राप्ते सन्निहिते काले","नहि नहि रक्षति डुकृञ्करणे ॥"]},
 {n:2,l:["मूढ जहीहि धनागमतृष्णां","कुरु सद्बुद्धिं मनसि वितृष्णाम् ।","यल्लभसे निजकर्मोपात्तं","वित्तं तेन विनोदय चित्तम् ॥"]},
@@ -650,17 +654,17 @@ const VS=[
 ];
 /* The two singers and their verse start times (seconds), read from each video's YouTube auto-captions, 29-Nov-2026.
    Both sing the same ten verses, the traditional concert selection: 1, 2, 5, 11, 18, 20, 21, 27, 29, 31,
-   with the refrain after each, and open with the verse "sthāpakāya ca dharmasya" (not part of Bhaja Govindam, not in the book).
+   with the refrain after each, and open with the invocation "sthāpakāya ca dharmasya" (Swami Vivekananda, prarthana.i0, added to the book 29-Nov).
    ms: M. S. Subbulakshmi with Radha Viswanathan, Saregama Carnatic Classical official upload (youtube.com/watch?v=Go-mAJpH6_w, 11:00).
    vp: Vijay Prakash, album Soul Music, Strumm Spiritual official upload (youtube.com/watch?v=DjmOFM9q0uk, 16:43). */
 window.SONGS=[{
   id:"ms", kind:"youtube", vid:"Go-mAJpH6_w",
   name:"M. S. Subbulakshmi", note:"Official video · Saregama Carnatic Classical · online",
-  t:{"dvadasa.1":27,"dvadasa.2":92,"dvadasa.5":147,"dvadasa.11":203,"chaturdasa.18":265,"chaturdasa.20":325,"chaturdasa.21":406,"chaturdasa.27":469,"samapti.29":526,"samapti.31":583}
+  t:{"prarthana.i0":4,"dvadasa.1":27,"dvadasa.2":92,"dvadasa.5":147,"dvadasa.11":203,"chaturdasa.18":265,"chaturdasa.20":325,"chaturdasa.21":406,"chaturdasa.27":469,"samapti.29":526,"samapti.31":583}
 },{
   id:"vp", kind:"youtube", vid:"DjmOFM9q0uk",
   name:"Vijay Prakash", note:"Official video · Strumm Spiritual · online",
-  t:{"dvadasa.1":38,"dvadasa.2":141,"dvadasa.5":236,"dvadasa.11":324,"chaturdasa.18":407,"chaturdasa.20":506,"chaturdasa.21":632,"chaturdasa.27":727,"samapti.29":815,"samapti.31":916}
+  t:{"prarthana.i0":2,"dvadasa.1":38,"dvadasa.2":141,"dvadasa.5":236,"dvadasa.11":324,"chaturdasa.18":407,"chaturdasa.20":506,"chaturdasa.21":632,"chaturdasa.27":727,"samapti.29":815,"samapti.31":916}
 }];
 /* English meanings (our own rendering, not taken from any website). Key = section.verse; the colophon is dvadasa.i13. */
 window.MEAN=window.MEAN||{};
@@ -700,6 +704,11 @@ Object.assign(window.MEAN,{
 "parisishta.32":"Thus a certain foolish grammarian, absorbed in learning rules like \"ḍukṛñ karaṇe\", was awakened by the disciples of the revered *Śaṅkara* and his way of seeing was purified.",
 "parisishta.33":"Worship *Govinda*, worship *Govinda*, worship *Govinda*, O deluded mind! Other than remembering the Lord's name, we see no other way to cross the ocean of worldly life."
 });
+/* The invocation (prarthana.i0): Swami Vivekananda's verse to Sri Ramakrishna, sung before Bhaja Govindam. English from the user, 29-Nov-2026; ta/hi/kn ours. */
+Object.assign(window.MEAN=window.MEAN||{},{"prarthana.i0":"Salutations to *Śrī Rāmakṛṣṇa*, the establisher of Dharma, the embodiment of all religions, and the greatest among divine incarnations."});
+Object.assign(window.MEAN_ta=window.MEAN_ta||{},{"prarthana.i0":"தர்மத்தை நிலைநாட்டியவரும், எல்லா மதங்களின் வடிவமானவரும், அவதாரங்களில் சிறந்தவருமான *ஸ்ரீ ராமகிருஷ்ணருக்கு* வணக்கம்."});
+Object.assign(window.MEAN_hi=window.MEAN_hi||{},{"prarthana.i0":"धर्म के संस्थापक, सभी धर्मों के स्वरूप और अवतारों में श्रेष्ठ *श्री रामकृष्ण* को नमस्कार।"});
+Object.assign(window.MEAN_kn=window.MEAN_kn||{},{"prarthana.i0":"ಧರ್ಮವನ್ನು ಸ್ಥಾಪಿಸಿದವರೂ, ಎಲ್ಲಾ ಧರ್ಮಗಳ ಸ್ವರೂಪರೂ, ಅವತಾರಗಳಲ್ಲಿ ಶ್ರೇಷ್ಠರೂ ಆದ *ಶ್ರೀ ರಾಮಕೃಷ್ಣರಿಗೆ* ನಮಸ್ಕಾರ."});
 /* Hindi meanings, rendered from our English. */
 Object.assign(window.MEAN_hi=window.MEAN_hi||{},{
 "dvadasa.1":"हे मूढ़ मन! *गोविन्द* को भजो, *गोविन्द* को भजो, *गोविन्द* को भजो। जब मृत्यु का नियत समय निकट आएगा, तब रटे हुए व्याकरण के नियम, जैसे \"डुकृञ् करणे\", तुम्हारी रक्षा नहीं करेंगे, नहीं, कभी नहीं करेंगे।",
@@ -897,12 +906,13 @@ var $=function(s){return document.querySelector(s)};
 
 /* ---------- the book ---------- */
 var SECS={
+  prarthana:["प्रार्थना","Prārthanā · Invocation"],
   dvadasa:["द्वादशमञ्जरिकास्तोत्रम्","Dvādaśa Mañjarikā · Śaṅkara’s Bouquet of Twelve"],
   chaturdasa:["चतुर्दशमञ्जरिकास्तोत्रम्","Caturdaśa Mañjarikā · The Fourteen Verses of the Disciples"],
   samapti:["उपसंहारः","Upasaṁhāra · Śaṅkara’s Closing Verses"],
   parisishta:["परिशिष्टम्","Pariśiṣṭa · Two Verses Found in Some Editions"]
 };
-var SP_EN={"पद्मपादाचार्यः":"attributed to Padmapādācārya","तोटकाचार्यः":"attributed to Toṭakācārya","हस्तामलकाचार्यः":"attributed to Hastāmalakācārya","सुबोधाचार्यः":"attributed to Subodhācārya","सुरेश्वराचार्यः":"attributed to Sureśvarācārya","नित्यानन्दः":"attributed to Nityānanda","आनन्दगिरिः":"attributed to Ānandagiri","दृढभक्तिः":"attributed to Dṛḍhabhakti","नित्यनाथः":"attributed to Nityanātha","योगानन्दः":"attributed to Yogānanda","सुरेन्द्रः":"attributed to Surendra","मेधातिथिः":"attributed to Medhātithi","भारतीवंशः":"attributed to Bhāratīvaṁśa","सुमतिः":"attributed to Sumati","श्रीवैशम्पायन उवाच":"Śrī Vaiśampāyana said","युधिष्ठिर उवाच":"Yudhiṣṭhira said","भीष्म उवाच":"Bhīṣma said","श्रीवेदव्यास उवाच":"Śrī Veda Vyāsa said","अर्जुन उवाच":"Arjuna said","श्रीभगवानुवाच":"The Lord said","व्यास उवाच":"Vyāsa said","पार्वत्युवाच":"Pārvatī said","ईश्वर उवाच":"Lord Śiva said","ब्रह्मोवाच":"Brahmā said","सञ्जय उवाच":"Sañjaya said"};
+var SP_EN={"स्वामी विवेकानन्दः":"composed by Swami Vivekananda, often sung before Bhaja Govindam","पद्मपादाचार्यः":"attributed to Padmapādācārya","तोटकाचार्यः":"attributed to Toṭakācārya","हस्तामलकाचार्यः":"attributed to Hastāmalakācārya","सुबोधाचार्यः":"attributed to Subodhācārya","सुरेश्वराचार्यः":"attributed to Sureśvarācārya","नित्यानन्दः":"attributed to Nityānanda","आनन्दगिरिः":"attributed to Ānandagiri","दृढभक्तिः":"attributed to Dṛḍhabhakti","नित्यनाथः":"attributed to Nityanātha","योगानन्दः":"attributed to Yogānanda","सुरेन्द्रः":"attributed to Surendra","मेधातिथिः":"attributed to Medhātithi","भारतीवंशः":"attributed to Bhāratīvaṁśa","सुमतिः":"attributed to Sumati","श्रीवैशम्पायन उवाच":"Śrī Vaiśampāyana said","युधिष्ठिर उवाच":"Yudhiṣṭhira said","भीष्म उवाच":"Bhīṣma said","श्रीवेदव्यास उवाच":"Śrī Veda Vyāsa said","अर्जुन उवाच":"Arjuna said","श्रीभगवानुवाच":"The Lord said","व्यास उवाच":"Vyāsa said","पार्वत्युवाच":"Pārvatī said","ईश्वर उवाच":"Lord Śiva said","ब्रह्मोवाच":"Brahmā said","सञ्जय उवाच":"Sañjaya said"};
 function book(){
   var b=[];
   VS.forEach(function(sec){
