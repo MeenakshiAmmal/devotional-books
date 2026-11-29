@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1c0b06">
+<title>Devotional Songs · Devotional Flip-Books</title>
+<meta name="description" content="Devotional Songs: free devotional flip-books with meanings in English, Tamil, Hindi and Kannada.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Devanagari:wght@400;700&family=Noto+Serif+Tamil:wght@400;700&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500&family=Noto+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#1c0b06;--bg2:#2c120a;--card:#2a130b;--gold:#d9a93f;--gold2:#f3d27a;--ink:#f6e7c4;--mute:#d8c39a;--rule:rgba(217,169,63,.35)}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:radial-gradient(ellipse at 50% 0%,#3a170b 0%,var(--bg) 60%) fixed,var(--bg);color:var(--ink);font-family:"Noto Serif",Georgia,serif;line-height:1.55;min-height:100vh}
+.wrap{max-width:1040px;margin:0 auto;padding:28px 16px 40px}
+header{text-align:center;margin-bottom:26px}
+.om{font-family:"Noto Serif Tamil","Noto Serif Devanagari",serif;color:var(--gold);letter-spacing:.2em;font-size:14px}
+h1{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;font-size:clamp(30px,6vw,46px);line-height:1.1;margin:.25em 0 .15em;color:var(--gold2)}
+.sub{color:var(--mute);font-size:15px;max-width:620px;margin:0 auto}
+.orn{display:block;margin:16px auto 0;width:140px;height:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.book{display:flex;gap:14px;align-items:stretch;background:linear-gradient(180deg,var(--card),#1f0d07);border:1px solid var(--rule);border-radius:14px;padding:12px;text-decoration:none;color:inherit;transition:border-color .2s,transform .2s}
+.book:hover,.book:focus-visible{border-color:var(--gold);transform:translateY(-2px);outline:none}
+.book img{width:92px;height:128px;object-fit:cover;border-radius:8px;border:1px solid var(--rule);flex:none;background:#000}
+.info{display:flex;flex-direction:column;min-width:0}
+.nat{font-family:"Noto Serif Tamil","Noto Serif Devanagari",serif;font-weight:700;font-size:19px;color:var(--gold2);line-height:1.35}
+.en{font-family:"Cormorant Garamond",Georgia,serif;font-size:16px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.desc{font-size:13.5px;color:var(--mute);margin:.35em 0 .5em}
+.tags{margin-top:auto;display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:11.5px;border:1px solid var(--rule);border-radius:20px;padding:1px 9px;color:var(--ink)}
+.tag.song{border-color:var(--gold);color:var(--gold2)}
+section.help{margin-top:30px;border-top:1px solid var(--rule);padding-top:20px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.help h2{font-family:"Cormorant Garamond",Georgia,serif;font-size:20px;color:var(--gold2);margin:0 0 .3em;letter-spacing:.04em}
+.help p,.help li{font-size:14px;color:var(--mute);margin:.2em 0}
+.help ul{margin:0;padding-left:1.1em}
+footer{text-align:center;margin-top:34px;padding-top:18px;border-top:1px solid var(--rule)}
+.tr-ta{font-family:"Noto Serif Tamil",serif;font-size:14px;color:var(--mute)}
+.tr-name{font-family:"Noto Serif Tamil",serif;font-weight:700;font-size:17px;color:var(--gold2);margin:.15em 0}
+.tr-en{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:16px;color:var(--mute)}
+.note{font-size:12px;color:#b9a47c;margin-top:14px}
+@media (max-width:420px){.book img{width:80px;height:112px}.nat{font-size:17px}}
+
+
+
+
+
+
+
+
+.col{grid-column:1/-1;margin-top:8px}.col h2{font-family:"Cormorant Garamond",Georgia,serif;font-size:24px;color:var(--gold2);margin:10px 0 4px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.col h2 a{color:inherit;text-decoration:none}.col h2 small{font-family:"Noto Serif Tamil",serif;font-size:14px;color:var(--mute);font-weight:400}.col .cg{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}.col .all{font-size:13px;color:var(--gold);text-decoration:none;margin-left:auto}.crumb{display:inline-block;margin-top:10px;font-size:14px;color:var(--gold);text-decoration:none;border:1px solid var(--rule);border-radius:20px;padding:4px 14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="om">ௐ · ॐ</div>
+    <h1>Devotional Songs</h1>
+    <p class="sub">பக்திப் பாடல்கள் · भक्ति गीत<br>Devotional songs to sing along with: choose a singer and the pages turn with the song, read the meaning of every verse, or record yourself with tanpura or shruti box.</p><a class="crumb" href="../">‹ All devotional books</a>
+    <svg class="orn" viewBox="0 0 140 14" aria-hidden="true"><path d="M2 7H56M84 7H138" stroke="#c9a35a"/><path d="M70 1L76 7L70 13L64 7Z" fill="#d9a93f"/><circle cx="60" cy="7" r="2" fill="#d9a93f"/><circle cx="80" cy="7" r="2" fill="#d9a93f"/></svg>
+  </header>
+
+  <main class="grid">
+    <a class="book" href="../books/bhaja-govindam.html">
+      <img src="../img/bhaja-govindam.jpg" alt="Adi Shankaracharya teaching his disciples, painting by Raja Ravi Varma">
+      <div class="info"><div class="nat">भज गोविन्दम्</div><div class="en">Bhaja Govindam</div>
+        <div class="desc">Ādi Śaṅkara's song of thirty-one verses, each explained. Choose M. S. Subbulakshmi or Vijay Prakash and the pages turn with the song, or record yourself with tanpura or shruti box.</div>
+        <div class="tags"><span class="tag song">♫ 2 singers</span><span class="tag">8 scripts</span><span class="tag">4 languages</span></div></div>
+    </a>
+
+
+
+
+
+
+
+
+  </main>
+
+  <section class="help">
+    <div><h2>Reading on a phone</h2><ul><li>Swipe or tap the side of the page to turn it.</li><li>Choose the reading mode and the script at the bottom; ☰ has the contents and the meaning language.</li><li>On a tablet held sideways or a laptop you see two pages at once.</li></ul></div>
+    <div><h2>Keep a book on your phone</h2><ul><li><b>Android (Chrome):</b> open the book, tap ⋮, then <i>Add to Home screen</i>.</li><li><b>iPhone (Safari):</b> open the book, tap Share, then <i>Add to Home Screen</i>.</li><li>Each book remembers your page and settings.</li></ul></div>
+    <div><h2>Singing along</h2><p>Tap ♫ in any book for a tanpura or shruti box at your own pitch. In the Hanuman Chalisa, ♫ also plays the song and lets you record yourself; your recording stays on your phone.</p></div>
+  </section>
+
+  <footer>
+    <div class="tr-ta">பக்தியுடன் சமர்ப்பணம்</div>
+    <div class="tr-name">ஸ்ரீமதி மீனாட்சி அம்மாள் நினைவு அறக்கட்டளை</div>
+    <div class="tr-en">Offered with devotion by Smt. Meenakshi Ammal Memorial Charitable Trust</div>
+    <p class="note">Texts of the hymns are in the public domain; the meanings are written for these books. Cover paintings are public-domain prints and paintings (Raja Ravi Varma and Ravi Varma Press, Victoria and Albert Museum). The songs are played from the singers' and record labels' official YouTube videos.</p>
+  </footer>
+</div>
+</body>
+</html>
