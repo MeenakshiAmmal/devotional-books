@@ -360,7 +360,7 @@ body.rec #recBar{display:block}
     <li><b>Meaning language:</b> choose English, Tamil, Hindi or Kannada below.</li>
     <li><b>Text size:</b> A− A A+ below.</li>
     <li><b>Go to a section or verse</b> from the Contents and the verse numbers below.</li>
-    <li><b>Play the song:</b> tap <b>♫</b>, choose <b>Rajalakshmee Sanjay</b> (official video, needs internet) or <b>your own recording</b>, then Play. Pause and Stop stay at the top of the screen, and the pages turn with the song. If you turn a page yourself, tap <b>Follow</b> to catch up. Tap a verse number to jump the song there.</li>
+    <li><b>Play the song:</b> tap <b>♫</b>, choose <b>Sooryagayathri</b> or <b>Rajalakshmee Sanjay</b> (official recordings, need internet) or <b>your own recording</b>, then Play. Pause and Stop stay at the top of the screen, and the pages turn with the song. If you turn a page yourself, tap <b>Follow</b> to catch up. Tap a verse number to jump the song there.</li>
     <li><b>Play from any verse:</b> tap the small gold <b>▶</b> under a verse number and the song starts from that verse, so you can replay a verse and learn it. The pages then follow the song.</li>
     <li><b>Record yourself:</b> in <b>♫</b>, tap Record and tap <b>Next verse</b> as you begin each verse. Your recording stays on this phone; you can save it as a file.</li>
     <li><b>Sing along:</b> in <b>♫</b>, the tanpura or shruti box plays at your sruti (kattai), Pa or Ma. On an iPhone, turn off silent mode.</li>
@@ -488,11 +488,11 @@ document.head.appendChild(s)})();
 window.LIBRARY={
   base:"https://meenakshiammal.github.io/devotional-books/",
   collections:{
-    devi:{name:"Devi",ta:"தேவி",books:["lalitha","aigiri","abhirami"]},
+    devi:{name:"Devi",ta:"தேவி",books:["lalitha","aigiri","kanakadhara","abhirami"]},
     "vishnu-rama":{name:"Vishnu · Rama · Hanuman",ta:"விஷ்ணு · ராமர் · ஹனுமான்",books:["vishnu","venkatesha","thiruppavai","hanuman"]},
     murugan:{name:"Murugan",ta:"முருகன்",books:["velmaaral"]},
     children:{name:"For Children",ta:"குழந்தைகளுக்கு",books:["kids1"]},
-    songs:{name:"Devotional Songs",ta:"பக்திப் பாடல்கள்",books:["bhajagovindam"]}
+    songs:{name:"Devotional Songs",ta:"பக்திப் பாடல்கள்",books:["bhajagovindam","pibare","mahaganapathim"]}
   },
   books:{
     hanuman:{file:"hanuman-chalisa",col:"vishnu-rama"},
@@ -504,7 +504,10 @@ window.LIBRARY={
     abhirami:{file:"abhirami-anthathi",col:"devi"},
     velmaaral:{file:"vel-maaral",col:"murugan"},
     kids1:{file:"slokas-for-children-1",col:"children"},
-    bhajagovindam:{file:"bhaja-govindam",col:"songs"}
+    bhajagovindam:{file:"bhaja-govindam",col:"songs"},
+    kanakadhara:{file:"kanakadhara-stotram",col:"devi"},
+    pibare:{file:"pibare-rama-rasam",col:"songs"},
+    mahaganapathim:{file:"mahaganapathim",col:"songs"}
   }
 };
 window.BOOK_ID="aigiri";
@@ -629,10 +632,18 @@ const VS=[
 {l:["॥ इति श्रीमहिषासुरमर्दिनिस्तोत्रं सम्पूर्णम् ॥"]},
 ]}
 ];
-/* Verse start times (seconds) in Rajalakshmee Sanjay's Aigiri Nandini, Rajshri Soul's official upload
+/* Two recordings; Sooryagayathri first (the default), Rajalakshmee Sanjay second. */
+/* Rajalakshmee Sanjay (second): verse start times (seconds) in Rajalakshmee Sanjay's Aigiri Nandini, Rajshri Soul's official upload
    (youtube.com/watch?v=442ewPgXHQ0, 15:13). Read from YouTube's Kannada auto-captions, 28-Nov-2026: each verse's first line.
    She sings verses 1-8 and 10-21 in order; verse 9 (suralalanā...) and the closing phala verse are not in her recording. */
 window.SONGS=[{
+  /* Sooryagayathri, "Aigiri Nandini Mahisasur Mardini Stothram", SG Productions, her official Topic upload
+     (youtube.com/watch?v=5WEGhHN5PcU, 13:25; her main video hgpVWS5r4pE does not allow embedding). No captions:
+     verse starts tapped by the user while listening, 29-Nov-2026, less 0.5 s for tap delay. All 21 verses and the phala verse. */
+  id:"sg", kind:"youtube", vid:"5WEGhHN5PcU",
+  name:"Sooryagayathri", note:"Official release · SG Productions · online",
+  t:{"stotram.1":15.3,"stotram.2":51.9,"stotram.3":90.9,"stotram.4":126.2,"stotram.5":157.4,"stotram.6":193.9,"stotram.7":231.1,"stotram.8":268.9,"stotram.9":306.9,"stotram.10":340.8,"stotram.11":378.6,"stotram.12":415.6,"stotram.13":452.9,"stotram.14":488.6,"stotram.15":526.5,"stotram.16":563.5,"stotram.17":600.9,"stotram.18":638.0,"stotram.19":675.4,"stotram.20":711.2,"stotram.21":747.9,"phala.i0":798.5}
+},{
   id:"rs", kind:"youtube", vid:"442ewPgXHQ0",
   name:"Rajalakshmee Sanjay", note:"Official video · Rajshri Soul · online",
   t:{"stotram.1":23.0,"stotram.2":67.0,"stotram.3":110.0,"stotram.4":154.0,"stotram.5":197.0,"stotram.6":241.0,"stotram.7":284.0,"stotram.8":327.0,"stotram.10":371.0,"stotram.11":415.0,"stotram.12":458.0,"stotram.13":501.0,"stotram.14":545.0,"stotram.15":588.0,"stotram.16":631.0,"stotram.17":675.0,"stotram.18":718.0,"stotram.19":762.0,"stotram.20":805.0,"stotram.21":849.0}
@@ -1334,7 +1345,7 @@ var DBN="aigirinandini";
 function keyName(k){var p=k.split("."),S=SECS[p[0]],nm=S?S[1].split(" · ")[0]:p[0];return nm+(p[1].charAt(0)=="i"?"":" "+p[1])}
 function fmt(t){t=Math.max(0,t|0);return (t/60|0)+":"+("0"+t%60).slice(-2)}
 var SG={playing:false,paused:false,cur:null,yt:null,ytReady:false,audio:null,own:null,tick:null,auto:null,ytVid:null};
-if(!ST.sg)ST.sg=(window.SONGS&&SONGS[0]?SONGS[0].id:"own"); if(ST.sgFollow==null)ST.sgFollow=true;
+if(!ST.sg||ST.sgv!==2){ST.sg=(window.SONGS&&SONGS[0]?SONGS[0].id:"own");ST.sgv=2} /* 29-Nov: Sooryagayathri became the default */ if(ST.sgFollow==null)ST.sgFollow=true;
 var FOLLOW=true;
 function sources(){var a=(window.SONGS||[]).slice();if(SG.own)a.push({id:"own",kind:"audio",name:"Your recording",note:"On this phone · "+(SG.own.dur?fmt(SG.own.dur):"")+(SG.own.from?" · "+SG.own.from:""),t:SG.own.times||{}});return a}
 function src(){var s=sources().filter(function(x){return x.id==ST.sg})[0];return s||sources()[0]}
