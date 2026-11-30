@@ -5807,7 +5807,9 @@ function sgUI(){
   var sec=curSec(),s=src(sec),all=sources(sec);
   $("#sgSec").innerHTML='<b>'+esc(secName(sec))+'</b>'+(active()?'':' · follows the page you are on');
   $("#sgPr").style.display=isN(sec)?"":"none";
-  $("#sgSrc").innerHTML=all.length?all.map(function(x){return '<button data-src="'+x.id+'" class="'+(x.id==(s&&s.id)?"on":"")+'"><b>'+esc(x.name)+'</b><small>'+esc(x.note||"")+'</small></button>'}).join(""):'<div class="hint2">No recording for this part yet. Record your own voice below.</div>';
+  var other=(window.SONGS||[]).filter(function(x){return x.sec!=sec&&chOf(x.sec)});
+  $("#sgSrc").innerHTML=(all.length?all.map(function(x){return '<button data-src="'+x.id+'" class="'+(x.id==(s&&s.id)?"on":"")+'"><b>'+esc(x.name)+'</b><small>'+esc(x.note||"")+'</small></button>'}).join(""):'<div class="hint2">No recording for this part yet. Record your own voice below.</div>')+
+    (other.length&&!active()?'<h3 style="margin:10px 0 2px;font-size:12px">OTHER VOICES IN THIS BOOK</h3>'+other.map(function(x){return '<button data-other="'+x.sec+'|'+x.id+'"><b>'+esc(chOf(x.sec).en)+' · '+esc(x.name)+'</b><small>Tap to go to '+esc(chOf(x.sec).short||chOf(x.sec).en.replace("Śrī ",""))+' and play</small></button>'}).join(""):'');
   $("#sgPlay").textContent=SG.playing?"❚❚  Pause":SG.paused?"▶  Resume":"▶  Play";
   $("#sgPlay").classList.toggle("on",SG.playing);
   $("#sgFollow").checked=!!ST.sgFollow;
@@ -6053,6 +6055,8 @@ $("#sbPP").onclick=function(){SG.playing?sgPause():sgPlay()};
 $("#sbStop").onclick=sgStop;
 $("#sbFol").onclick=function(){FOLLOW=true;ST.sgFollow=true;save();sgUI();if(SG.cur)goKey(SG.cur)};
 $("#sgFollow").onchange=function(){ST.sgFollow=this.checked;FOLLOW=this.checked;save();sgUI();if(FOLLOW&&SG.cur)goKey(SG.cur)};
+$("#sgSrc").addEventListener("click",function(e){var o=e.target.closest("[data-other]");if(!o)return;var p=o.dataset.other.split("|"),sec=p[0];
+  sgStop();ST.sgs[sec]=p[1];save();var k=keysOf(sec)[0];goKeyAny(k);SG.pick=sec;document.body.classList.remove("sg");SG.cur=null;FOLLOW=true;sgPlay();SG.pick=null});
 $("#sgSrc").onclick=function(e){var b=e.target.closest("[data-src]");var sec=curSec();if(!b||b.dataset.src==(src(sec)||{}).id)return;sgStop();ST.sgs[sec]=b.dataset.src;save();sgUI()};
 $("#sgClose").onclick=function(){document.body.classList.remove("sg");SG.pick=null};
 $("#sgTp").onclick=function(){document.body.classList.remove("sg");document.body.classList.add("tp")};
