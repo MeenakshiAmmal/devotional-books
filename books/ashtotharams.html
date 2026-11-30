@@ -716,38 +716,39 @@ var LIPI=(function(){
 /* The chapters of the book, in order. A chapter appears once its namavali is in at_data.js (id + "_n").
    d = a one-line description per meaning language. src = where the stotram comes from (shown on the title page). */
 window.CHAPTERS=[
-{id:"ga",dv:"श्रीगणेशः",en:"Śrī Gaṇeśa",inv:"ॐ गं गणपतये नमः",
+{id:"ga",slug:"ganesha",dv:"श्रीगणेशः",en:"Śrī Gaṇeśa",inv:"ॐ गं गणपतये नमः",
  d:{en:"The 108 names of Vināyaka, the remover of obstacles, said first in every pūjā. The stotram is from the Bhaviṣyottara Purāṇa.",
     ta:"தடைகளை நீக்கும் விநாயகரின் 108 திருநாமங்கள்; ஒவ்வொரு பூஜையிலும் முதலில் சொல்லப்படுபவை. ஸ்தோத்திரம் பவிஷ்யோத்தர புராணத்தில் உள்ளது.",
     hi:"विघ्नों को दूर करने वाले विनायक के 108 नाम, जो हर पूजा में सबसे पहले बोले जाते हैं। स्तोत्र भविष्योत्तर पुराण से है।",
     kn:"ವಿಘ್ನಗಳನ್ನು ನಿವಾರಿಸುವ ವಿನಾಯಕನ 108 ನಾಮಗಳು; ಪ್ರತಿ ಪೂಜೆಯಲ್ಲೂ ಮೊದಲು ಹೇಳುವಂಥವು. ಸ್ತೋತ್ರವು ಭವಿಷ್ಯೋತ್ತರ ಪುರಾಣದಿಂದ ಬಂದಿದೆ."}},
-{id:"gb",dv:"श्रीगणेशः",en:"Śrī Gaṇeśa · second list",short:"Gaṇeśa (Gajānana list)",inv:"ॐ गं गणपतये नमः",
- note:"This list is recited as names only; it has no verse form in common use.",
+{id:"gb",parent:"ga",slug:"ganesha-2",dv:"श्रीगणेशः",en:"Śrī Gaṇeśa · second list",short:"Gaṇeśa (Gajānana list)",inv:"ॐ गं गणपतये नमः",
+ hdv:"अष्टोत्तरशतनामावलिः २",hen:"Nāmāvalī · the second list (Om Gajānanāya…), sung by S. P. Balasubrahmanyam",tocen:"108 names, second list (SPB)",
+ note:"Many families recite this other list of Gaṇeśa’s 108 names, from Om Gajānanāya to Om Śrī Vighneśvarāya. It is recited as names only.",
  d:{en:"The other widely recited list of Gaṇeśa’s 108 names, from Om Gajānanāya namaḥ to Om Śrī Vighneśvarāya namaḥ. S. P. Balasubrahmanyam sings this list.",
     ta:"பரவலாகச் சொல்லப்படும் விநாயகரின் மற்றொரு 108 நாமாவளி: ஓம் கஜானனாய நமஹ முதல் ஓம் ஸ்ரீ விக்னேஶ்வராய நமஹ வரை. எஸ். பி. பாலசுப்ரமணியம் பாடுவது இந்த நாமாவளியே.",
     hi:"गणेश के 108 नामों की दूसरी प्रचलित सूची, ॐ गजाननाय नमः से ॐ श्रीविघ्नेश्वराय नमः तक। एस. पी. बालसुब्रह्मण्यम यही सूची गाते हैं।",
     kn:"ಗಣೇಶನ 108 ನಾಮಗಳ ಇನ್ನೊಂದು ಪ್ರಚಲಿತ ಪಟ್ಟಿ: ಓಂ ಗಜಾನನಾಯ ನಮಃ ಇಂದ ಓಂ ಶ್ರೀ ವಿಘ್ನೇಶ್ವರಾಯ ನಮಃ ವರೆಗೆ. ಎಸ್. ಪಿ. ಬಾಲಸುಬ್ರಹ್ಮಣ್ಯಂ ಹಾಡುವುದು ಇದೇ ಪಟ್ಟಿಯನ್ನು."}},
-{id:"si",dv:"श्रीशिवः",en:"Śrī Śiva",inv:"ॐ नमः शिवाय",
+{id:"si",slug:"shiva",dv:"श्रीशिवः",en:"Śrī Śiva",inv:"ॐ नमः शिवाय",
  d:{en:"The 108 names of Śiva, the auspicious Lord of Kailāsa, recited in Śiva pūjā, especially on Mondays and on Mahāśivarātri.",
     ta:"மங்களமானவரும் கைலாசநாதருமான சிவபெருமானின் 108 திருநாமங்கள்; சிவ பூஜையில், சிறப்பாகத் திங்கட்கிழமைகளிலும் மகாசிவராத்திரியிலும் சொல்லப்படுபவை.",
     hi:"मंगलमय कैलासपति भगवान शिव के 108 नाम, जो शिव पूजा में, विशेषकर सोमवार और महाशिवरात्रि को, बोले जाते हैं।",
     kn:"ಮಂಗಳಕರನೂ ಕೈಲಾಸಪತಿಯೂ ಆದ ಶಿವನ 108 ನಾಮಗಳು; ಶಿವಪೂಜೆಯಲ್ಲಿ, ವಿಶೇಷವಾಗಿ ಸೋಮವಾರಗಳಂದು ಮತ್ತು ಮಹಾಶಿವರಾತ್ರಿಯಂದು ಹೇಳುವಂಥವು."}},
-{id:"la",dv:"श्रीमहालक्ष्मीः",en:"Śrī Mahālakṣmī",inv:"ॐ श्रीमहालक्ष्म्यै नमः",
+{id:"la",slug:"lakshmi",dv:"श्रीमहालक्ष्मीः",en:"Śrī Mahālakṣmī",inv:"ॐ श्रीमहालक्ष्म्यै नमः",
  d:{en:"The 108 names of Lakṣmī, the goddess of prosperity and grace, recited on Fridays and in Varalakṣmī and Dīpāvalī pūjās. In the stotram, Lord Śiva teaches the names to the Goddess.",
     ta:"செல்வத்தையும் அருளையும் தரும் மகாலக்ஷ்மியின் 108 திருநாமங்கள்; வெள்ளிக்கிழமைகளிலும் வரலக்ஷ்மி, தீபாவளி பூஜைகளிலும் சொல்லப்படுபவை. ஸ்தோத்திரத்தில் சிவபெருமான் இந்த நாமங்களை தேவிக்கு உபதேசிக்கிறார்.",
     hi:"समृद्धि और कृपा की देवी महालक्ष्मी के 108 नाम, जो शुक्रवार को और वरलक्ष्मी व दीपावली पूजा में बोले जाते हैं। स्तोत्र में भगवान शिव ये नाम देवी को बताते हैं।",
     kn:"ಸಂಪತ್ತು ಮತ್ತು ಕೃಪೆಯ ದೇವಿ ಮಹಾಲಕ್ಷ್ಮಿಯ 108 ನಾಮಗಳು; ಶುಕ್ರವಾರಗಳಂದು ಮತ್ತು ವರಲಕ್ಷ್ಮಿ, ದೀಪಾವಳಿ ಪೂಜೆಗಳಲ್ಲಿ ಹೇಳುವಂಥವು. ಸ್ತೋತ್ರದಲ್ಲಿ ಶಿವನು ಈ ನಾಮಗಳನ್ನು ದೇವಿಗೆ ಉಪದೇಶಿಸುತ್ತಾನೆ."}},
-{id:"sa",dv:"श्रीसरस्वती",en:"Śrī Sarasvatī",inv:"ॐ ऐं सरस्वत्यै नमः",
+{id:"sa",slug:"saraswati",dv:"श्रीसरस्वती",en:"Śrī Sarasvatī",inv:"ॐ ऐं सरस्वत्यै नमः",
  d:{en:"The 108 names of Sarasvatī, the goddess of learning, speech and music, recited before study and in Sarasvatī Pūjā during Navarātri.",
     ta:"கல்வி, வாக்கு, இசை ஆகியவற்றின் தேவியான சரஸ்வதியின் 108 திருநாமங்கள்; படிப்பதற்கு முன்பும் நவராத்திரியில் சரஸ்வதி பூஜையிலும் சொல்லப்படுபவை.",
     hi:"विद्या, वाणी और संगीत की देवी सरस्वती के 108 नाम, जो पढ़ाई से पहले और नवरात्रि में सरस्वती पूजा में बोले जाते हैं।",
     kn:"ವಿದ್ಯೆ, ವಾಕ್ಕು ಮತ್ತು ಸಂಗೀತದ ದೇವಿ ಸರಸ್ವತಿಯ 108 ನಾಮಗಳು; ಓದುವ ಮೊದಲು ಮತ್ತು ನವರಾತ್ರಿಯ ಸರಸ್ವತಿ ಪೂಜೆಯಲ್ಲಿ ಹೇಳುವಂಥವು."}},
-{id:"du",dv:"श्रीदुर्गा",en:"Śrī Durgā",inv:"ॐ दुं दुर्गायै नमः",
+{id:"du",slug:"durga",dv:"श्रीदुर्गा",en:"Śrī Durgā",inv:"ॐ दुं दुर्गायै नमः",
  d:{en:"The 108 names of Durgā, the Mother who protects from every danger, recited in Navarātri and on Tuesdays and Fridays.",
     ta:"எல்லா ஆபத்துகளிலிருந்தும் காக்கும் அன்னை துர்கையின் 108 திருநாமங்கள்; நவராத்திரியிலும் செவ்வாய், வெள்ளிக்கிழமைகளிலும் சொல்லப்படுபவை.",
     hi:"हर संकट से रक्षा करने वाली माँ दुर्गा के 108 नाम, जो नवरात्रि में और मंगलवार व शुक्रवार को बोले जाते हैं।",
     kn:"ಎಲ್ಲ ಆಪತ್ತುಗಳಿಂದ ರಕ್ಷಿಸುವ ತಾಯಿ ದುರ್ಗೆಯ 108 ನಾಮಗಳು; ನವರಾತ್ರಿಯಲ್ಲಿ ಮತ್ತು ಮಂಗಳವಾರ, ಶುಕ್ರವಾರಗಳಂದು ಹೇಳುವಂಥವು."}},
-{id:"ha",dv:"श्रीहनुमान्",en:"Śrī Hanumān",inv:"ॐ श्रीआञ्जनेयाय नमः",
+{id:"ha",slug:"hanuman",dv:"श्रीहनुमान्",en:"Śrī Hanumān",inv:"ॐ श्रीआञ्जनेयाय नमः",
  d:{en:"The 108 names of Āñjaneya, son of Añjanā and the Wind God, the devoted messenger of Śrī Rāma, recited on Tuesdays and Saturdays.",
     ta:"அஞ்சனையின் மைந்தரும் வாயு புத்திரரும் ஸ்ரீராமரின் பக்தத் தூதருமான ஆஞ்சநேயரின் 108 திருநாமங்கள்; செவ்வாய், சனிக்கிழமைகளில் சொல்லப்படுபவை.",
     hi:"अंजना और वायुदेव के पुत्र, श्रीराम के भक्त दूत आंजनेय के 108 नाम, जो मंगलवार और शनिवार को बोले जाते हैं।",
@@ -5286,13 +5287,21 @@ function chOf(sid){return CHAP.filter(function(c){return c.id==String(sid).slice
 var SECN={n:["अष्टोत्तरशतनामावलिः","Nāmāvalī · the 108 names"],s:["अष्टोत्तरशतनामस्तोत्रम्","Stotram · the 108 names in verse"]};
 var SP_EN={"ध्यानम्":"Meditation verses","फलश्रुतिः":"The fruit of reciting","स्तोत्रम्":"The hymn of the names","देव्युवाच":"The Goddess said","ईश्वर उवाच":"Lord Śiva said"};
 var BOOK_DV="अष्टोत्तरशतनामावल्यः";
+/* a chapter with "parent" (a second list of the same deity's names) is printed inside its parent chapter, after the stotram */
+function grp(sec){var c=chOf(sec);return c?(c.parent||c.id):""}
 function book(){
   var b=[];
   CHAP.forEach(function(c){
+    if(c.parent)return;
     var N=DATA[c.id+"_n"],S=DATA[c.id+"_s"];
     b.push({t:"C",ch:c.id,sec:1});
     b.push({t:"H",x:SECN.n[0],e:SECN.n[1],sid:c.id+"_n",sub:1});
     N.v.forEach(function(v,i){b.push({t:"nm",sid:c.id+"_n",i:i,n:v.n,x:v.l[0]})});
+    var kids=CHAP.filter(function(k){return k.parent==c.id});
+    function addKids(){kids.forEach(function(k){var K=DATA[k.id+"_n"];
+      b.push({t:"H",x:k.hdv||SECN.n[0],e:k.hen||SECN.n[1],sid:k.id+"_n",sub:1,kid:1});
+      if(k.note)b.push({t:"note",ch:k.id,sid:k.id+"_n"});
+      K.v.forEach(function(v,i){b.push({t:"nm",sid:k.id+"_n",i:i,n:v.n,x:v.l[0]})})})}
     if(S&&S.v.length){
       b.push({t:"H",x:SECN.s[0],e:SECN.s[1],sid:c.id+"_s",sub:1});
       S.v.forEach(function(v,i){
@@ -5301,6 +5310,7 @@ function book(){
         b.push({t:"m",sid:c.id+"_s",i:i,n:v.n!=null?v.n:null});
       });
     } else b.push({t:"note",ch:c.id,sid:c.id+"_n"});
+    addKids();
   });
   b.push({t:"s",x:"॥ ॐ तत्सत् ॥"});
   return b;
@@ -5339,7 +5349,8 @@ function blockHtml(b){
     case "C": var c=chOf(b.ch);
       return '<div class="b C"><div class="cinv">'+esc(TX(c.inv))+'</div><div class="ct">'+esc(TX(c.dv))+'</div><div class="ce">'+esc(c.en)+'</div>'+ORN+cdesc(c)+
         '<div class="cbtn"><button data-prc="'+c.id+'_n">🗣 Practise the names</button><button class="alt" data-lis="'+c.id+'_n">♫ Listen</button></div></div>';
-    case "H": return '<div class="b H"><div class="t">'+esc(TX(b.x))+'</div><div class="he">'+esc(chOf(b.sid).en+" · "+b.e)+'</div>'+ORN+'</div>';
+    case "H": var hc=chOf(b.sid);if(hc.parent)hc=chOf(hc.parent);
+      return '<div class="b H"><div class="t">'+esc(TX(b.x))+'</div><div class="he">'+esc(hc.en+" · "+b.e)+'</div>'+ORN+'</div>';
     case "s": return '<div class="b s">'+esc(TX(b.x))+'</div>';
     case "sp": return '<div class="b spk">'+esc(TX(b.x))+(SP_EN[b.x]?'<span class="he">'+esc(SP_EN[b.x])+'</span>':'')+'</div>';
     case "dn": return DN_CARD(ST.ml);
@@ -5368,7 +5379,7 @@ function blockHtml(b){
 /* contents: chapters, each with its names and stotram */
 function sections(){var o=[];blocks.forEach(function(b,i){
   if(b.t=="C"){var c=chOf(b.ch);o.push({x:c.dv,e:c.en,v:pageOfBlock(i)})}
-  else if(b.sub)o.push({x:b.x,e:/_n$/.test(b.sid)?"108 names":"Stotram",v:pageOfBlock(i),sub:1})});return o}
+  else if(b.sub)o.push({x:b.x,e:b.kid?(chOf(b.sid).tocen||"108 names, second list"):/_n$/.test(b.sid)?"108 names":"Stotram",v:pageOfBlock(i),sub:1})});return o}
 function coverArt(){var p="";for(var i=0;i<16;i++)p+='<path d="M100 100 Q92 62 100 28 Q108 62 100 100Z" transform="rotate('+(i*22.5)+' 100 100)" fill="url(#pg)" stroke="#8a5a12" stroke-width=".6"/>';
   var q="";for(var j=0;j<8;j++)q+='<path d="M100 100 Q90 72 100 52 Q110 72 100 100Z" transform="rotate('+(j*45+11.25)+' 100 100)" fill="#fff0b8" opacity=".55"/>';
   return '<svg class="emb" viewBox="0 0 200 200" aria-hidden="true"><defs><radialGradient id="pg" cx="50%" cy="80%" r="80%"><stop offset="0" stop-color="#fff0b8"/><stop offset=".6" stop-color="#e2b04a"/><stop offset="1" stop-color="#a8781f"/></radialGradient></defs>'+
@@ -5807,8 +5818,10 @@ function sgUI(){
   var sec=curSec(),s=src(sec),all=sources(sec);
   $("#sgSec").innerHTML='<b>'+esc(secName(sec))+'</b>'+(active()?'':' · follows the page you are on');
   $("#sgPr").style.display=isN(sec)?"":"none";
-  var other=(window.SONGS||[]).filter(function(x){return x.sec!=sec&&chOf(x.sec)});
-  $("#sgSrc").innerHTML=(all.length?all.map(function(x){return '<button data-src="'+x.id+'" class="'+(x.id==(s&&s.id)?"on":"")+'"><b>'+esc(x.name)+'</b><small>'+esc(x.note||"")+'</small></button>'}).join(""):'<div class="hint2">No recording for this part yet. Record your own voice below.</div>')+
+  var fam=(window.SONGS||[]).filter(function(x){return x.sec!=sec&&chOf(x.sec)&&grp(x.sec)==grp(sec)});
+  var other=(window.SONGS||[]).filter(function(x){return x.sec!=sec&&chOf(x.sec)&&grp(x.sec)!=grp(sec)});
+  var famH=fam.map(function(x){var c=chOf(x.sec);return '<button data-other="'+x.sec+'|'+x.id+'"><b>'+esc(x.name)+'</b><small>'+esc(c.parent?(c.tocen||"second list"):(isN(x.sec)?"the 108 names":"the stotram"))+' · tap to go there and play</small></button>'}).join("");
+  $("#sgSrc").innerHTML=(all.length||fam.length?all.map(function(x){return '<button data-src="'+x.id+'" class="'+(x.id==(s&&s.id)?"on":"")+'"><b>'+esc(x.name)+'</b><small>'+esc(x.note||"")+'</small></button>'}).join("")+famH:'<div class="hint2">No recording for this part yet. Record your own voice below.</div>')+
     (other.length&&!active()?'<h3 style="margin:10px 0 2px;font-size:12px">OTHER VOICES IN THIS BOOK</h3>'+other.map(function(x){return '<button data-other="'+x.sec+'|'+x.id+'"><b>'+esc(chOf(x.sec).en)+' · '+esc(x.name)+'</b><small>Tap to go to '+esc(chOf(x.sec).short||chOf(x.sec).en.replace("Śrī ",""))+' and play</small></button>'}).join(""):'');
   $("#sgPlay").textContent=SG.playing?"❚❚  Pause":SG.paused?"▶  Resume":"▶  Play";
   $("#sgPlay").classList.toggle("on",SG.playing);
@@ -6252,6 +6265,10 @@ $("#moreLink").href=moreUrl();
 if(DNON()){var dnl=$("#dnLink");dnl.hidden=false;dnl.onclick=function(){jump(views()-2)}}
 window.VM={show:show,views:views,SG:SG,PR:PR,RC:RC,CLIPS:CLIPS,aksharas:aksharas,keysOf:keysOf,prOpen:prOpen,rcOpen:rcOpen,pageOfKey:function(k){return pageOfBlock(blockOfKey(k))}};
 layout(true);
+/* a link such as ashtotharams.html#shiva opens the book at that deity */
+function hashGo(){var h=decodeURIComponent(location.hash.slice(1)).toLowerCase();if(!h)return;var c=CHAP.filter(function(x){return x.slug==h||x.id==h})[0];if(!c)return;
+  for(var i=0;i<blocks.length;i++){var b=blocks[i];if((b.t=="C"&&b.ch==c.id)||(b.t=="H"&&b.kid&&b.sid==c.id+"_n")){OVOPEN=false;show(pageOfBlock(i));return}}}
+hashGo(); addEventListener("hashchange",hashGo);
 loadAll(); sgUI();
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){layout(true)});
 })();
