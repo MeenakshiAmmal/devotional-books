@@ -74,6 +74,12 @@ button{font:inherit;cursor:pointer}
 /* contents: sort + search + grouped list */
 .ctitle{margin:18px 0 8px;font-size:18px;color:var(--gold2);letter-spacing:.5px}
 .tools{display:grid;gap:8px}
+.jump{position:relative;display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;max-height:150px;overflow-y:auto;padding:2px 2px 4px}
+.jump:empty{display:none}
+.jump button{padding:5px 10px;border-radius:16px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:13px;cursor:pointer;white-space:nowrap}
+.jump button i{font-style:normal;color:var(--mut);margin-left:5px;font-size:12px}
+.jump button.on{background:var(--gold);color:#2b1b17;border-color:var(--gold);font-weight:700}
+.jump button.on i{color:#2b1b17}
 .sorts{display:grid;grid-template-columns:repeat(6,auto);gap:5px}
 .cats{display:flex;flex-wrap:wrap;gap:6px;margin:-4px 0 10px}
 .cats span{padding:2px 10px;border-radius:20px;font-size:12.5px;background:var(--card2);border:1px solid var(--line);color:var(--gold2)}
@@ -147,6 +153,7 @@ button{font:inherit;cursor:pointer}
     </div>
     <input type="search" id="q" placeholder="Search song, film, singer, language…" aria-label="Search the songs">
   </div>
+  <div id="jump" class="jump" aria-label="Choose a group"></div>
   <div id="songList" class="list"></div>
   <p class="foot">Lyrics are shown only inside the YouTube videos; this book copies no lyrics.<br>Your recordings stay on this device.<br>Part of the Swara IQ series. Shared free with family and friends; not for sale.</p>
 </div>
@@ -5225,7 +5232,7 @@ var LANGHI={Hindi:"हिन्दी",English:"अंग्रेज़ी",Tam
 var LANGS=["Hindi","English","Kannada","Tamil","Telugu","Sanskrit"];
 function langRank(g){var i=LANGS.indexOf(g);return(i<0?90:10+i)+g}
 function langOf(s){return s.lang||"Hindi"}
-function singers(s){return String(s.singer).split(/\s*(?:,|&|\band\b)\s*/).filter(Boolean)}
+function singers(s){return String(s.singer).replace(/\s*\([^)]*\)/g,"").split(/\s*(?:,|&|\band\b)\s*/).filter(Boolean)}
 function refreshList(){return allTakes().then(function(ts){COUNTS={};ts.forEach(function(t){COUNTS[t.song]=(COUNTS[t.song]||0)+1});renderList()})}
 function renderList(){
   var mode=ST.sort||"az",q=($("q").value||"").trim().toLowerCase();
@@ -5239,6 +5246,19 @@ function renderList(){
   var key=function(r){return mode=="year"?r.s.year+" "+r.s.title:r.s.title};
   if(mode=="lang"&&!q)LANGS.forEach(function(L){if(!rows.some(function(r){return r.g==L}))rows.push({g:L,empty:true})});
   rows.sort(function(a,b){return a.g==b.g?key(a).localeCompare(key(b)):(mode=="cat"?a.g-b.g:mode=="lang"?langRank(a.g).localeCompare(langRank(b.g)):mode=="year"?a.g.localeCompare(b.g):a.g.localeCompare(b.g,"en",{sensitivity:"base"}))});
+  /* choice row above the list: tap a singer / decade / category / language to show only those songs */
+  var order=[],cnt={};
+  rows.forEach(function(r){var k=String(r.g);if(!(k in cnt)){cnt[k]=0;order.push(r.g)}if(!r.empty)cnt[k]++});
+  var lab=function(g){return mode=="cat"?catName(g):mode=="lang"?"🌐 "+g:String(g)};
+  var pick=(ST.pickMode==mode&&ST.pick!=null&&(String(ST.pick) in cnt))?String(ST.pick):null;
+  var jh="";
+  if(order.length>1){
+    jh='<button data-g="" class="'+(pick==null?"on":"")+'">All<i>'+rows.filter(function(r){return!r.empty}).map(function(r){return r.i}).filter(function(v,i,a){return a.indexOf(v)==i}).length+'</i></button>';
+    order.forEach(function(g){jh+='<button data-g="'+esc(String(g))+'" class="'+(pick===String(g)?"on":"")+'">'+esc(lab(g))+'<i>'+cnt[String(g)]+'</i></button>'});
+  }
+  $("jump").innerHTML=jh;
+  var jon=$("jump").querySelector(".on");if(jon&&pick!=null)$("jump").scrollTop=Math.max(0,jon.offsetTop-6);
+  if(pick!=null)rows=rows.filter(function(r){return String(r.g)===pick});
   if(!rows.length){$("songList").innerHTML='<p class="empty">No song matches "'+esc(q)+'".</p>';return}
   var h="",last=null;
   rows.forEach(function(r){
@@ -5251,6 +5271,7 @@ function renderList(){
 }
 [].forEach.call(document.querySelectorAll("#sorts button"),function(b){b.onclick=function(){ST.sort=b.dataset.sort;save();renderList()}});
 $("q").oninput=renderList;
+$("jump").onclick=function(e){var b=e.target.closest("button");if(!b)return;ST.pickMode=ST.sort||"az";ST.pick=b.dataset.g===""?null:b.dataset.g;save();renderList();var t=$("jump");if(t.scrollIntoView&&t.getBoundingClientRect().top<0)t.scrollIntoView({block:"start"})};
 if(location.protocol=="file:")$("fileWarn").style.display="block";
 (function(){var c={};SONGS.forEach(function(s){var L=langOf(s);c[L]=(c[L]||0)+1});
   var ls=Object.keys(c).sort(function(a,b){return langRank(a)<langRank(b)?-1:1});
