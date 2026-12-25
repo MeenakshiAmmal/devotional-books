@@ -502,11 +502,11 @@ document.head.appendChild(s)})();
    a Start / Continue reading button, and a Help button that opens "How to use this book" with a Close button. */
 window.FP=(function(){
 var TX={
-en:{sc:"Verses in",ml:"Meaning in",go:"Start reading",on:"Continue reading",pg:"page",help:"Help",how:"How to use this book",x:"Close"},
-ta:{sc:"பாடல் எழுத்து",ml:"பொருள் மொழி",go:"படிக்கத் தொடங்குங்கள்",on:"தொடர்ந்து படிக்க",pg:"பக்கம்",help:"உதவி",how:"இந்நூலைப் பயன்படுத்தும் முறை",x:"மூடு"},
-hi:{sc:"श्लोक की लिपि",ml:"अर्थ की भाषा",go:"पढ़ना शुरू करें",on:"आगे पढ़ें",pg:"पृष्ठ",help:"सहायता",how:"इस पुस्तक का उपयोग कैसे करें",x:"बंद करें"},
-kn:{sc:"ಶ್ಲೋಕದ ಲಿಪಿ",ml:"ಅರ್ಥದ ಭಾಷೆ",go:"ಓದಲು ಪ್ರಾರಂಭಿಸಿ",on:"ಓದು ಮುಂದುವರಿಸಿ",pg:"ಪುಟ",help:"ಸಹಾಯ",how:"ಈ ಪುಸ್ತಕವನ್ನು ಬಳಸುವ ವಿಧಾನ",x:"ಮುಚ್ಚಿ"},
-te:{sc:"శ్లోకాల లిపి",ml:"అర్థం భాష",go:"చదవడం మొదలుపెట్టండి",on:"చదవడం కొనసాగించండి",pg:"పేజీ",help:"సహాయం",how:"ఈ పుస్తకాన్ని ఎలా వాడాలి",x:"మూసివేయి"}};
+en:{su:"Support us",sc:"Verses in",ml:"Meaning in",go:"Start reading",on:"Continue reading",pg:"page",help:"Help",how:"How to use this book",x:"Close"},
+ta:{su:"உதவுங்கள்",sc:"பாடல் எழுத்து",ml:"பொருள்",go:"படிக்கத் தொடங்குங்கள்",on:"தொடர்ந்து படிக்க",pg:"பக்கம்",help:"உதவி",how:"இந்நூலைப் பயன்படுத்தும் முறை",x:"மூடு"},
+hi:{su:"सहयोग करें",sc:"श्लोक की लिपि",ml:"अर्थ की भाषा",go:"पढ़ना शुरू करें",on:"आगे पढ़ें",pg:"पृष्ठ",help:"सहायता",how:"इस पुस्तक का उपयोग कैसे करें",x:"बंद करें"},
+kn:{su:"ನೆರವಾಗಿ",sc:"ಶ್ಲೋಕದ ಲಿಪಿ",ml:"ಅರ್ಥದ ಭಾಷೆ",go:"ಓದಲು ಪ್ರಾರಂಭಿಸಿ",on:"ಓದು ಮುಂದುವರಿಸಿ",pg:"ಪುಟ",help:"ಸಹಾಯ",how:"ಈ ಪುಸ್ತಕವನ್ನು ಬಳಸುವ ವಿಧಾನ",x:"ಮುಚ್ಚಿ"},
+te:{su:"సహాయం చేయండి",sc:"శ్లోకాల లిపి",ml:"అర్థం భాష",go:"చదవడం మొదలుపెట్టండి",on:"చదవడం కొనసాగించండి",pg:"పేజీ",help:"సహాయం",how:"ఈ పుస్తకాన్ని ఎలా వాడాలి",x:"మూసివేయి"}};
 function t(l){return TX[l]||TX.en}
 function sel(k,cur,list,lab){
   return '<label class="fpl"><span>'+lab+'</span><select data-fp="'+k+'">'+list.map(function(x){
@@ -515,6 +515,7 @@ function sel(k,cur,list,lab){
 function top(o){var w=t(o.ml),h="";
   if(o.scs&&o.scs.length>1)h+=sel("sc",o.sc,o.scs,w.sc);
   if(o.mls&&o.mls.length>1)h+=sel("ml",o.ml,o.mls.map(function(x){return [x[0],x[1]]}),w.ml);
+  if(window.DONATE&&DONATE.upi)h+='<button class="fpsup'+(o.ml=="ta"?' s':'')+'" data-dn="1"><i>♥</i><span>'+w.su+'</span></button>';
   return '<div class="fptop">'+(h?'<div class="fprow">'+h+'</div>':'')+
     '<button class="fpgo" data-fpgo="1">'+(o.page?w.on+' · '+w.pg+' '+o.page:w.go)+' ›</button></div>'}
 function help(ml){var w=t(ml);return '<button class="fphelp" data-fphelp="1" data-ml="'+ml+'"><i>?</i>'+w.help+'</button>'}
@@ -535,6 +536,9 @@ var s=document.createElement("style");s.textContent=
 ".fpl:has([data-fp=sc]):not(:last-child){flex-grow:1.35}"+
 ".fpl span{display:block;font-size:12px;font-weight:700;color:var(--red,var(--sun2,#a33));margin-bottom:2px}"+
 ".fpl select{width:100%;font:inherit;font-size:16px;height:40px;padding:0 4px;border:1px solid var(--gold,#f29b30);border-radius:8px;background:#fffdf6;color:#3b2a1a;cursor:pointer}"+
+".fpsup{flex:none;width:82px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px 3px;border:2px solid #fff3c4;border-radius:12px;background:linear-gradient(160deg,#ffd75e,#f0a818);color:#5c1010;font:inherit;font-size:13px;font-weight:700;line-height:1.15;cursor:pointer;box-shadow:0 0 0 1px #c98a12,0 3px 9px rgba(160,90,0,.4)}"+
+".fpsup.s{font-size:10.5px}.fprow{align-items:stretch}.fpl span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}"+
+".fpsup i{font-style:normal;font-size:23px;line-height:1;color:#c4122f;animation:fpbeat 2.4s ease-in-out infinite}@keyframes fpbeat{0%,30%,100%{transform:scale(1)}10%,22%{transform:scale(1.25)}16%{transform:scale(1.05)}}@media(prefers-reduced-motion:reduce){.fpsup i{animation:none}}"+
 ".fpgo{display:block;width:100%;font:inherit;font-weight:700;font-size:15px;padding:.6em .5em;border-radius:20px;border:1px solid var(--gold,#e0761e);background:var(--red,var(--sun2,#a33));color:#fff;cursor:pointer}"+
 ".fphelp{position:absolute;top:7px;right:12px;z-index:4;display:flex;align-items:center;gap:5px;height:28px;padding:0 10px 0 4px;border-radius:15px;border:1px solid var(--gold,#f29b30);background:#fffaf0;color:var(--red,var(--sun2,#a33));font-family:'Noto Serif','Noto Serif Tamil','Noto Serif Devanagari','Noto Serif Kannada','Nirmala UI',serif;font-size:13px;font-weight:700;line-height:1;cursor:pointer}"+
 ".fphelp i{font-style:normal;display:flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:var(--gold,#f29b30);color:#fff}"+
