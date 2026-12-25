@@ -558,7 +558,9 @@ var s=document.createElement("style");s.textContent=
 ".fphd button{font:inherit;font-size:20px;width:44px;height:40px;border:0;background:transparent;color:inherit;cursor:pointer}"+
 ".fpbd{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:10px 16px;font-size:15px;line-height:1.55}.fpbd ul{margin:0;padding-left:1.1em}.fpbd li{margin-bottom:.5em}"+
 ".fpcl{flex:none;margin:10px 16px 14px;font:inherit;font-weight:700;font-size:16px;padding:.6em;border-radius:22px;border:1px solid var(--gold,#f29b30);background:var(--red,var(--sun2,#a33));color:#fff;cursor:pointer}"+
-"body:has(.ovp) #homeBtn{display:none}";
+"body:has(.ovp) #homeBtn{display:none}"+
+/* keep the play and home buttons clear of the verse text */
+".b.v.nonum:has(>.vplay){padding-left:2em}.b.v.nonum>.vplay{top:.35em}#homeBtn{margin-top:-8px}";
 document.head.appendChild(s);
 return {top:top,help:help,open:open,close:close,t:t}})();
 /* visitor count: live site only; switched on in DEVOTIONAL BOOKS WEB/count.js */
