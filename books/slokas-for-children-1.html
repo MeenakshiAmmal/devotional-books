@@ -257,11 +257,11 @@ document.head.appendChild(s)})();
    a Start / Continue reading button, and a Help button that opens "How to use this book" with a Close button. */
 window.FP=(function(){
 var TX={
-en:{sc:"Script",ml:"Meaning in",go:"Start reading",on:"Continue reading",pg:"page",help:"Help",how:"How to use this book",x:"Close"},
-ta:{sc:"எழுத்து",ml:"பொருள் மொழி",go:"படிக்கத் தொடங்குங்கள்",on:"தொடர்ந்து படிக்க",pg:"பக்கம்",help:"உதவி",how:"இந்நூலைப் பயன்படுத்தும் முறை",x:"மூடு"},
-hi:{sc:"लिपि",ml:"अर्थ की भाषा",go:"पढ़ना शुरू करें",on:"आगे पढ़ें",pg:"पृष्ठ",help:"सहायता",how:"इस पुस्तक का उपयोग कैसे करें",x:"बंद करें"},
-kn:{sc:"ಲಿಪಿ",ml:"ಅರ್ಥದ ಭಾಷೆ",go:"ಓದಲು ಪ್ರಾರಂಭಿಸಿ",on:"ಓದು ಮುಂದುವರಿಸಿ",pg:"ಪುಟ",help:"ಸಹಾಯ",how:"ಈ ಪುಸ್ತಕವನ್ನು ಬಳಸುವ ವಿಧಾನ",x:"ಮುಚ್ಚಿ"},
-te:{sc:"లిపి",ml:"అర్థం భాష",go:"చదవడం మొదలుపెట్టండి",on:"చదవడం కొనసాగించండి",pg:"పేజీ",help:"సహాయం",how:"ఈ పుస్తకాన్ని ఎలా వాడాలి",x:"మూసివేయి"}};
+en:{sc:"Verses in",ml:"Meaning in",go:"Start reading",on:"Continue reading",pg:"page",help:"Help",how:"How to use this book",x:"Close"},
+ta:{sc:"பாடல் எழுத்து",ml:"பொருள் மொழி",go:"படிக்கத் தொடங்குங்கள்",on:"தொடர்ந்து படிக்க",pg:"பக்கம்",help:"உதவி",how:"இந்நூலைப் பயன்படுத்தும் முறை",x:"மூடு"},
+hi:{sc:"श्लोक की लिपि",ml:"अर्थ की भाषा",go:"पढ़ना शुरू करें",on:"आगे पढ़ें",pg:"पृष्ठ",help:"सहायता",how:"इस पुस्तक का उपयोग कैसे करें",x:"बंद करें"},
+kn:{sc:"ಶ್ಲೋಕದ ಲಿಪಿ",ml:"ಅರ್ಥದ ಭಾಷೆ",go:"ಓದಲು ಪ್ರಾರಂಭಿಸಿ",on:"ಓದು ಮುಂದುವರಿಸಿ",pg:"ಪುಟ",help:"ಸಹಾಯ",how:"ಈ ಪುಸ್ತಕವನ್ನು ಬಳಸುವ ವಿಧಾನ",x:"ಮುಚ್ಚಿ"},
+te:{sc:"శ్లోకాల లిపి",ml:"అర్థం భాష",go:"చదవడం మొదలుపెట్టండి",on:"చదవడం కొనసాగించండి",pg:"పేజీ",help:"సహాయం",how:"ఈ పుస్తకాన్ని ఎలా వాడాలి",x:"మూసివేయి"}};
 function t(l){return TX[l]||TX.en}
 function sel(k,cur,list,lab){
   return '<label class="fpl"><span>'+lab+'</span><select data-fp="'+k+'">'+list.map(function(x){
@@ -303,6 +303,8 @@ var s=document.createElement("style");s.textContent=
 "body:has(.ovp) #homeBtn{display:none}";
 document.head.appendChild(s);
 return {top:top,help:help,open:open,close:close,t:t}})();
+/* visitor count: live site only; switched on in DEVOTIONAL BOOKS WEB/count.js */
+if(location.host=="meenakshiammal.github.io"){(function(){var s=document.createElement("script");s.async=true;s.src="/devotional-books/count.js";document.head.appendChild(s)})()}
 /* The devotional library: which collection each book belongs to, and the website addresses.
    Inlined by every book's build script; each book sets window.BOOK_ID in its own SOURCE/book_id.js. */
 window.LIBRARY={

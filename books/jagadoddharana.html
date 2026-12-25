@@ -509,11 +509,11 @@ document.head.appendChild(s)})();
    a Start / Continue reading button, and a Help button that opens "How to use this book" with a Close button. */
 window.FP=(function(){
 var TX={
-en:{sc:"Script",ml:"Meaning in",go:"Start reading",on:"Continue reading",pg:"page",help:"Help",how:"How to use this book",x:"Close"},
-ta:{sc:"எழுத்து",ml:"பொருள் மொழி",go:"படிக்கத் தொடங்குங்கள்",on:"தொடர்ந்து படிக்க",pg:"பக்கம்",help:"உதவி",how:"இந்நூலைப் பயன்படுத்தும் முறை",x:"மூடு"},
-hi:{sc:"लिपि",ml:"अर्थ की भाषा",go:"पढ़ना शुरू करें",on:"आगे पढ़ें",pg:"पृष्ठ",help:"सहायता",how:"इस पुस्तक का उपयोग कैसे करें",x:"बंद करें"},
-kn:{sc:"ಲಿಪಿ",ml:"ಅರ್ಥದ ಭಾಷೆ",go:"ಓದಲು ಪ್ರಾರಂಭಿಸಿ",on:"ಓದು ಮುಂದುವರಿಸಿ",pg:"ಪುಟ",help:"ಸಹಾಯ",how:"ಈ ಪುಸ್ತಕವನ್ನು ಬಳಸುವ ವಿಧಾನ",x:"ಮುಚ್ಚಿ"},
-te:{sc:"లిపి",ml:"అర్థం భాష",go:"చదవడం మొదలుపెట్టండి",on:"చదవడం కొనసాగించండి",pg:"పేజీ",help:"సహాయం",how:"ఈ పుస్తకాన్ని ఎలా వాడాలి",x:"మూసివేయి"}};
+en:{sc:"Verses in",ml:"Meaning in",go:"Start reading",on:"Continue reading",pg:"page",help:"Help",how:"How to use this book",x:"Close"},
+ta:{sc:"பாடல் எழுத்து",ml:"பொருள் மொழி",go:"படிக்கத் தொடங்குங்கள்",on:"தொடர்ந்து படிக்க",pg:"பக்கம்",help:"உதவி",how:"இந்நூலைப் பயன்படுத்தும் முறை",x:"மூடு"},
+hi:{sc:"श्लोक की लिपि",ml:"अर्थ की भाषा",go:"पढ़ना शुरू करें",on:"आगे पढ़ें",pg:"पृष्ठ",help:"सहायता",how:"इस पुस्तक का उपयोग कैसे करें",x:"बंद करें"},
+kn:{sc:"ಶ್ಲೋಕದ ಲಿಪಿ",ml:"ಅರ್ಥದ ಭಾಷೆ",go:"ಓದಲು ಪ್ರಾರಂಭಿಸಿ",on:"ಓದು ಮುಂದುವರಿಸಿ",pg:"ಪುಟ",help:"ಸಹಾಯ",how:"ಈ ಪುಸ್ತಕವನ್ನು ಬಳಸುವ ವಿಧಾನ",x:"ಮುಚ್ಚಿ"},
+te:{sc:"శ్లోకాల లిపి",ml:"అర్థం భాష",go:"చదవడం మొదలుపెట్టండి",on:"చదవడం కొనసాగించండి",pg:"పేజీ",help:"సహాయం",how:"ఈ పుస్తకాన్ని ఎలా వాడాలి",x:"మూసివేయి"}};
 function t(l){return TX[l]||TX.en}
 function sel(k,cur,list,lab){
   return '<label class="fpl"><span>'+lab+'</span><select data-fp="'+k+'">'+list.map(function(x){
@@ -555,6 +555,8 @@ var s=document.createElement("style");s.textContent=
 "body:has(.ovp) #homeBtn{display:none}";
 document.head.appendChild(s);
 return {top:top,help:help,open:open,close:close,t:t}})();
+/* visitor count: live site only; switched on in DEVOTIONAL BOOKS WEB/count.js */
+if(location.host=="meenakshiammal.github.io"){(function(){var s=document.createElement("script");s.async=true;s.src="/devotional-books/count.js";document.head.appendChild(s)})()}
 /* The devotional library: which collection each book belongs to, and the website addresses.
    Inlined by every book's build script; each book sets window.BOOK_ID in its own SOURCE/book_id.js. */
 window.LIBRARY={
@@ -774,8 +776,9 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp
 var ORN='<svg class="orn" viewBox="0 0 120 14"><path d="M2 7H46M74 7H118" stroke="#c9a35a" stroke-width="1"/><path d="M60 1L66 7L60 13L54 7Z" fill="#d9a93f"/><circle cx="50" cy="7" r="2" fill="#d9a93f"/><circle cx="70" cy="7" r="2" fill="#d9a93f"/></svg>';
 function SC(s){return LIPI.to(ST.sc,s)}
 function LA(s){return LIPI.iast(s)}
-function TX(s){return ST.lang=="en"?LA(s):SC(s)}
-function pcls(){return ST.lang=="en"?"en":"sc-"+ST.sc}
+function VL(){return ST.vl=="la"&&ST.lang=="bi"} /* English letters with the meaning */
+function TX(s){return ST.lang=="en"||VL()?LA(s):SC(s)}
+function pcls(){return ST.lang=="en"||VL()?"en":"sc-"+ST.sc}
 function mkey(b){return b.sid+"."+(b.n!=null?b.n:"i"+b.i)}
 /* meaning language: English plus Tamil, Hindi, Kannada (MEAN_ta / MEAN_hi / MEAN_kn) */
 var ML=[["en","English","MEANING"]]; ST.ml="en";
@@ -802,9 +805,9 @@ function blockHtml(b){
       var dk=' data-k="'+mkey(b)+'"';var pb=canPlayFrom(mkey(b))?'<button class="vplay" data-play="'+mkey(b)+'" aria-label="Play the song from this verse">▶</button>':'';var h='<div class="b v'+(b.n==null?' nonum':'')+(b.prose?' prose':'')+(hm?' hasm':'')+'"'+dk+'><div class="num"'+dk+'>'+(b.n!=null?b.n:'')+'</div>'+pb+'<div>';
       b.l.forEach(function(s,i){
         h+='<span class="l'+(i%2?' i':'')+'">'+esc(TX(s))+'</span>';
-        if(L=="bi")h+='<span class="tr'+(i%2?' i':'')+'">'+esc(LA(s))+'</span>';
+        if(L=="bi"&&!VL())h+='<span class="tr'+(i%2?' i':'')+'">'+esc(LA(s))+'</span>';
       });
-      (b.xr||[]).forEach(function(s){h+='<span class="xr">'+esc(TX(s))+'</span>';if(L=="bi")h+='<span class="tr xr">'+esc(LA(s))+'</span>'});
+      (b.xr||[]).forEach(function(s){h+='<span class="xr">'+esc(TX(s))+'</span>';if(L=="bi"&&!VL())h+='<span class="tr xr">'+esc(LA(s))+'</span>'});
       return h+'</div></div>';
     case "m":
       if(L!="bi")return "";
@@ -843,8 +846,10 @@ function insidePage(){ /* left of the cover on a tablet or laptop */
   var el=d.firstChild; el.style.fontSize=fsPx()+"px"; return el;
 }
 /* first page: script and meaning-language choice, Start / Continue reading (SHARED/firstpage.js) */
-function fpTop(){var e=$("#scSeg"),sc=e&&e.style.display!="none"&&window.LIPI?LIPI.names:null;
-  return FP.top({ml:ST.ml,sc:ST.sc,mls:ML,scs:sc,page:ST.last!=null&&ST.last<blocks.length?pageOfBlock(ST.last)-FIRST+1:null})}
+function vsCur(){return ST.vl=="la"||ST.lang=="en"?"la":ST.sc}
+function vsSet(v){if(v=="la")ST.vl="la";else{ST.vl="";ST.sc=v}if(v=="la"||ST.lang=="en")ST.lang="bi"}
+function fpTop(){return FP.top({ml:ST.ml,sc:vsCur(),mls:ML,scs:LIPI.names.concat([["la","English letters"]]),
+page:ST.last!=null&&ST.last<blocks.length?pageOfBlock(ST.last)-FIRST+1:null})}
 var OVOPEN=true; /* overview stays open if the book redraws (fonts loading, rotation) */
 function showOv(){
   OVOPEN=true;
@@ -1217,11 +1222,11 @@ tpUI();
 window.TPX={start:tpStart,stop:tpStop,state:function(){var lv=0;if(TP.an){var d=new Float32Array(TP.an.fftSize);TP.an.getFloatTimeDomainData(d);for(var i=0;i<d.length;i++)lv=Math.max(lv,Math.abs(d[i]))}return {inst:ST.tp.inst,on:TP.on,ctx:TP.ctx&&TP.ctx.state,sa:Math.round(tpSa()*100)/100,step:TP.step,sb:!!TP.sb,peak:Math.round(lv*1000)/1000}}};
 
 /* ---------- script chooser ---------- */
-$("#scSeg").innerHTML=LIPI.names.map(function(n){return '<button data-sc="'+n[0]+'"><span class="sc-'+n[0]+'">'+n[1]+'</span><small>'+n[2]+'</small></button>'}).join("");
-$("#scSeg").onclick=function(e){var b=e.target.closest("button");if(b&&b.dataset.sc!=ST.sc){ST.sc=b.dataset.sc;openPanel(false);layout(true);toast(b.querySelector("small").textContent)}};
+$("#scSeg").innerHTML=LIPI.names.concat([["la","English","Letters"]]).map(function(n){return '<button data-sc="'+n[0]+'"><span class="sc-'+n[0]+'">'+n[1]+'</span><small>'+n[2]+'</small></button>'}).join("");
+$("#scSeg").onclick=function(e){var b=e.target.closest("button");if(b&&b.dataset.sc!=vsCur()){vsSet(b.dataset.sc);openPanel(false);layout(true);toast(b.querySelector("small").textContent)}};
 $("#scb").onclick=function(){openPanel(true);$("#panel").scrollTop=0};
-function scLabel(){var n=LIPI.names.filter(function(x){return x[0]==ST.sc})[0];$("#scb").innerHTML='<span class="sc-'+n[0]+'">'+n[1]+'</span> ▾';
-  [].forEach.call(document.querySelectorAll("#scSeg button"),function(b){b.classList.toggle("on",b.dataset.sc==ST.sc)});
+function scLabel(){var n=vsCur()=="la"?["la","English"]:LIPI.names.filter(function(x){return x[0]==ST.sc})[0];$("#scb").innerHTML='<span class="sc-'+n[0]+'">'+n[1]+'</span> ▾';
+  [].forEach.call(document.querySelectorAll("#scSeg button"),function(b){b.classList.toggle("on",b.dataset.sc==vsCur())});
   [].forEach.call(document.querySelectorAll("#mlSeg button"),function(b){b.classList.toggle("on",b.dataset.ml==ST.ml)})}
 $("#mlSeg").innerHTML=ML.map(function(x){return '<button data-ml="'+x[0]+'" class="ml-'+x[0]+'">'+x[1]+'</button>'}).join("");
 $("#mlSeg").onclick=function(e){var b=e.target.closest("button");if(b&&b.dataset.ml!=ST.ml){ST.ml=b.dataset.ml;openPanel(false);
@@ -1438,7 +1443,7 @@ $("#moreLink").href=moreUrl();
 if(DNON()){var dnl=$("#dnLink");dnl.hidden=false;dnl.onclick=function(){jump(views()-2)}}
 window.VM={show:show,views:views,SG:SG};
 stage.addEventListener("change",function(e){var s=e.target.closest("[data-fp]");if(!s)return;
-  if(s.dataset.fp=="sc")ST.sc=s.value;else{ST.ml=s.value;ST.lang="bi"}
+  if(s.dataset.fp=="sc")vsSet(s.value);else{ST.ml=s.value;ST.lang="bi"}
   layout(true)});
 /* every opening starts at Overview & Benefits; the page left last time is kept for "Continue reading" */
 if(ST.anchor!=null)ST.last=ST.anchor; ST.page=0; ST.anchor=null;
