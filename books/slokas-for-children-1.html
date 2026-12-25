@@ -133,7 +133,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .dnbody p,.dnbody li{line-height:1.55}
 .dnbody h5{color:var(--rose);margin:.8em 0 .3em;font-size:1em}
 .dnqr{display:block;width:160px;height:160px;margin:.4em auto;border-radius:8px;background:#fff;object-fit:contain}
-.dnupi{text-align:center}
+.dnupi{text-align:center}.ovk{position:relative}.ovk .fphelp{top:-4px;right:0}.ovk .ttl{padding:26px 0 0}.ovt h5{color:var(--rose);font-size:1.02em;margin:.9em 0 .3em}.ovt li{line-height:1.55;margin-bottom:.3em}.ovt ul{padding-left:1.2em;margin:.2em 0}
 .dnpay{display:block;margin:.5em auto;max-width:240px;text-align:center;padding:.55em;border-radius:12px;background:var(--sun);color:#fff;text-decoration:none;font-weight:700}
 .dngo{border:none;background:var(--rose);color:#fff;border-radius:30px;padding:9px 20px;font-weight:700;font-family:var(--lat);font-size:16px}
 .back{text-align:center;padding-top:6vh}
@@ -164,12 +164,11 @@ button{font:inherit;color:inherit;cursor:pointer}
 <div id="toast"></div>
 <script>
 /* Donation appeal shared by all the devotional flip-books (inlined by each book's build script).
-   The appeal stays HIDDEN until DONATE.upi is filled in. When the Trust's UPI details are ready:
-   fill upi (and qr, a data:image/png;base64,... or a file path relative to the book), then rebuild every book. */
+   The appeal shows once DONATE.upi is filled in (done 25-Dec-2026). To change it, edit upi and qr, then rebuild every book. */
 window.DONATE={
-  upi:"",            /* e.g. "meenakshitrust@okhdfcbank" */
+  upi:"Getepay.ucbqrapp1201971@axisbank",   /* read from the Trust's UCO Bank QR, 25-Dec-2026 */
   payee:"Smt. Meenakshi Ammal Memorial Charitable Trust",
-  qr:"",             /* QR code image: data URI */
+  qr:"data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2053%2053'%20shape-rendering='crispEdges'%3E%3Cpath%20fill='%23fff'%20d='M0%200h53v53H0z'/%3E%3Cpath%20d='M4%204h7v1H4zM12%204h1v1H12zM14%204h3v1H14zM20%204h2v1H20zM23%204h2v1H23zM27%204h4v1H27zM32%204h3v1H32zM36%204h1v1H36zM40%204h1v1H40zM42%204h7v1H42zM4%205h1v1H4zM10%205h1v1H10zM12%205h1v1H12zM14%205h1v1H14zM21%205h1v1H21zM23%205h1v1H23zM29%205h2v1H29zM32%205h2v1H32zM36%205h1v1H36zM39%205h1v1H39zM42%205h1v1H42zM48%205h1v1H48zM4%206h1v1H4zM6%206h3v1H6zM10%206h1v1H10zM13%206h1v1H13zM15%206h3v1H15zM19%206h1v1H19zM21%206h1v1H21zM23%206h1v1H23zM25%206h2v1H25zM32%206h1v1H32zM34%206h1v1H34zM37%206h1v1H37zM39%206h1v1H39zM42%206h1v1H42zM44%206h3v1H44zM48%206h1v1H48zM4%207h1v1H4zM6%207h3v1H6zM10%207h1v1H10zM16%207h1v1H16zM21%207h1v1H21zM25%207h2v1H25zM29%207h5v1H29zM36%207h1v1H36zM39%207h2v1H39zM42%207h1v1H42zM44%207h3v1H44zM48%207h1v1H48zM4%208h1v1H4zM6%208h3v1H6zM10%208h1v1H10zM13%208h2v1H13zM16%208h2v1H16zM19%208h2v1H19zM22%208h1v1H22zM24%208h5v1H24zM33%208h4v1H33zM38%208h3v1H38zM42%208h1v1H42zM44%208h3v1H44zM48%208h1v1H48zM4%209h1v1H4zM10%209h1v1H10zM15%209h1v1H15zM19%209h2v1H19zM24%209h1v1H24zM28%209h2v1H28zM36%209h2v1H36zM42%209h1v1H42zM48%209h1v1H48zM4%2010h7v1H4zM12%2010h1v1H12zM14%2010h1v1H14zM16%2010h1v1H16zM18%2010h1v1H18zM20%2010h1v1H20zM22%2010h1v1H22zM24%2010h1v1H24zM26%2010h1v1H26zM28%2010h1v1H28zM30%2010h1v1H30zM32%2010h1v1H32zM34%2010h1v1H34zM36%2010h1v1H36zM38%2010h1v1H38zM40%2010h1v1H40zM42%2010h7v1H42zM13%2011h4v1H13zM20%2011h1v1H20zM22%2011h1v1H22zM24%2011h1v1H24zM28%2011h1v1H28zM31%2011h2v1H31zM34%2011h3v1H34zM39%2011h1v1H39zM5%2012h1v1H5zM10%2012h4v1H10zM17%2012h2v1H17zM20%2012h1v1H20zM23%2012h8v1H23zM34%2012h1v1H34zM39%2012h1v1H39zM41%2012h1v1H41zM47%2012h2v1H47zM4%2013h1v1H4zM8%2013h2v1H8zM13%2013h1v1H13zM18%2013h2v1H18zM22%2013h1v1H22zM24%2013h1v1H24zM26%2013h1v1H26zM29%2013h10v1H29zM40%2013h1v1H40zM42%2013h3v1H42zM46%2013h2v1H46zM5%2014h1v1H5zM7%2014h1v1H7zM10%2014h1v1H10zM12%2014h1v1H12zM14%2014h3v1H14zM20%2014h1v1H20zM24%2014h1v1H24zM26%2014h1v1H26zM28%2014h1v1H28zM30%2014h3v1H30zM38%2014h10v1H38zM4%2015h1v1H4zM9%2015h1v1H9zM15%2015h6v1H15zM22%2015h3v1H22zM26%2015h1v1H26zM28%2015h1v1H28zM30%2015h1v1H30zM32%2015h5v1H32zM40%2015h2v1H40zM44%2015h3v1H44zM5%2016h1v1H5zM7%2016h1v1H7zM9%2016h3v1H9zM13%2016h1v1H13zM17%2016h1v1H17zM25%2016h3v1H25zM30%2016h1v1H30zM32%2016h3v1H32zM36%2016h2v1H36zM42%2016h1v1H42zM44%2016h2v1H44zM47%2016h2v1H47zM4%2017h4v1H4zM9%2017h1v1H9zM11%2017h4v1H11zM18%2017h1v1H18zM20%2017h3v1H20zM24%2017h1v1H24zM27%2017h1v1H27zM32%2017h4v1H32zM37%2017h1v1H37zM39%2017h3v1H39zM45%2017h2v1H45zM48%2017h1v1H48zM4%2018h1v1H4zM6%2018h1v1H6zM10%2018h2v1H10zM14%2018h1v1H14zM16%2018h1v1H16zM19%2018h3v1H19zM25%2018h3v1H25zM30%2018h2v1H30zM35%2018h1v1H35zM37%2018h11v1H37zM5%2019h1v1H5zM11%2019h2v1H11zM14%2019h1v1H14zM18%2019h1v1H18zM22%2019h4v1H22zM29%2019h3v1H29zM34%2019h1v1H34zM36%2019h2v1H36zM40%2019h1v1H40zM42%2019h2v1H42zM45%2019h3v1H45zM4%2020h1v1H4zM7%2020h2v1H7zM10%2020h2v1H10zM14%2020h1v1H14zM16%2020h3v1H16zM23%2020h3v1H23zM27%2020h1v1H27zM29%2020h3v1H29zM35%2020h1v1H35zM38%2020h1v1H38zM42%2020h1v1H42zM47%2020h1v1H47zM5%2021h1v1H5zM7%2021h2v1H7zM11%2021h3v1H11zM15%2021h4v1H15zM23%2021h1v1H23zM26%2021h1v1H26zM28%2021h1v1H28zM31%2021h1v1H31zM34%2021h2v1H34zM37%2021h1v1H37zM40%2021h1v1H40zM44%2021h1v1H44zM46%2021h3v1H46zM4%2022h8v1H4zM16%2022h1v1H16zM20%2022h5v1H20zM28%2022h1v1H28zM31%2022h2v1H31zM35%2022h2v1H35zM43%2022h4v1H43zM48%2022h1v1H48zM8%2023h1v1H8zM11%2023h4v1H11zM20%2023h2v1H20zM23%2023h2v1H23zM26%2023h1v1H26zM29%2023h2v1H29zM33%2023h1v1H33zM36%2023h1v1H36zM38%2023h2v1H38zM41%2023h1v1H41zM44%2023h4v1H44zM5%2024h8v1H5zM14%2024h3v1H14zM18%2024h2v1H18zM23%2024h6v1H23zM30%2024h1v1H30zM32%2024h1v1H32zM35%2024h1v1H35zM40%2024h5v1H40zM5%2025h1v1H5zM7%2025h2v1H7zM12%2025h8v1H12zM24%2025h1v1H24zM28%2025h2v1H28zM33%2025h1v1H33zM35%2025h2v1H35zM38%2025h3v1H38zM44%2025h3v1H44zM48%2025h1v1H48zM5%2026h1v1H5zM8%2026h1v1H8zM10%2026h1v1H10zM12%2026h1v1H12zM14%2026h1v1H14zM16%2026h1v1H16zM18%2026h1v1H18zM20%2026h3v1H20zM24%2026h1v1H24zM26%2026h1v1H26zM28%2026h1v1H28zM32%2026h1v1H32zM34%2026h2v1H34zM37%2026h4v1H37zM42%2026h1v1H42zM44%2026h4v1H44zM5%2027h2v1H5zM8%2027h1v1H8zM12%2027h1v1H12zM14%2027h4v1H14zM20%2027h1v1H20zM22%2027h1v1H22zM24%2027h1v1H24zM28%2027h2v1H28zM31%2027h3v1H31zM35%2027h2v1H35zM38%2027h1v1H38zM40%2027h1v1H40zM44%2027h4v1H44zM5%2028h1v1H5zM8%2028h5v1H8zM15%2028h1v1H15zM17%2028h2v1H17zM21%2028h8v1H21zM31%2028h2v1H31zM36%2028h1v1H36zM38%2028h1v1H38zM40%2028h5v1H40zM47%2028h2v1H47zM4%2029h3v1H4zM8%2029h2v1H8zM11%2029h1v1H11zM14%2029h1v1H14zM16%2029h1v1H16zM18%2029h1v1H18zM22%2029h1v1H22zM31%2029h1v1H31zM33%2029h3v1H33zM39%2029h2v1H39zM42%2029h1v1H42zM45%2029h4v1H45zM4%2030h3v1H4zM9%2030h2v1H9zM13%2030h1v1H13zM17%2030h2v1H17zM20%2030h1v1H20zM23%2030h1v1H23zM26%2030h4v1H26zM31%2030h1v1H31zM33%2030h1v1H33zM38%2030h1v1H38zM40%2030h2v1H40zM44%2030h4v1H44zM4%2031h2v1H4zM8%2031h2v1H8zM11%2031h3v1H11zM15%2031h1v1H15zM18%2031h1v1H18zM20%2031h1v1H20zM23%2031h1v1H23zM27%2031h1v1H27zM29%2031h2v1H29zM34%2031h1v1H34zM37%2031h1v1H37zM39%2031h1v1H39zM41%2031h1v1H41zM45%2031h2v1H45zM4%2032h1v1H4zM6%2032h10v1H6zM17%2032h4v1H17zM24%2032h2v1H24zM27%2032h1v1H27zM29%2032h2v1H29zM35%2032h1v1H35zM40%2032h1v1H40zM44%2032h2v1H44zM47%2032h2v1H47zM4%2033h2v1H4zM7%2033h2v1H7zM11%2033h1v1H11zM13%2033h1v1H13zM15%2033h2v1H15zM21%2033h2v1H21zM24%2033h1v1H24zM27%2033h1v1H27zM33%2033h2v1H33zM36%2033h2v1H36zM39%2033h3v1H39zM46%2033h1v1H46zM48%2033h1v1H48zM5%2034h2v1H5zM8%2034h1v1H8zM10%2034h6v1H10zM17%2034h3v1H17zM23%2034h1v1H23zM25%2034h2v1H25zM28%2034h1v1H28zM30%2034h3v1H30zM37%2034h4v1H37zM42%2034h1v1H42zM44%2034h3v1H44zM48%2034h1v1H48zM6%2035h1v1H6zM12%2035h1v1H12zM18%2035h1v1H18zM21%2035h1v1H21zM23%2035h1v1H23zM26%2035h5v1H26zM32%2035h1v1H32zM34%2035h3v1H34zM39%2035h1v1H39zM41%2035h2v1H41zM46%2035h1v1H46zM48%2035h1v1H48zM4%2036h1v1H4zM6%2036h1v1H6zM9%2036h3v1H9zM13%2036h2v1H13zM18%2036h1v1H18zM20%2036h2v1H20zM23%2036h1v1H23zM25%2036h1v1H25zM33%2036h2v1H33zM37%2036h1v1H37zM40%2036h1v1H40zM42%2036h4v1H42zM5%2037h2v1H5zM11%2037h5v1H11zM17%2037h1v1H17zM19%2037h1v1H19zM21%2037h4v1H21zM29%2037h2v1H29zM32%2037h3v1H32zM36%2037h3v1H36zM40%2037h6v1H40zM47%2037h1v1H47zM8%2038h1v1H8zM10%2038h1v1H10zM13%2038h2v1H13zM16%2038h4v1H16zM21%2038h1v1H21zM28%2038h2v1H28zM31%2038h3v1H31zM38%2038h1v1H38zM41%2038h1v1H41zM43%2038h1v1H43zM47%2038h1v1H47zM5%2039h4v1H5zM11%2039h1v1H11zM14%2039h6v1H14zM21%2039h1v1H21zM26%2039h1v1H26zM31%2039h4v1H31zM36%2039h1v1H36zM39%2039h5v1H39zM45%2039h3v1H45zM4%2040h1v1H4zM7%2040h2v1H7zM10%2040h1v1H10zM16%2040h2v1H16zM21%2040h1v1H21zM24%2040h6v1H24zM32%2040h1v1H32zM34%2040h1v1H34zM36%2040h1v1H36zM38%2040h8v1H38zM47%2040h2v1H47zM12%2041h1v1H12zM14%2041h4v1H14zM19%2041h3v1H19zM24%2041h1v1H24zM28%2041h1v1H28zM30%2041h2v1H30zM33%2041h5v1H33zM40%2041h1v1H40zM44%2041h1v1H44zM46%2041h1v1H46zM4%2042h7v1H4zM12%2042h2v1H12zM16%2042h1v1H16zM18%2042h7v1H18zM26%2042h1v1H26zM28%2042h1v1H28zM30%2042h2v1H30zM33%2042h1v1H33zM35%2042h1v1H35zM37%2042h2v1H37zM40%2042h1v1H40zM42%2042h1v1H42zM44%2042h2v1H44zM47%2042h1v1H47zM4%2043h1v1H4zM10%2043h1v1H10zM16%2043h1v1H16zM21%2043h1v1H21zM24%2043h1v1H24zM28%2043h1v1H28zM30%2043h1v1H30zM34%2043h2v1H34zM38%2043h1v1H38zM40%2043h1v1H40zM44%2043h5v1H44zM4%2044h1v1H4zM6%2044h3v1H6zM10%2044h1v1H10zM13%2044h1v1H13zM17%2044h4v1H17zM23%2044h7v1H23zM34%2044h1v1H34zM37%2044h1v1H37zM40%2044h5v1H40zM47%2044h2v1H47zM4%2045h1v1H4zM6%2045h3v1H6zM10%2045h1v1H10zM13%2045h1v1H13zM15%2045h1v1H15zM17%2045h1v1H17zM20%2045h1v1H20zM22%2045h1v1H22zM25%2045h1v1H25zM30%2045h1v1H30zM34%2045h4v1H34zM42%2045h1v1H42zM44%2045h1v1H44zM46%2045h2v1H46zM4%2046h1v1H4zM6%2046h3v1H6zM10%2046h1v1H10zM13%2046h1v1H13zM15%2046h1v1H15zM17%2046h3v1H17zM21%2046h1v1H21zM25%2046h2v1H25zM30%2046h3v1H30zM36%2046h2v1H36zM40%2046h2v1H40zM44%2046h1v1H44zM46%2046h1v1H46zM48%2046h1v1H48zM4%2047h1v1H4zM10%2047h1v1H10zM12%2047h2v1H12zM16%2047h1v1H16zM18%2047h2v1H18zM25%2047h7v1H25zM34%2047h5v1H34zM40%2047h1v1H40zM45%2047h2v1H45zM4%2048h7v1H4zM13%2048h1v1H13zM15%2048h8v1H15zM24%2048h1v1H24zM27%2048h5v1H27zM33%2048h3v1H33zM37%2048h2v1H37zM40%2048h1v1H40zM42%2048h2v1H42zM45%2048h1v1H45zM47%2048h1v1H47z'/%3E%3C/svg%3E",   /* the same QR, redrawn cleanly */
   extra:""           /* optional HTML line, e.g. bank details or registration number, once confirmed */
 };
 window.DONATE_TEXT={
@@ -230,21 +229,91 @@ kn:{p:"ಈ ಪುಸ್ತಕವನ್ನು ಶ್ರೀಮತಿ ಮೀನಾ�
 window.DN_TXT=function(ml){return DONATE_CARD[ml]||DONATE_CARD.en};
 window.DN_BTN=function(ml){return '<div class="dnfoot"><button class="dngo" data-dn="1">'+DN_TXT(ml).b+'</button></div>'};
 window.DN_CARD=function(ml){var t=DN_TXT(ml);return '<div class="b dncard"><p>'+t.p+'</p><button class="dngo" data-dn="1">'+t.b+'</button></div>'};
+/* How to give: QR, UPI ID, Copy and Pay buttons (used by every book's donateHtml) */
+window.DN_PT={
+en:["Scan with any UPI app","Copy the UPI ID","Copied","Pay with a UPI app"],
+ta:["எந்த UPI செயலியாலும் ஸ்கேன் செய்யலாம்","UPI ஐடியை நகலெடுக்க","நகலெடுக்கப்பட்டது","UPI செயலி மூலம் செலுத்த"],
+hi:["किसी भी UPI ऐप से स्कैन करें","UPI आईडी कॉपी करें","कॉपी हो गया","UPI ऐप से भुगतान करें"],
+kn:["ಯಾವುದೇ UPI ಆ್ಯಪ್‌ನಿಂದ ಸ್ಕ್ಯಾನ್ ಮಾಡಿ","UPI ಐಡಿ ನಕಲಿಸಿ","ನಕಲಿಸಲಾಗಿದೆ","UPI ಆ್ಯಪ್ ಮೂಲಕ ಪಾವತಿಸಿ"]};
+window.DN_PAY=function(l){var D=DONATE,p=DN_PT[l]||DN_PT.en;
+return (D.qr?'<div class="dnx">'+p[0]+'</div><img class="dnqr" src="'+D.qr+'" alt="UPI QR code of the Trust">':'')+
+'<div class="dnupi">UPI: <b>'+D.upi+'</b></div><button class="dncopy" data-dncopy="'+p[2]+'">'+p[1]+'</button>'+
+'<a class="dnpay" href="upi://pay?pa='+encodeURIComponent(D.upi).replace("%40","@")+'&pn='+encodeURIComponent(D.payee||"")+'&cu=INR">'+p[3]+'</a>'+(D.extra?'<div class="dnx">'+D.extra+'</div>':'')};
+document.addEventListener("click",function(e){var b=e.target.closest&&e.target.closest("[data-dncopy]");if(!b)return;e.stopPropagation();e.preventDefault();
+var ok=function(){var t=b.textContent;b.textContent="✓ "+b.dataset.dncopy;setTimeout(function(){b.textContent=t},1800)};
+var old=function(){var a=document.createElement("textarea");a.value=DONATE.upi;a.style.cssText="position:fixed;opacity:0";document.body.appendChild(a);a.select();try{if(document.execCommand("copy"))ok()}catch(x){}a.remove()};
+if(navigator.clipboard&&isSecureContext)navigator.clipboard.writeText(DONATE.upi).then(ok,old);else old()},true);
+
 (function(){var s=document.createElement("style");s.textContent=
 ".dncard{margin:.9em .2em .4em;padding:.8em .9em;border:1px solid var(--gold);border-radius:12px;background:rgba(217,169,63,.10);text-align:center}"+
 ".dncard p{margin:0 0 .6em;font-family:var(--en,serif);font-size:.82em;line-height:1.5;color:var(--ink2,#6b4a2e)}"+
 ".dngo{font:inherit;font-family:var(--disp,serif);font-weight:700;font-size:.95em;padding:.5em 1.1em;border-radius:22px;border:1px solid var(--gold);background:var(--gold);color:#fff;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.18)}"+
+".dnqr{width:210px!important;height:210px!important;image-rendering:pixelated}.dnupi b{overflow-wrap:anywhere;user-select:text;-webkit-user-select:text}.dnx{text-align:center}"+
+".dncopy{display:block;margin:.5em auto;font:inherit;font-size:.85em;padding:.4em 1em;border-radius:18px;border:1px solid var(--gold,#c9567f);background:#fffaf0;color:#3b2a1a;cursor:pointer}"+
 ".dnfoot{text-align:center;margin:1.2em 0 .6em;padding-top:.9em;border-top:1px dashed var(--rule,#c9a35a)}";
 document.head.appendChild(s)})();
+/* First page shared by all the devotional flip-books (inlined by each book's build script, after donate.js).
+   The book opens at Overview & Benefits. At the top of that page: script and meaning-language choice,
+   a Start / Continue reading button, and a Help button that opens "How to use this book" with a Close button. */
+window.FP=(function(){
+var TX={
+en:{sc:"Script",ml:"Meaning in",go:"Start reading",on:"Continue reading",pg:"page",help:"Help",how:"How to use this book",x:"Close"},
+ta:{sc:"எழுத்து",ml:"பொருள் மொழி",go:"படிக்கத் தொடங்குங்கள்",on:"தொடர்ந்து படிக்க",pg:"பக்கம்",help:"உதவி",how:"இந்நூலைப் பயன்படுத்தும் முறை",x:"மூடு"},
+hi:{sc:"लिपि",ml:"अर्थ की भाषा",go:"पढ़ना शुरू करें",on:"आगे पढ़ें",pg:"पृष्ठ",help:"सहायता",how:"इस पुस्तक का उपयोग कैसे करें",x:"बंद करें"},
+kn:{sc:"ಲಿಪಿ",ml:"ಅರ್ಥದ ಭಾಷೆ",go:"ಓದಲು ಪ್ರಾರಂಭಿಸಿ",on:"ಓದು ಮುಂದುವರಿಸಿ",pg:"ಪುಟ",help:"ಸಹಾಯ",how:"ಈ ಪುಸ್ತಕವನ್ನು ಬಳಸುವ ವಿಧಾನ",x:"ಮುಚ್ಚಿ"},
+te:{sc:"లిపి",ml:"అర్థం భాష",go:"చదవడం మొదలుపెట్టండి",on:"చదవడం కొనసాగించండి",pg:"పేజీ",help:"సహాయం",how:"ఈ పుస్తకాన్ని ఎలా వాడాలి",x:"మూసివేయి"}};
+function t(l){return TX[l]||TX.en}
+function sel(k,cur,list,lab){
+  return '<label class="fpl"><span>'+lab+'</span><select data-fp="'+k+'">'+list.map(function(x){
+    return '<option value="'+x[0]+'"'+(x[0]==cur?' selected':'')+'>'+x[1]+(x[2]&&x[2]!=x[1]?' · '+x[2]:'')+'</option>'}).join("")+'</select></label>'}
+/* o: ml, sc, mls [[id,name]], scs [[id,name,english]] or null, page (number to continue at) or null */
+function top(o){var w=t(o.ml),h="";
+  if(o.scs&&o.scs.length>1)h+=sel("sc",o.sc,o.scs,w.sc);
+  if(o.mls&&o.mls.length>1)h+=sel("ml",o.ml,o.mls.map(function(x){return [x[0],x[1]]}),w.ml);
+  return '<div class="fptop">'+(h?'<div class="fprow">'+h+'</div>':'')+
+    '<button class="fpgo" data-fpgo="1">'+(o.page?w.on+' · '+w.pg+' '+o.page:w.go)+' ›</button></div>'}
+function help(ml){var w=t(ml);return '<button class="fphelp" data-fphelp="1" data-ml="'+ml+'"><i>?</i>'+w.help+'</button>'}
+function close(){var d=document.getElementById("fpHelp");if(d)d.remove()}
+function open(ml,html){close();var w=t(ml),d=document.createElement("div");d.id="fpHelp";
+  if(!html){var u=document.querySelector("#howto ul");html=u?u.outerHTML.replace(/ below(?=[.,;)<])/g," in the ☰ menu"):"";w={how:"How to use this book",x:w.x}}
+  d.innerHTML='<div class="fpbox" role="dialog" aria-modal="true" aria-label="'+w.how+'"><div class="fphd"><b>'+w.how+'</b><button data-fpx="1" aria-label="'+w.x+'">✕</button></div><div class="fpbd">'+html+'</div><button class="fpcl" data-fpx="1">'+w.x+'</button></div>';
+  document.body.appendChild(d);
+  d.addEventListener("click",function(e){if(e.target===d||e.target.closest("[data-fpx]"))close()});
+  d.querySelector(".fpcl").focus({preventScroll:true})}
+/* arrow keys belong to the choice lists and the Help box, not to the page turning */
+document.addEventListener("keydown",function(e){
+  if(document.getElementById("fpHelp")){if(e.key=="Escape")close();if(e.key!="Tab"&&e.key!="Enter"&&e.key!=" ")e.preventDefault();e.stopImmediatePropagation();return}
+  if(e.target&&e.target.closest&&e.target.closest("select[data-fp]"))e.stopImmediatePropagation()});
+var s=document.createElement("style");s.textContent=
+".fptop{margin:0 0 .9em;padding:.55em .6em .65em;border:1px solid var(--gold,#f29b30);border-radius:12px;background:rgba(217,169,63,.12);font-family:'Noto Serif','Noto Serif Tamil','Noto Serif Devanagari','Noto Serif Kannada','Nirmala UI',serif;font-size:15px;line-height:1.35}"+
+".fprow{display:flex;gap:8px;margin-bottom:8px}.fpl{flex:1 1 0;min-width:0;display:block}"+
+".fpl:has([data-fp=sc]):not(:last-child){flex-grow:1.35}"+
+".fpl span{display:block;font-size:12px;font-weight:700;color:var(--red,var(--sun2,#a33));margin-bottom:2px}"+
+".fpl select{width:100%;font:inherit;font-size:16px;height:40px;padding:0 4px;border:1px solid var(--gold,#f29b30);border-radius:8px;background:#fffdf6;color:#3b2a1a;cursor:pointer}"+
+".fpgo{display:block;width:100%;font:inherit;font-weight:700;font-size:15px;padding:.6em .5em;border-radius:20px;border:1px solid var(--gold,#e0761e);background:var(--red,var(--sun2,#a33));color:#fff;cursor:pointer}"+
+".fphelp{position:absolute;top:7px;right:12px;z-index:4;display:flex;align-items:center;gap:5px;height:28px;padding:0 10px 0 4px;border-radius:15px;border:1px solid var(--gold,#f29b30);background:#fffaf0;color:var(--red,var(--sun2,#a33));font-family:'Noto Serif','Noto Serif Tamil','Noto Serif Devanagari','Noto Serif Kannada','Nirmala UI',serif;font-size:13px;font-weight:700;line-height:1;cursor:pointer}"+
+".fphelp i{font-style:normal;display:flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:var(--gold,#f29b30);color:#fff}"+
+".ovp:has(.fphelp) .phead{padding:0 96px 0 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ovp:has(.fphelp) .body{top:42px}"+
+"#fpHelp{position:fixed;inset:0;z-index:60;background:rgba(20,8,4,.6);display:flex;align-items:center;justify-content:center;padding:14px}"+
+".fpbox{display:flex;flex-direction:column;width:100%;max-width:560px;max-height:100%;background:#fffaf0;color:#3b2a1a;border:1px solid var(--gold,#f29b30);border-radius:14px;overflow:hidden;font-family:'Noto Serif','Nirmala UI',serif}"+
+".fphd{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 8px 10px 16px;border-bottom:1px solid var(--gold,#f29b30);font-size:17px;color:var(--red,var(--sun2,#a33))}"+
+".fphd button{font:inherit;font-size:20px;width:44px;height:40px;border:0;background:transparent;color:inherit;cursor:pointer}"+
+".fpbd{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:10px 16px;font-size:15px;line-height:1.55}.fpbd ul{margin:0;padding-left:1.1em}.fpbd li{margin-bottom:.5em}"+
+".fpcl{flex:none;margin:10px 16px 14px;font:inherit;font-weight:700;font-size:16px;padding:.6em;border-radius:22px;border:1px solid var(--gold,#f29b30);background:var(--red,var(--sun2,#a33));color:#fff;cursor:pointer}"+
+"body:has(.ovp) #homeBtn{display:none}";
+document.head.appendChild(s);
+return {top:top,help:help,open:open,close:close,t:t}})();
 /* The devotional library: which collection each book belongs to, and the website addresses.
    Inlined by every book's build script; each book sets window.BOOK_ID in its own SOURCE/book_id.js. */
 window.LIBRARY={
   base:"https://meenakshiammal.github.io/devotional-books/",
   collections:{
-    devi:{name:"Devi",ta:"தேவி",books:["lalitha","aigiri","abhirami"]},
+    devi:{name:"Devi",ta:"தேவி",books:["lalitha","aigiri","kanakadhara","abhirami"]},
     "vishnu-rama":{name:"Vishnu · Rama · Hanuman",ta:"விஷ்ணு · ராமர் · ஹனுமான்",books:["vishnu","venkatesha","thiruppavai","hanuman"]},
     murugan:{name:"Murugan",ta:"முருகன்",books:["velmaaral"]},
-    children:{name:"For Children",ta:"குழந்தைகளுக்கு",books:["kids1"]}
+    namavali:{name:"Ashtotharams",ta:"அஷ்டோத்தரங்கள்",books:["ashtotharams"]},
+    children:{name:"For Children",ta:"குழந்தைகளுக்கு",books:["kids1"]},
+    songs:{name:"Devotional Songs",ta:"பக்திப் பாடல்கள்",books:["bhajagovindam","pibare","mahaganapathim","innashtu","jagadoddharana"]}
   },
   books:{
     hanuman:{file:"hanuman-chalisa",col:"vishnu-rama"},
@@ -255,9 +324,23 @@ window.LIBRARY={
     aigiri:{file:"aigiri-nandini",col:"devi"},
     abhirami:{file:"abhirami-anthathi",col:"devi"},
     velmaaral:{file:"vel-maaral",col:"murugan"},
-    kids1:{file:"slokas-for-children-1",col:"children"}
+    kids1:{file:"slokas-for-children-1",col:"children"},
+    bhajagovindam:{file:"bhaja-govindam",col:"songs"},
+    kanakadhara:{file:"kanakadhara-stotram",col:"devi"},
+    pibare:{file:"pibare-rama-rasam",col:"songs"},
+    mahaganapathim:{file:"mahaganapathim",col:"songs"},
+    innashtu:{file:"innashtu-bekenna",col:"songs"},
+    jagadoddharana:{file:"jagadoddharana",col:"songs"},
+    ashtotharams:{file:"ashtotharams",col:"namavali"}
   }
 };
+/* Overview & Benefits (first page) for the children's book */
+window.KOV={
+en:{t:"Overview & Benefits",h:"<p>Twelve short slokas that children in many homes learn first: to Ganesha, Saraswati, Vishnu, the Guru and the Divine Mother, for lighting the lamp, for waking up, and prayers for peace and for the good of everyone.</p><p>Every page has the sloka, an easy reading, what each word means, and when to say it.</p><h5>How to use it with a child</h5><ul><li>Take one sloka at a time. Listen first, then say it together.</li><li>Say it every day at its own time, such as on waking or when the lamp is lit.</li><li>Talk about the meaning in simple words.</li></ul><h5>Benefits, as families and teachers find</h5><ul><li>A calm start and end to the day</li><li>Clear speech and a good memory, from repeating the sounds</li><li>Respect for parents, teachers and elders</li><li>Care for others, from prayers that ask for everyone’s happiness</li><li>A link with our traditions and with grandparents</li></ul>"},
+ta:{t:"விளக்கமும் பலன்களும்",h:"<p>பல வீடுகளில் குழந்தைகள் முதலில் கற்கும் பன்னிரண்டு சிறிய ஸ்லோகங்கள்: விநாயகர், சரஸ்வதி, விஷ்ணு, குரு, அம்பிகை ஆகியோரைப் போற்றுபவை, விளக்கேற்றும்போதும் காலையில் எழுந்ததும் சொல்பவை, அமைதிக்காகவும் அனைவரின் நலனுக்காகவும் வேண்டுபவை.</p><p>ஒவ்வொரு பக்கத்திலும் ஸ்லோகம், எளிய வாசிப்பு, ஒவ்வொரு சொல்லின் பொருள், அதைச் சொல்லும் நேரம் ஆகியவை உள்ளன.</p><h5>குழந்தையுடன் பயன்படுத்தும் முறை</h5><ul><li>ஒரு நேரத்தில் ஒரு ஸ்லோகம் மட்டும். முதலில் கேளுங்கள், பிறகு சேர்ந்து சொல்லுங்கள்.</li><li>எழுந்ததும், விளக்கேற்றும்போது என அதற்குரிய நேரத்தில் தினமும் சொல்லுங்கள்.</li><li>பொருளை எளிய சொற்களில் பேசுங்கள்.</li></ul><h5>பலன்கள்: குடும்பங்களும் ஆசிரியர்களும் காண்பவை</h5><ul><li>நாளின் தொடக்கத்திலும் முடிவிலும் மன அமைதி</li><li>ஒலிகளைத் திரும்பத் திரும்பச் சொல்வதால் தெளிவான உச்சரிப்பும் நல்ல நினைவாற்றலும்</li><li>பெற்றோர், ஆசிரியர், பெரியோர் மீது மரியாதை</li><li>எல்லோரும் நலமாக இருக்க வேண்டும் என்ற அன்பு</li><li>நம் மரபோடும் தாத்தா பாட்டியோடும் நெருக்கம்</li></ul>"},
+hi:{t:"परिचय और लाभ",h:"<p>बारह छोटे श्लोक, जो कई घरों में बच्चे सबसे पहले सीखते हैं: गणेश जी, सरस्वती जी, विष्णु जी, गुरु और देवी माँ के श्लोक, दीप जलाने और सुबह उठने के श्लोक, और शांति तथा सबके भले की प्रार्थनाएँ।</p><p>हर पन्ने पर श्लोक, आसान पाठ, हर शब्द का अर्थ और उसे बोलने का समय दिया है।</p><h5>बच्चे के साथ कैसे पढ़ें</h5><ul><li>एक बार में एक ही श्लोक लें। पहले सुनें, फिर साथ-साथ बोलें।</li><li>रोज़ उसके अपने समय पर बोलें, जैसे उठते ही या दीप जलाते समय।</li><li>अर्थ पर आसान शब्दों में बात करें।</li></ul><h5>लाभ, जो परिवार और शिक्षक अनुभव करते हैं</h5><ul><li>दिन का शांत आरंभ और अंत</li><li>ध्वनियाँ दोहराने से साफ़ उच्चारण और अच्छी याददाश्त</li><li>माता-पिता, शिक्षकों और बड़ों का आदर</li><li>सबकी भलाई की कामना से दूसरों के प्रति स्नेह</li><li>अपनी परंपरा और दादा-दादी, नाना-नानी से जुड़ाव</li></ul>"},
+kn:{t:"ಪರಿಚಯ ಮತ್ತು ಫಲಗಳು",h:"<p>ಅನೇಕ ಮನೆಗಳಲ್ಲಿ ಮಕ್ಕಳು ಮೊದಲು ಕಲಿಯುವ ಹನ್ನೆರಡು ಚಿಕ್ಕ ಶ್ಲೋಕಗಳು: ಗಣೇಶ, ಸರಸ್ವತಿ, ವಿಷ್ಣು, ಗುರು ಮತ್ತು ದೇವಿಯ ಶ್ಲೋಕಗಳು, ದೀಪ ಹಚ್ಚುವಾಗ ಮತ್ತು ಬೆಳಿಗ್ಗೆ ಎದ್ದಾಗ ಹೇಳುವ ಶ್ಲೋಕಗಳು, ಶಾಂತಿಗಾಗಿ ಮತ್ತು ಎಲ್ಲರ ಒಳಿತಿಗಾಗಿ ಪ್ರಾರ್ಥನೆಗಳು.</p><p>ಪ್ರತಿ ಪುಟದಲ್ಲಿ ಶ್ಲೋಕ, ಸುಲಭ ಓದು, ಪ್ರತಿ ಪದದ ಅರ್ಥ ಮತ್ತು ಅದನ್ನು ಹೇಳುವ ಸಮಯ ಇದೆ.</p><h5>ಮಗುವಿನೊಂದಿಗೆ ಬಳಸುವುದು ಹೇಗೆ</h5><ul><li>ಒಂದು ಸಲಕ್ಕೆ ಒಂದೇ ಶ್ಲೋಕ. ಮೊದಲು ಕೇಳಿ, ನಂತರ ಒಟ್ಟಿಗೆ ಹೇಳಿ.</li><li>ಎದ್ದ ಕೂಡಲೇ ಅಥವಾ ದೀಪ ಹಚ್ಚುವಾಗ, ಅದರದೇ ಸಮಯದಲ್ಲಿ ಪ್ರತಿದಿನ ಹೇಳಿ.</li><li>ಅರ್ಥವನ್ನು ಸರಳ ಮಾತುಗಳಲ್ಲಿ ವಿವರಿಸಿ.</li></ul><h5>ಫಲಗಳು: ಕುಟುಂಬಗಳು ಮತ್ತು ಶಿಕ್ಷಕರು ಕಂಡುಕೊಂಡಂತೆ</h5><ul><li>ದಿನದ ಶಾಂತ ಆರಂಭ ಮತ್ತು ಮುಕ್ತಾಯ</li><li>ಧ್ವನಿಗಳನ್ನು ಮತ್ತೆ ಮತ್ತೆ ಹೇಳುವುದರಿಂದ ಸ್ಪಷ್ಟ ಉಚ್ಚಾರಣೆ ಮತ್ತು ಒಳ್ಳೆಯ ನೆನಪಿನ ಶಕ್ತಿ</li><li>ತಂದೆ-ತಾಯಿ, ಶಿಕ್ಷಕರು ಮತ್ತು ಹಿರಿಯರ ಬಗ್ಗೆ ಗೌರವ</li><li>ಎಲ್ಲರೂ ಸುಖವಾಗಿರಲಿ ಎಂಬ ಪ್ರೀತಿ</li><li>ನಮ್ಮ ಸಂಪ್ರದಾಯ ಮತ್ತು ಅಜ್ಜ-ಅಜ್ಜಿಯರೊಂದಿಗೆ ಬಾಂಧವ್ಯ</li></ul>"},
+te:{t:"పరిచయం, ఫలితాలు",h:"<p>చాలా ఇళ్ళలో పిల్లలు మొదట నేర్చుకునే పన్నెండు చిన్న శ్లోకాలు: గణేశుడు, సరస్వతి, విష్ణువు, గురువు, అమ్మవారి శ్లోకాలు, దీపం వెలిగించేటప్పుడు, ఉదయం లేవగానే చెప్పేవి, శాంతి కోసం, అందరి మేలు కోసం చేసే ప్రార్థనలు.</p><p>ప్రతి పేజీలో శ్లోకం, సులభ పఠనం, ప్రతి పదానికి అర్థం, దాన్ని చెప్పే సమయం ఉంటాయి.</p><h5>పిల్లలతో ఎలా వాడాలి</h5><ul><li>ఒకసారి ఒక శ్లోకమే తీసుకోండి. ముందు వినండి, తర్వాత కలిసి చెప్పండి.</li><li>లేవగానే లేదా దీపం వెలిగించేటప్పుడు, దాని సమయంలో రోజూ చెప్పండి.</li><li>అర్థాన్ని సులభమైన మాటల్లో చెప్పండి.</li></ul><h5>ఫలితాలు: కుటుంబాలు, ఉపాధ్యాయులు గమనించినవి</h5><ul><li>రోజు ప్రశాంతంగా మొదలై, ప్రశాంతంగా ముగుస్తుంది</li><li>శబ్దాలను మళ్ళీ మళ్ళీ పలకడం వల్ల స్పష్టమైన ఉచ్చారణ, మంచి జ్ఞాపకశక్తి</li><li>తల్లిదండ్రులు, ఉపాధ్యాయులు, పెద్దల పట్ల గౌరవం</li><li>అందరూ బాగుండాలనే ప్రేమ</li><li>మన సంప్రదాయంతో, తాతయ్య అమ్మమ్మలతో అనుబంధం</li></ul>"}};
 window.BOOK_ID="kids1";
 /* LIPI: Devanagari Sanskrit -> other Indian scripts and IAST (English letters).
    Runs in the book at display time, so the text is stored once (Devanagari). */
@@ -769,7 +852,9 @@ function coverHtml(){
   '<div class="cr">Smt. Meenakshi Ammal Memorial Charitable Trust</div></div>';
 }
 function howHtml(){
-  return '<div class="in"><div class="ttl '+mcls()+'">'+esc(T("howto"))+'</div><div class="card howto '+mcls()+'">'+T("howtoText")+'</div>'+
+  var o=KOV[ST.ml]||KOV.en, names=Object.keys(M).map(function(k){return [k,M[k].name]});
+  return '<div class="in ovk">'+FP.help(ST.ml)+'<div class="ttl '+mcls()+'">'+esc(o.t)+'</div>'+FP.top({ml:ST.ml,sc:ST.sc,mls:names,scs:SCRIPTS,page:ST.last!=null?ST.last-FIRST+1:null})+
+  '<div class="card howto ovt '+mcls()+'">'+o.h+(DNON()?DN_BTN(ST.ml):'')+'</div>'+
   '<div class="card small">'+esc(T("credit"))+': '+uniqCredits()+'.<br>Text checked against standard sources; meanings written for children by the book’s editors.</div></div>';
 }
 function uniqCredits(){var seen={},o=[];SL.forEach(function(s){if(!seen[s.yt.by]){seen[s.yt.by]=1;o.push(esc(s.yt.by)+' (YouTube)')}});return o.join(", ")}
@@ -802,7 +887,7 @@ function slokaHtml(i){
   '<div class="card"><div class="sec '+mc+'">'+esc(T("meaning"))+'</div><div class="mean '+mc+'">'+esc(t.m)+'</div></div></div></div>'+
   '<div class="nav2"><button data-go="2">☰ '+esc(T("home"))+'</button>'+(DNON()&&i==N-1?'<button class="dngo" data-dn="1">♥ '+esc(T("support"))+'</button>':'')+'</div></div>';
 }
-function donateHtml(){var l=DONATE_TEXT[ST.ml]?ST.ml:"en",D=DONATE;var pay=(D.qr?'<img class="dnqr" src="'+D.qr+'" alt="UPI QR code">':'')+'<div class="dnupi">UPI: <b>'+esc(D.upi)+'</b></div><a class="dnpay" href="upi://pay?pa='+encodeURIComponent(D.upi)+'&pn='+encodeURIComponent(D.payee||"")+'&cu=INR">Pay with a UPI app</a>'+(D.extra?'<div class="small">'+D.extra+'</div>':'');return '<div class="in"><div class="card dnbody '+mcls()+'">'+DONATE_TEXT[l].replace("@PAY@",pay)+'</div></div>'}
+function donateHtml(){var l=DONATE_TEXT[ST.ml]?ST.ml:"en",pay=DN_PAY(l);return '<div class="in"><div class="card dnbody '+mcls()+'">'+DONATE_TEXT[l].replace("@PAY@",pay)+'</div></div>'}
 function backHtml(){return '<div class="in back"><div>'+LAMP+'</div><div class="bl '+mcls()+'">'+esc(T("back"))+'</div><div class="'+mcls()+'" style="color:var(--ink2)">'+esc(T("part2"))+'</div><div class="sk" style="font-family:var(--dv);font-size:22px;color:var(--rose);margin-top:14px">ॐ शान्तिः शान्तिः शान्तिः</div><a class="morebk" href="'+moreUrl()+'">📚 '+esc(T("more"))+' ›</a></div>'}
 function viewHtml(v){
   if(v==0)return coverHtml();if(v==1)return howHtml();if(v==2)return tocHtml();
@@ -813,13 +898,13 @@ function viewHtml(v){
 var stage=$("#stage");
 function show(v,dir){
   v=Math.max(0,Math.min(views()-1,v));
-  var d=document.createElement("div");d.className="page"+(dir>0?" turnN":dir<0?" turnP":"");d.innerHTML=viewHtml(v);
+  var d=document.createElement("div");d.className="page"+(dir>0?" turnN":dir<0?" turnP":"");d.innerHTML=viewHtml(v);if(v>=FIRST&&v<FIRST+N)ST.last=v;
   stage.innerHTML="";stage.appendChild(d);ST.v=v;save();label();
 }
 function rerender(){var y=stage.firstChild?stage.firstChild.scrollTop:0;show(ST.v,0);if(stage.firstChild)stage.firstChild.scrollTop=y}
 function label(){
   var v=ST.v,n=views(),t;
-  if(v==0)t=T("cover");else if(v==1)t=T("howto");else if(v==2)t=T("contents");else if(v<FIRST+N)t=(v-FIRST+1)+" / "+N;else if(DNON()&&v==FIRST+N)t="♥";else t="ॐ";
+  if(v==0)t=T("cover");else if(v==1)t=(KOV[ST.ml]||KOV.en).t;else if(v==2)t=T("contents");else if(v<FIRST+N)t=(v-FIRST+1)+" / "+N;else if(DNON()&&v==FIRST+N)t="♥";else t="ॐ";
   $("#pg").textContent=t;$("#bCover").style.visibility=v==0?"hidden":"visible";$("#prev").disabled=v==0;$("#next").disabled=v==n-1;
   $("#ttl").textContent=T("title")+" · "+T("part");
 }
@@ -834,6 +919,8 @@ stage.addEventListener("touchend",function(e){if(x0==null)return;var t=e.changed
 
 stage.addEventListener("click",function(e){
   var b=e.target.closest("button");if(!b)return;
+  if(b.dataset.fphelp){FP.open(ST.ml,'<div class="'+mcls()+'">'+T("howtoText")+'</div>');return}
+  if(b.dataset.fpgo){show(ST.last!=null?ST.last:2,1);return}
   if(b.dataset.go!=null){var g=+b.dataset.go;show(g,g>=ST.v?1:-1);return}
   if(b.dataset.play!=null){toggle(+b.dataset.play);return}
   if(b.dataset.rep){ST.rep=!ST.rep;save();applyLoop();rerender();return}
@@ -989,7 +1076,10 @@ function restore(file){
 
 /* ---------- start ---------- */
 recScan(function(){show(ST.v||0,0)});
-show(ST.v||0,0);
+stage.addEventListener("change",function(e){var s=e.target.closest("[data-fp]");if(!s)return;ST[s.dataset.fp]=s.value;save();rerender()});
+/* every opening starts at Overview & Benefits; the sloka left last time is kept for "Continue reading" */
+if(ST.v>=FIRST&&ST.v<FIRST+N)ST.last=ST.v; ST.v=1;
+show(1,0);
 })();
 </script>
 </body>
