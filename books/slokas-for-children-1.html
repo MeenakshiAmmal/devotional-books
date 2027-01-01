@@ -257,11 +257,11 @@ document.head.appendChild(s)})();
    a Start / Continue reading button, and a Help button that opens "How to use this book" with a Close button. */
 window.FP=(function(){
 var TX={
-en:{su:"Support us",sc:"Verses in",ml:"Meaning in",go:"Start reading",on:"Continue reading",pg:"page",help:"Help",how:"How to use this book",x:"Close"},
-ta:{su:"உதவுங்கள்",sc:"பாடல் எழுத்து",ml:"பொருள்",go:"படிக்கத் தொடங்குங்கள்",on:"தொடர்ந்து படிக்க",pg:"பக்கம்",help:"உதவி",how:"இந்நூலைப் பயன்படுத்தும் முறை",x:"மூடு"},
-hi:{su:"सहयोग करें",sc:"श्लोक की लिपि",ml:"अर्थ की भाषा",go:"पढ़ना शुरू करें",on:"आगे पढ़ें",pg:"पृष्ठ",help:"सहायता",how:"इस पुस्तक का उपयोग कैसे करें",x:"बंद करें"},
-kn:{su:"ನೆರವಾಗಿ",sc:"ಶ್ಲೋಕದ ಲಿಪಿ",ml:"ಅರ್ಥದ ಭಾಷೆ",go:"ಓದಲು ಪ್ರಾರಂಭಿಸಿ",on:"ಓದು ಮುಂದುವರಿಸಿ",pg:"ಪುಟ",help:"ಸಹಾಯ",how:"ಈ ಪುಸ್ತಕವನ್ನು ಬಳಸುವ ವಿಧಾನ",x:"ಮುಚ್ಚಿ"},
-te:{su:"సహాయం చేయండి",sc:"శ్లోకాల లిపి",ml:"అర్థం భాష",go:"చదవడం మొదలుపెట్టండి",on:"చదవడం కొనసాగించండి",pg:"పేజీ",help:"సహాయం",how:"ఈ పుస్తకాన్ని ఎలా వాడాలి",x:"మూసివేయి"}};
+en:{ap:"Your gift helps elders in need, the differently abled, and children whose education is at risk.",su:"Support us",sc:"Verses in",ml:"Meaning in",go:"Start reading",on:"Continue reading",pg:"page",help:"Help",how:"How to use this book",x:"Close"},
+ta:{ap:"உங்கள் நன்கொடை ஆதரவு தேவைப்படும் முதியோர், மாற்றுத்திறனாளிகள், கல்வி தடைபடும் குழந்தைகள் ஆகியோருக்கு உதவுகிறது.",su:"உதவுங்கள்",sc:"பாடல் எழுத்து",ml:"பொருள்",go:"படிக்கத் தொடங்குங்கள்",on:"தொடர்ந்து படிக்க",pg:"பக்கம்",help:"உதவி",how:"இந்நூலைப் பயன்படுத்தும் முறை",x:"மூடு"},
+hi:{ap:"आपका दान ज़रूरतमंद बुज़ुर्गों, दिव्यांगों और उन बच्चों की सहायता करता है जिनकी पढ़ाई ख़तरे में है।",su:"सहयोग करें",sc:"श्लोक की लिपि",ml:"अर्थ की भाषा",go:"पढ़ना शुरू करें",on:"आगे पढ़ें",pg:"पृष्ठ",help:"सहायता",how:"इस पुस्तक का उपयोग कैसे करें",x:"बंद करें"},
+kn:{ap:"ನಿಮ್ಮ ದೇಣಿಗೆ ಅಗತ್ಯವಿರುವ ಹಿರಿಯರಿಗೆ, ವಿಶೇಷ ಚೇತನರಿಗೆ ಮತ್ತು ಶಿಕ್ಷಣ ಅಪಾಯದಲ್ಲಿರುವ ಮಕ್ಕಳಿಗೆ ನೆರವಾಗುತ್ತದೆ.",su:"ನೆರವಾಗಿ",sc:"ಶ್ಲೋಕದ ಲಿಪಿ",ml:"ಅರ್ಥದ ಭಾಷೆ",go:"ಓದಲು ಪ್ರಾರಂಭಿಸಿ",on:"ಓದು ಮುಂದುವರಿಸಿ",pg:"ಪುಟ",help:"ಸಹಾಯ",how:"ಈ ಪುಸ್ತಕವನ್ನು ಬಳಸುವ ವಿಧಾನ",x:"ಮುಚ್ಚಿ"},
+te:{ap:"మీ విరాళం అవసరంలో ఉన్న వృద్ధులకు, దివ్యాంగులకు, చదువు ఆగిపోయే ప్రమాదంలో ఉన్న పిల్లలకు సహాయపడుతుంది.",su:"సహాయం చేయండి",sc:"శ్లోకాల లిపి",ml:"అర్థం భాష",go:"చదవడం మొదలుపెట్టండి",on:"చదవడం కొనసాగించండి",pg:"పేజీ",help:"సహాయం",how:"ఈ పుస్తకాన్ని ఎలా వాడాలి",x:"మూసివేయి"}};
 function t(l){return TX[l]||TX.en}
 function sel(k,cur,list,lab){
   return '<label class="fpl"><span>'+lab+'</span><select data-fp="'+k+'">'+list.map(function(x){
@@ -272,7 +272,8 @@ function top(o){var w=t(o.ml),h="";
   if(o.mls&&o.mls.length>1)h+=sel("ml",o.ml,o.mls.map(function(x){return [x[0],x[1]]}),w.ml);
   if(window.DONATE&&DONATE.upi)h+='<button class="fpsup'+(o.ml=="ta"?' s':'')+'" data-dn="1"><i>♥</i><span>'+w.su+'</span></button>';
   return '<div class="fptop">'+(h?'<div class="fprow">'+h+'</div>':'')+
-    '<button class="fpgo" data-fpgo="1">'+(o.page?w.on+' · '+w.pg+' '+o.page:w.go)+' ›</button></div>'}
+    '<button class="fpgo" data-fpgo="1">'+(o.page?w.on+' · '+w.pg+' '+o.page:w.go)+' ›</button>'+
+    (window.DONATE&&DONATE.upi?'<button class="fpap" data-dn="1"><i>♥</i><span><b>Smt. Meenakshi Ammal Memorial Charitable Trust</b>'+w.ap+'</span></button>':'')+'</div>'}
 function help(ml){var w=t(ml);return '<button class="fphelp" data-fphelp="1" data-ml="'+ml+'"><i>?</i>'+w.help+'</button>'}
 function close(){var d=document.getElementById("fpHelp");if(d)d.remove()}
 function open(ml,html){close();var w=t(ml),d=document.createElement("div");d.id="fpHelp";
@@ -295,6 +296,7 @@ var s=document.createElement("style");s.textContent=
 ".fpsup.s{font-size:10.5px}.fprow{align-items:stretch}.fpl span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}"+
 ".fpsup i{font-style:normal;font-size:23px;line-height:1;color:#c4122f;animation:fpbeat 2.4s ease-in-out infinite}@keyframes fpbeat{0%,30%,100%{transform:scale(1)}10%,22%{transform:scale(1.25)}16%{transform:scale(1.05)}}@media(prefers-reduced-motion:reduce){.fpsup i{animation:none}}"+
 ".fpgo{display:block;width:100%;font:inherit;font-weight:700;font-size:15px;padding:.6em .5em;border-radius:20px;border:1px solid var(--gold,#e0761e);background:var(--red,var(--sun2,#a33));color:#fff;cursor:pointer}"+
+".fpap{display:flex;align-items:center;gap:9px;width:100%;margin-top:9px;padding:0 2px;border:0;background:transparent;color:inherit;font:inherit;font-size:13px;line-height:1.4;text-align:left;cursor:pointer}.fpap i{flex:none;font-style:normal;font-size:22px;color:#c4122f}.fpap b{display:block;color:var(--red,var(--sun2,#a33))}"+
 ".fphelp{position:absolute;top:7px;right:12px;z-index:4;display:flex;align-items:center;gap:5px;height:28px;padding:0 10px 0 4px;border-radius:15px;border:1px solid var(--gold,#f29b30);background:#fffaf0;color:var(--red,var(--sun2,#a33));font-family:'Noto Serif','Noto Serif Tamil','Noto Serif Devanagari','Noto Serif Kannada','Nirmala UI',serif;font-size:13px;font-weight:700;line-height:1;cursor:pointer}"+
 ".fphelp i{font-style:normal;display:flex;align-items:center;justify-content:center;width:20px;height:20px;border-radius:50%;background:var(--gold,#f29b30);color:#fff}"+
 ".ovp:has(.fphelp) .phead{padding:0 96px 0 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ovp:has(.fphelp) .body{top:42px}"+
