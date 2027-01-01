@@ -187,7 +187,7 @@ button{font:inherit;cursor:pointer}
     <h3>Sing and record</h3>
     <div class="choice" id="modeChoice">
       <label><input type="radio" name="mode" value="hp" checked> 🎧 With headphones (best)</label>
-      <label><input type="radio" name="mode" value="sp"> 🔊 Phone speaker</label>
+      <label><input type="radio" name="mode" value="sp"> 🔊 Phone or laptop speaker</label>
     </div>
     <div class="row">
       <button class="btn rec" id="bRec">● Sing and record</button>
@@ -200,7 +200,7 @@ button{font:inherit;cursor:pointer}
       <div class="meter hide" id="meterBox"><div id="meter"></div></div>
       <p class="help" id="micMsg"></p>
     </div>
-    <p class="help" id="recHelp">The karaoke starts from the beginning and your voice is recorded. With headphones only your voice is recorded, and "My version" plays it over the karaoke, in step. With the phone speaker the music is recorded with your voice.</p>
+    <p class="help" id="recHelp">The karaoke starts from the beginning and your voice is recorded. With headphones only your voice is recorded, and "My version" plays it over the karaoke, in step. With the speaker the music is recorded with your voice, so sing close to the microphone. A soft voice is made louder by itself when you play it back.</p>
   </div>
 
   <!-- my version -->
@@ -217,7 +217,7 @@ button{font:inherit;cursor:pointer}
       <p class="help" id="takeMsg"></p>
       <div class="mix">
         <span>🎤 Voice</span><input type="range" id="volV" min="0" max="100" value="100">
-        <span id="lblM">🎶 Music</span><input type="range" id="volM" min="0" max="100" value="70">
+        <span id="lblM">🎶 Music</span><input type="range" id="volM" min="0" max="100" value="50">
       </div>
       <div class="row" id="syncRow">
         <span class="help" style="margin:0">Voice early or late?</span>
@@ -5280,6 +5280,64 @@ window.SONGS = [
       { vid: "Zncq9XUau04", channel: "Classic Mashup", kind: "Karaoke", key: "Original key", voice: "male", official: false },
       { vid: "T71QT0JRxVU", channel: "ANIL CHAUHAN KARAOKE", kind: "Scrolling lyrics, English and Hindi (opens in YouTube only)", key: "Original key", voice: "male", official: false }
     ]
+  },
+  {
+    id: "kahin-door-jab", voice: "male",
+    cats: ["reflective"],
+    title: "Kahin Door Jab Din Dhal Jaye", titleHi: "कहीं दूर जब दिन ढल जाए",
+    film: "Anand", year: 1971,
+    singer: "Mukesh", music: "Salil Chowdhury", lyricist: "Yogesh", label: "Saregama",
+    note: "As evening falls, old memories and dreams quietly come visiting. Rajesh Khanna's thoughtful moment in Anand, in Mukesh's voice. Salil Chowdhury used the same tune in Hemanta Mukherjee's Bengali song Amay Prashna Kare (1969).",
+    original: { vid: "ALcunSNj794", channel: "Saregama Music", kind: "Lyric video", official: true },
+    covers: [
+      { vid: "BMSC--pmpb0", channel: "Mukesh - Topic", artist: "Mukesh (audio only)", kind: "Revival album audio", official: true },
+      { vid: "8draPq_fOyE", channel: "Saregama Music", artist: "Jagjit Singh (Close To My Heart)", kind: "Lyric video", cover: true, official: true },
+      { vid: "7ShjiLJhhus", channel: "Lata Mangeshkar - Topic", artist: "Lata Mangeshkar (Shraddhanjali)", kind: "Audio", cover: true, official: true },
+      { vid: "_L_SdHaz6DI", channel: "Nitin Mukesh Official", artist: "Nitin Mukesh (Mukesh's son)", kind: "Cover", cover: true, official: false },
+      { vid: "exz8Eek16Fs", channel: "Saregama Bengali", artist: "Hemanta Mukherjee and Mukesh", kind: "The Bengali song and the Hindi song, one after the other", official: true },
+      { vid: "NvnhNrXeeGI", channel: "Saregama Music", artist: "Sanam", kind: "Lyric video", cover: true, official: true },
+      { vid: "OsHm_P8Si7M", channel: "Saregama Music", artist: "Rahul Vaidya", kind: "Music video, Saregama Covers", cover: true, official: true },
+      { vid: "YMBCsFQNv6M", channel: "BOLLYWOOD ROMANTIC HITS", artist: "Abhijeet Bhattacharya", kind: "Cover", cover: true, official: false },
+      { vid: "EKdAr3x7cBA", channel: "Raghav Chaitanya", artist: "Raghav Chaitanya", kind: "Medley of old songs", cover: true, official: false },
+      { vid: "3Nq5DodX5bA", channel: "aLive", artist: "Arijit Singh", kind: "Live, short", cover: true, official: false },
+      { vid: "kSC2gzX3RS0", channel: "LIV Music", artist: "Mahima (Indian Idol 14, female voice)", kind: "TV performance, with the judges' comments", cover: true, official: true },
+      { vid: "svvAh6F_LaI", channel: "LIV Music", artist: "Diwakar (Indian Idol 16)", kind: "TV performance, with the judges' comments", cover: true, official: true },
+      { vid: "pGTZokZmim4", channel: "Debanjana Karmakar", artist: "Debanjana Karmakar (female voice)", kind: "Cover", cover: true, official: false },
+      { vid: "wG_1vI-_F8s", channel: "Aparna Rajeev ONV", artist: "Aparna Rajeev (female voice)", kind: "Cover", cover: true, official: false },
+      { vid: "r0sC8uwlpEU", channel: "Payal Khatri", artist: "Payal Khatri (female voice)", kind: "Cover", cover: true, official: false },
+      { vid: "MVxIuYdZmNU", channel: "Hemantkumar Mahale", artist: "Gauri Kavi (female voice)", kind: "Stage performance", cover: true, official: false },
+      { vid: "NKHQMYsVnJY", channel: "Rhythmic Melodies", artist: "Madhura Deshpande (female voice)", kind: "Cover", cover: true, official: false },
+      { vid: "yRic1truW80", channel: "Anway Bhagwat", artist: "Anway Bhagwat", kind: "Unplugged with guitar", cover: true, official: false },
+      { vid: "pcJfQLJ0XJc", channel: "Mukhtar Shah", artist: "Mukhtar Shah", kind: "Cover", cover: true, official: false },
+      { vid: "kNq6nkUs9xY", channel: "Stanley Samuel - I Love The Sax (I Love The Sax)", artist: "Stanley Samuel", kind: "Saxophone instrumental", cover: true, official: false },
+      { vid: "ApySWxKjSgs", channel: "sach7in", artist: "sach7in", kind: "Guitar instrumental", cover: true, official: false },
+      { vid: "W6i2DTTuHqA", channel: "Anhad Naad Musical Group", artist: "Anhad Naad", kind: "Flute instrumental", cover: true, official: false },
+      { vid: "gy_Fz6aQBp8", channel: "Surmani Agni Verma", artist: "Agni Verma", kind: "Sitar instrumental", cover: true, official: false }
+    ],
+    karaoke: [
+      { vid: "oadCeRybRlI", channel: "Saregama Karaoke", kind: "Official karaoke with lyrics", key: "Original key", voice: "male", official: true },
+      { vid: "2K5ToYCSTss", channel: "Saregama Karaoke", kind: "Official karaoke with lyrics (second version)", key: "Original key", voice: "male", official: true },
+      { vid: "D3JYycoYvhw", channel: "Sudhanshu Karaoke", kind: "Scrolling lyrics, Hindi and English", key: "Original key", voice: "male", official: false },
+      { vid: "eW7U0LZDjXk", channel: "RangTarang Studio", kind: "Karaoke with scrolling lyrics", key: "Original key", voice: "male", official: false },
+      { vid: "reJJHafJddM", channel: "Star Singer Karaoke", kind: "Karaoke with Hindi and English lyrics", key: "Original key", voice: "male", official: false },
+      { vid: "vJNbOOHumRo", channel: "Satish Lalwani karaoke", kind: "Karaoke with scrolling lyrics", key: "Original key", voice: "male", official: false },
+      { vid: "8x6rMagTC94", channel: "Phir Dhoom Karaoke Channel", kind: "Karaoke", key: "Original key", voice: "male", official: false },
+      { vid: "KBz1BcbzTtg", channel: "The Latest Karaoke Studio", kind: "Karaoke, recreated", key: "Original key", voice: "male", official: false },
+      { vid: "LBMayZcRrfA", channel: "Shekhar Joglekar", kind: "Karaoke with lyrics", key: "Lower key", voice: "male", official: false },
+      { vid: "_obyNyfzEp4", channel: "Retro Bollywood karaoke in Lower Scale", kind: "Karaoke", key: "Lower key", voice: "male", official: false },
+      { vid: "W76tj3DK0zc", channel: "manoj Kumar", kind: "Karaoke", key: "Lower key", voice: "male", official: false },
+      { vid: "7Y26ZGE8pQ0", channel: "Om Swastik Music", kind: "Karaoke", style: "Unplugged", key: "Lower key", voice: "male", official: false },
+      { vid: "ThosYOXlbqc", channel: "Om Swastik Music", kind: "Karaoke (second version)", style: "Unplugged", key: "Lower key", voice: "male", official: false },
+      { vid: "ywtZfivM6B8", channel: "ANIL CHAUHAN TIPS", kind: "Scrolling lyrics, English and Hindi", style: "Unplugged", key: "Original key", voice: "male", official: false },
+      { vid: "LFopaYER4-E", channel: "Unplugged Karaoke | By Suraj Mistry", kind: "Karaoke with lyrics, short", style: "Unplugged", key: "Original key", voice: "male", official: false },
+      { vid: "OB-6-cn_Boo", channel: "SAM KARAOKE", kind: "Karaoke", style: "Unplugged", key: "Original key", voice: "male", official: false },
+      { vid: "HvRGDeRW4bI", channel: "SAM KARAOKE", kind: "Karaoke", style: "Rock version", key: "Original key", voice: "male", official: false },
+      { vid: "Lcyt1HXucL8", channel: "Being Unplugged", kind: "Karaoke of Sanam's version, with lyrics", style: "Unplugged", key: "Sanam's key", voice: "male", official: false },
+      { vid: "TPE0-UWzxOo", channel: "PREM CHAND KASHYAP JAGJIT SINGH KARAOKE", kind: "Karaoke of Jagjit Singh's version", key: "Jagjit Singh's key", voice: "male", official: false },
+      { vid: "7RCKiOtG4bg", channel: "Alfred Nath", kind: "Karaoke of Jagjit Singh's version (second)", key: "Jagjit Singh's key", voice: "male", official: false },
+      { vid: "JnOZokO7RSg", channel: "ANIL CHAUHAN KARAOKE", kind: "Scrolling lyrics, English and Hindi (opens in YouTube only)", key: "Original key", voice: "male", official: false },
+      { vid: "kUUj8XHDOBk", channel: "ANIL CHAUHAN KARAOKE", kind: "Lata Mangeshkar's version, scrolling lyrics (opens in YouTube only)", key: "Female key", voice: "female", official: false }
+    ]
   }
 ];
 </script>
@@ -5440,12 +5498,13 @@ $("bRec").onclick=function(){
     listMics();meterOn(stream);
     var mime=["audio/webm;codecs=opus","audio/mp4","audio/webm"].filter(function(t){return MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(t)})[0]||"";
     var mr=new MediaRecorder(stream,mime?{mimeType:mime}:{});
-    REC={mr:mr,chunks:[],t0:0,samples:[],vid:k.vid,mode:m,stream:stream,mime:mr.mimeType||mime||"audio/webm"};
+    REC={mr:mr,chunks:[],t0:0,samples:[],vid:k.vid,mode:m,stream:stream,mic:(stream.getAudioTracks()[0]||{}).label||"",warned:false,mime:mr.mimeType||mime||"audio/webm"};
     mr.ondataavailable=function(e){if(e.data&&e.data.size)REC.chunks.push(e.data)};
     mr.onstop=finishRec;
-    P.seekTo(0,true);P.unMute&&P.unMute();P.setVolume(100);P.playVideo();
+    P.seekTo(0,true);P.unMute&&P.unMute();P.setVolume(m=="sp"?60:100);P.playVideo();
     mr.start(1000);REC.t0=performance.now();
     $("bRec").classList.add("hide");$("bStop").classList.remove("hide");$("recT").classList.remove("hide");
+    $("micMsg").className="help";$("micMsg").textContent="Recording from: "+(REC.mic||"microphone")+". The bar above moves when it hears you.";
     [].forEach.call(document.querySelectorAll("#modeChoice input,.tabs button"),function(b){b.disabled=true});
   }).catch(function(e){alert("The microphone could not be opened: "+e.message+"\nPlease allow the microphone for this page.")});
 };
@@ -5453,7 +5512,10 @@ $("bStop").onclick=function(){if(REC&&REC.mr.state!="inactive"){REC.mr.stop();P.
 // every 0.25 s while recording: note (recording time, karaoke time) when the karaoke is really playing
 setInterval(function(){
   if(REC&&REC.mr.state=="recording"){var el=(performance.now()-REC.t0)/1000;$("recT").innerHTML='<span class="dot"></span>'+fmt(el);
-    if(P&&P.getPlayerState&&P.getPlayerState()==1)REC.samples.push(yt()-el)}
+    if(P&&P.getPlayerState&&P.getPlayerState()==1)REC.samples.push(yt()-el);
+    var tk=REC.stream.getAudioTracks()[0],dead=tk&&(tk.muted||tk.readyState=="ended");
+    if(!REC.warned&&el>5&&METER.ac&&METER.ac.state=="running"&&(METER.peak<0.01||dead)){REC.warned=true;$("micMsg").className="help warn";$("micMsg").textContent="Your voice is not reaching the book. Recording from: "+(REC.mic||"microphone")+". Press ■ Stop, choose the other microphone in the list, check the mute button on the headphones, then record again."}
+    else if(REC.warned&&!dead&&METER.peak>=0.01){REC.warned=false;$("micMsg").className="help";$("micMsg").textContent="Your voice is being heard now. Recording from: "+REC.mic}}
   if(PLAY)syncTick();
 },250);
 function median(a){if(!a.length)return 0;var b=a.slice().sort(function(x,y){return x-y});return b[b.length>>1]}
@@ -5464,8 +5526,41 @@ function finishRec(){
   var dur=(performance.now()-r.t0)/1000;if(dur<2){return}
   // offset: karaoke time minus voice time, from the last stretch of steady playing (adverts or pauses before it are ignored)
   var last=r.samples.slice(-12),off=median(last);
-  var take={id:cur().id+"-"+Date.now(),song:cur().id,vid:r.vid,mode:r.mode,offset:off,dur:dur,peak:peak,date:new Date().toISOString(),mime:r.mime,blob:new Blob(r.chunks,{type:r.mime})};
+  var take={id:cur().id+"-"+Date.now(),song:cur().id,vid:r.vid,mode:r.mode,offset:off,dur:dur,peak:peak,mic:r.mic,date:new Date().toISOString(),mime:r.mime,blob:new Blob(r.chunks,{type:r.mime})};
   putTake(take).then(function(){ST.take[take.song]=take.id;save();setTab("mine");refreshList()});
+}
+
+/* ---------- make a soft voice louder: read the recording, measure it, and build a louder copy for playing ---------- */
+var VOX={id:null,url:null,blob:null,info:null,job:null};
+function prepVoice(t){
+  if(VOX.id==t.id&&VOX.job)return VOX.job;
+  if(VOX.url)URL.revokeObjectURL(VOX.url);
+  var me=VOX={id:t.id,url:null,blob:null,info:null,job:null},SRATE=32000;
+  return me.job=t.blob.arrayBuffer().then(function(ab){
+    var oc=new (window.OfflineAudioContext||window.webkitOfflineAudioContext)(1,1,SRATE);
+    return new Promise(function(ok,no){var p=oc.decodeAudioData(ab,ok,no);if(p&&p.catch)p.catch(no)})
+  }).then(function(b){
+    var x=b.getChannelData(0),w=SRATE/20,lv=[],peak=0,i,j;
+    for(i=0;i+w<=x.length;i+=w){var q=0;for(j=0;j<w;j++){var v=x[i+j];q+=v*v;if(v<0)v=-v;if(v>peak)peak=v}lv.push(Math.sqrt(q/w))}
+    lv.sort(function(a,c){return a-c});
+    var hi=lv[Math.floor(lv.length*0.9)]||0,lo=lv[Math.floor(lv.length*0.2)]||0;
+    var silent=peak<0.01||(hi<0.006&&hi<lo*2);
+    var g=silent?1:Math.max(1,Math.min(t.mode=="sp"?4:20,0.2/Math.max(hi,1e-6)));
+    me.info={peak:peak,level:hi,gain:g,silent:silent};
+    if(g>1.15){
+      var n=x.length,d=new DataView(new ArrayBuffer(44+n*2)),s=function(o,z){for(var k=0;k<z.length;k++)d.setUint8(o+k,z.charCodeAt(k))};
+      s(0,"RIFF");d.setUint32(4,36+n*2,true);s(8,"WAVEfmt ");d.setUint32(16,16,true);d.setUint16(20,1,true);d.setUint16(22,1,true);
+      d.setUint32(24,SRATE,true);d.setUint32(28,SRATE*2,true);d.setUint16(32,2,true);d.setUint16(34,16,true);s(36,"data");d.setUint32(40,n*2,true);
+      for(i=0;i<n;i++){var y=x[i]*g,a=y<0?-y:y;if(a>0.6){a=0.6+0.38*(1-Math.exp(-(a-0.6)/0.38));y=y<0?-a:a}d.setInt16(44+i*2,y*32767,true)}   // round off the loudest points instead of cutting them
+      me.blob=new Blob([d.buffer],{type:"audio/wav"});me.url=URL.createObjectURL(me.blob);
+    }
+    return me;
+  }).catch(function(){return me});
+}
+function voiceSrc(t){
+  if(A._url){URL.revokeObjectURL(A._url);A._url=null}
+  if(VOX.id==t.id&&VOX.url){A.src=VOX.url;return}
+  A._url=URL.createObjectURL(t.blob);A.src=A._url;
 }
 
 /* ---------- my version: play voice over the karaoke ---------- */
@@ -5481,8 +5576,15 @@ function showTakes(){
     var t=take();
     if(t){load(t.vid);srcLine((s.karaoke.filter(function(x){return x.vid==t.vid})[0])||s.original,null,"mine");
       var kb=Math.round(t.blob.size/1024);
-      $("takeMsg").className="help"+(t.peak!=null&&t.peak<0.02?" warn":"");
-      $("takeMsg").textContent=(t.peak!=null&&t.peak<0.02)?"This recording is almost silent ("+kb+" KB): the microphone did not hear you. Open 🎤 Karaoke, tap \"Test my microphone\" and choose the right microphone.":"Recording size "+kb+" KB"+(t.peak!=null?", loudest point "+Math.round(t.peak*100)+"%":"")+". Tap \"Voice only\" to hear just your voice.";
+      $("takeMsg").className="help";$("takeMsg").textContent="Checking the recording ("+kb+" KB)…";
+      prepVoice(t).then(function(v){
+        if(take()!==t||PLAY)return;var f=v.info,mic=t.mic?" Microphone used: "+t.mic+".":"";
+        $("takeMsg").className="help"+(f&&f.silent?" warn":"");
+        $("takeMsg").textContent=!f?"Recording size "+kb+" KB. Tap \"Voice only\" to hear just your voice."
+          :f.silent?"There is no voice in this recording: the microphone did not hear you."+mic+" Open 🎤 Karaoke, tap \"Test my microphone\", choose the other microphone and sing until the bar moves. On Windows also check Settings, Privacy and security, Microphone."
+          :f.gain>1.5?"Your voice was recorded softly, so it is now played "+(f.gain<10?f.gain.toFixed(1):Math.round(f.gain))+" times louder."+mic+" Tap \"Voice only\" to hear just your voice."
+          :"Your voice was recorded well."+mic+" Tap \"Voice only\" to hear just your voice.";
+      });
       $("syncRow").classList.toggle("hide",t.mode!="hp");$("volM").parentNode.querySelector("#lblM").style.opacity=t.mode=="hp"?1:.4;$("volM").disabled=t.mode!="hp";showSync()}
   });
 }
@@ -5494,7 +5596,7 @@ $("volV").oninput=function(){A.volume=this.value/100};
 $("volM").oninput=function(){if(P&&P.setVolume)P.setVolume(+this.value)};
 $("bPlayMine").onclick=function(){var t=take();if(!t)return;stopAll();startMine(t)};
 function startMine(t){
-  if(A._url)URL.revokeObjectURL(A._url);A._url=URL.createObjectURL(t.blob);A.src=A._url;A.volume=$("volV").value/100;
+  voiceSrc(t);A.volume=$("volV").value/100;
   if(t.mode=="sp"){P.pauseVideo();PLAY={t:t,solo:true};A.currentTime=0;playA();return}
   var st=Math.max(0,t.offset);
   PLAY={t:t,solo:false,st:st,seeking:true};   // seeking: until the player really reports the new start point
@@ -5506,12 +5608,12 @@ function startMine(t){
 };
 $("bVoiceOnly").onclick=function(){
   var t=take();if(!t)return;stopAll();
-  if(A._url)URL.revokeObjectURL(A._url);A._url=URL.createObjectURL(t.blob);A.src=A._url;A.volume=Math.max(0.5,$("volV").value/100);
+  voiceSrc(t);A.volume=Math.max(0.5,$("volV").value/100);
   PLAY={t:t,solo:true};A.currentTime=0;playA();
 };
 function playA(then){
   var p=A.play();
-  if(p&&p.then)p.then(function(){$("takeMsg").classList.remove("warn");if(then)then()}).catch(function(e){
+  if(p&&p.then)p.then(function(){$("takeMsg").classList.remove("warn");if(then)then()}).catch(function(e){if(e.name=="AbortError")return;   // only a pause while starting, not a refusal
     $("takeMsg").className="help warn";$("takeMsg").textContent="The browser did not let your voice play ("+e.name+"). Tap ▶ again; if it still stays silent, check that this tab is not muted."});
 }
 $("bStopMine").onclick=stopAll;
@@ -5529,7 +5631,7 @@ function syncTick(){
 
 /* ---------- microphone: choice, test, level bar ---------- */
 var METER={ac:null,raf:0,peak:0,stream:null,test:false};
-function micCons(m){var a={echoCancellation:m=="sp",noiseSuppression:false,autoGainControl:true};if(ST.mic)a.deviceId={ideal:ST.mic};return{audio:a}}
+function micCons(m){var a={echoCancellation:false,noiseSuppression:false,autoGainControl:true};if(ST.mic)a.deviceId={ideal:ST.mic};return{audio:a}}
 function listMics(){
   if(!navigator.mediaDevices.enumerateDevices)return;
   navigator.mediaDevices.enumerateDevices().then(function(ds){
@@ -5543,12 +5645,13 @@ $("micSel").onchange=function(){ST.mic=this.value;save();if(METER.test){stopMicT
 function meterOn(stream){
   meterOff();METER.peak=0;METER.stream=stream;
   try{var ac=new (window.AudioContext||window.webkitAudioContext)();var an=ac.createAnalyser();an.fftSize=1024;ac.createMediaStreamSource(stream).connect(an);
-    var buf=new Float32Array(an.fftSize);METER.ac=ac;$("meterBox").classList.remove("hide");
-    (function tick(){an.getFloatTimeDomainData(buf);var pk=0;for(var i=0;i<buf.length;i++){var v=Math.abs(buf[i]);if(v>pk)pk=v}
-      if(pk>METER.peak)METER.peak=pk;$("meter").style.width=Math.min(100,Math.round(pk*140))+"%";METER.raf=requestAnimationFrame(tick)})();
+    var buf=new Float32Array(an.fftSize);METER.ac=ac;if(ac.resume)ac.resume();$("meterBox").classList.remove("hide");
+    function tick(){an.getFloatTimeDomainData(buf);var pk=0;for(var i=0;i<buf.length;i++){var v=Math.abs(buf[i]);if(v>pk)pk=v}
+      if(pk>METER.peak)METER.peak=pk;$("meter").style.width=Math.min(100,Math.round(pk*140))+"%";}
+    METER.raf=setInterval(tick,20);
   }catch(e){}
 }
-function meterOff(){cancelAnimationFrame(METER.raf);if(METER.ac){METER.ac.close();METER.ac=null}$("meterBox").classList.add("hide");$("meter").style.width="0"}
+function meterOff(){clearInterval(METER.raf);if(METER.ac){METER.ac.close();METER.ac=null}$("meterBox").classList.add("hide");$("meter").style.width="0"}
 function stopMicTest(){if(!METER.test)return;METER.test=false;if(METER.stream)METER.stream.getTracks().forEach(function(t){t.stop()});meterOff();
   $("bMicTest").textContent="🎤 Test my microphone";
   $("micMsg").className="help"+(METER.peak<0.02?" warn":"");
@@ -5607,8 +5710,8 @@ function stopAll(){
   if(PLAY){PLAY=null;A.pause();if(P&&P.pauseVideo)P.pauseVideo()}
   finishSong();
 }
-$("bSave").onclick=function(){var t=take();if(!t)return;var a=document.createElement("a");a.href=URL.createObjectURL(t.blob);
-  a.download=cur().title.replace(/[^\w ]+/g,"")+" - my voice "+t.date.slice(0,10)+(t.mime.indexOf("mp4")>=0?".m4a":".webm");a.click()};
+$("bSave").onclick=function(){var t=take();if(!t)return;var a=document.createElement("a");var lv=VOX.id==t.id&&VOX.blob;a.href=URL.createObjectURL(lv||t.blob);
+  a.download=cur().title.replace(/[^\w ]+/g,"")+" - my voice "+t.date.slice(0,10)+(lv?".wav":t.mime.indexOf("mp4")>=0?".m4a":".webm");a.click()};
 $("bDel").onclick=function(){var t=take();if(!t)return;if(!confirm("Delete this recording? It cannot be brought back."))return;stopAll();delTake(t.id).then(function(){delete ST.take[cur().id];save();showTakes();refreshList()})};
 
 /* ---------- wiring ---------- */
@@ -5620,7 +5723,7 @@ $("songList").onclick=function(e){var li=e.target.closest("li");if(li)openSong(+
 $("cHi").textContent=BOOK.titleHi;$("cEn").textContent=BOOK.title;$("cTag").textContent=BOOK.tagline;$("cTagHi").textContent=BOOK.taglineHi;$("wHi").textContent=BOOK.titleHi;refreshList();
 var sc=document.createElement("script");sc.src="https://www.youtube.com/iframe_api";document.head.appendChild(sc);
 if(ST.song>=0&&ST.song<SONGS.length)openSong(ST.song);else home();
-window.PN={rec:function(){return REC},play:function(){return PLAY},player:function(){return P},takes:allTakes,put:putTake};
+window.PN={rec:function(){return REC},play:function(){return PLAY},player:function(){return P},takes:allTakes,put:putTake,vox:function(){return VOX}};
 })();
 </script>
 </body></html>
